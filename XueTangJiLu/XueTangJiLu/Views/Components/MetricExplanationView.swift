@@ -132,6 +132,7 @@ struct MetricExplanationDetailView: View {
     let explanation: MetricExplanation
     @Environment(\.dismiss) private var dismiss
     @State private var isAnimated = false
+    @State private var showingReferences = false
     
     private var theme: MetricTheme {
         MetricTheme.theme(for: explanation.type)
@@ -150,19 +151,6 @@ struct MetricExplanationDetailView: View {
                                     insertion: .scale.combined(with: .opacity),
                                     removal: .opacity
                                 ))
-                        }
-                        
-                        if let standard = explanation.referenceStandard {
-                            sectionCard(
-                                icon: "ruler",
-                                iconColor: theme.primaryColor,
-                                title: String(localized: "metric.reference_standard"),
-                                content: standard
-                            )
-                            .transition(.asymmetric(
-                                insertion: .scale.combined(with: .opacity),
-                                removal: .opacity
-                            ))
                         }
                         
                         sectionCard(
@@ -187,15 +175,13 @@ struct MetricExplanationDetailView: View {
                             removal: .opacity
                         ))
                         
-                        if !explanation.references.isEmpty {
-                            referencesCard
-                                .transition(.asymmetric(
-                                    insertion: .scale.combined(with: .opacity),
-                                    removal: .opacity
-                                ))
-                        }
-                        
                         disclaimerCard
+                            .transition(.asymmetric(
+                                insertion: .scale.combined(with: .opacity),
+                                removal: .opacity
+                            ))
+
+                        referencesLinkCard
                             .transition(.asymmetric(
                                 insertion: .scale.combined(with: .opacity),
                                 removal: .opacity
@@ -214,6 +200,11 @@ struct MetricExplanationDetailView: View {
         .onAppear {
             withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) {
                 isAnimated = true
+            }
+        }
+        .sheet(isPresented: $showingReferences) {
+            NavigationStack {
+                MedicalReferencesView()
             }
         }
     }
@@ -334,53 +325,6 @@ struct MetricExplanationDetailView: View {
         .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 2)
     }
     
-    // MARK: - 参考文献
-    
-    private var referencesCard: some View {
-        VStack(alignment: .leading, spacing: AppConstants.Spacing.md) {
-            HStack(spacing: AppConstants.Spacing.sm) {
-                Image(systemName: "book.closed")
-                    .font(.title3)
-                    .foregroundStyle(theme.primaryColor)
-                    .frame(width: 28)
-                
-                Text("pdf.references_title", tableName: "Localizable")
-                    .font(.headline)
-                    .foregroundStyle(.primary)
-            }
-            
-            VStack(alignment: .leading, spacing: AppConstants.Spacing.sm) {
-                ForEach(Array(explanation.references.enumerated()), id: \.offset) { index, ref in
-                    HStack(alignment: .top, spacing: 6) {
-                        Text("[\(index + 1)]")
-                            .font(.caption.monospacedDigit())
-                            .foregroundStyle(.secondary)
-                            .frame(width: 24, alignment: .trailing)
-                        
-                        Text(ref)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .lineSpacing(2)
-                    }
-                }
-            }
-        }
-        .padding(18)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            ZStack(alignment: .leading) {
-                RoundedRectangle(cornerRadius: AppConstants.CornerRadius.card)
-                    .fill(Color.cardBackground)
-                
-                RoundedRectangle(cornerRadius: AppConstants.CornerRadius.card)
-                    .fill(theme.primaryColor)
-                    .frame(width: 4)
-            }
-        )
-        .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 2)
-    }
-    
     // MARK: - 免责声明
     
     private var disclaimerCard: some View {
@@ -406,6 +350,52 @@ struct MetricExplanationDetailView: View {
             RoundedRectangle(cornerRadius: 12)
                 .strokeBorder(Color.orange.opacity(0.2), lineWidth: 1)
         )
+    }
+
+    // MARK: - 参考文献链接
+
+    private var referencesLinkCard: some View {
+        Button {
+            showingReferences = true
+        } label: {
+            HStack(spacing: AppConstants.Spacing.md) {
+                Image(systemName: "book.closed.fill")
+                    .font(.title3)
+                    .foregroundStyle(theme.primaryColor)
+                    .frame(width: 28)
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(String(localized: "metric.references_link.title"))
+                        .font(.headline)
+                        .foregroundStyle(.primary)
+
+                    Text(String(localized: "metric.references_link.subtitle"))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                Spacer(minLength: AppConstants.Spacing.sm)
+
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                ZStack(alignment: .leading) {
+                    RoundedRectangle(cornerRadius: AppConstants.CornerRadius.card)
+                        .fill(Color.cardBackground)
+
+                    RoundedRectangle(cornerRadius: AppConstants.CornerRadius.card)
+                        .fill(theme.primaryColor)
+                        .frame(width: 4)
+                }
+            )
+            .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 2)
+        }
+        .buttonStyle(.plain)
     }
     
     // MARK: - 关闭按钮

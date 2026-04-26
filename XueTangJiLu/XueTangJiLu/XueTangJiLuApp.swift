@@ -117,7 +117,7 @@ struct XueTangJiLuApp: App {
                 .task {
                     try? await Task.sleep(for: .seconds(5))
                     let context = modelContainer.mainContext
-                    try? deduplicationService.deduplicateUserSettings(context: context)
+                    _ = try? deduplicationService.deduplicateUserSettings(context: context)
                     subscriptionManager.updateSubscriptionStatus(from: storeManager)
                 }
                 .onChange(of: scenePhase) { _, newPhase in

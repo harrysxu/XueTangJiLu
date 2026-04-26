@@ -589,15 +589,6 @@ struct SceneTagEditSheet: View {
                     }
                 }
 
-                Section {
-                    Text(selectedGroup.localizedAdaRecommendation)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                } header: {
-                    Text(String(localized: "tag.reference_advice"))
-                } footer: {
-                    Text(String(localized: "tag.group_footer"))
-                }
             }
             .navigationTitle(isEditing ? String(localized: "tag.edit_scene") : String(localized: "tag.add_scene_title"))
             .navigationBarTitleDisplayMode(.inline)

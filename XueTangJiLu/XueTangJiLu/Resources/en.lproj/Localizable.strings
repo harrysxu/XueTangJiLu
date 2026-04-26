@@ -131,8 +131,8 @@
 "statistics.cv" = "Coefficient of Variation (CV%)";
 "statistics.cv.label" = "Coefficient of Variation";
 "statistics.minmax" = "High / Low";
-"statistics.ref.cv" = "Ref < 36%";
-"statistics.ref.tir" = "Ref > 70%";
+"statistics.ref.cv" = "For reference only";
+"statistics.ref.tir" = "For reference only";
 "statistics.weekly" = "Weekly Comparison";
 
 /* Profile */
@@ -167,7 +167,7 @@
 "achievement.streak" = "Streak";
 "achievement.first" = "First Record";
 "achievement.hundred" = "100 Records";
-"achievement.tir" = "TIR Achieved";
+"achievement.tir" = "Regular Logging";
 
 /* Reminders */
 "reminder.title" = "Reminders";
@@ -200,18 +200,19 @@
 "disclaimer.item5" = "Glucose rating standards are based on authoritative medical literature. View references in Settings.";
 "disclaimer.banner" = "Data is for reference only, does not constitute medical advice, please follow doctor's orders";
 "disclaimer.banner.references" = "View References";
-"citation.view_sources" = "Rating Sources";
+"citation.view_sources" = "References";
 "pdf.references_title" = "References";
 
 /* Medical References */
 "references.title" = "References";
-"references.header" = "The glucose reference ranges and health metric standards used in this app are based on the following authoritative medical literature, provided for reference only and not as medical advice.";
+"references.header" = "The links below identify sources for health information shown in the app. This app is for personal logging only and does not provide medical diagnosis, treatment, or medication advice.";
 "references.view_source" = "View Source";
 "references.disclaimer" = "The references above are provided solely to indicate the academic sources of the metrics used in this app and do not constitute diagnosis or treatment advice for any condition. Please consult a qualified healthcare professional for any health concerns.";
 "reference.title.ada" = "ADA Standards of Care";
+"reference.title.hypoglycemia" = "Hypoglycemia-Related Statement";
 "reference.title.tir" = "International TIR Consensus";
 "reference.title.ea1c" = "eA1C Conversion Formula";
-"reference.title.cv" = "CV% Variability Threshold";
+"reference.title.cv" = "Glucose Variability Literature";
 "reference.title.cds" = "China Diabetes Guidelines";
 "reference.title.idf" = "IDF Clinical Recommendations";
 
@@ -234,9 +235,9 @@
 "onboarding.edu.title" = "Learn Key Metrics";
 "onboarding.edu.subtitle" = "Help you understand your glucose data";
 "onboarding.edu.tir_title" = "TIR (Time in Range)";
-"onboarding.edu.tir_desc" = "Percentage of time glucose is within target range. Goal > 70% is good.";
+"onboarding.edu.tir_desc" = "The percentage of glucose records within the range you set.";
 "onboarding.edu.cv_title" = "CV% (Coefficient of Variation)";
-"onboarding.edu.cv_desc" = "Measures glucose variability. < 36% is considered stable.";
+"onboarding.edu.cv_desc" = "Helps observe variability in your glucose records.";
 "onboarding.health.title" = "Health Data Sync";
 "onboarding.health.subtitle" = "After connecting to Apple Health,\nyour glucose data will be automatically backed up to the system Health app.";
 "onboarding.health.benefit1" = "Data backup is more secure";
@@ -297,9 +298,6 @@
 "threshold.fasting_premeal" = "Fasting/Pre-meal";
 "threshold.postmeal" = "Post-meal";
 "threshold.bedtime" = "Bedtime";
-"threshold.ada_fasting" = "ADA Recommended: 4.4-7.2 mmol/L";
-"threshold.ada_postmeal" = "ADA Recommended: <10.0 mmol/L";
-"threshold.ada_bedtime" = "Reference: 5.0-8.3 mmol/L";
 
 /* MedicationType Units */
 "med.unit_insulin" = "Units(U)";
@@ -459,7 +457,6 @@
 "tag.target_range" = "Target Range";
 "tag.lower_limit" = "Lower Limit";
 "tag.upper_limit" = "Upper Limit";
-"tag.reference_advice" = "Reference";
 "tag.hide_warning_title" = "Hide Scene Tag";
 "tag.hide_warning_message" = "This scene has enabled reminders. Hiding it will also hide the reminders.";
 "tag.hide_anyway" = "Hide Anyway";
@@ -713,10 +710,10 @@
 "pdf.record_count" = "%d records (%d days, avg %.1f/day)";
 "pdf.average_glucose" = "Average Glucose: %@ %@";
 "pdf.estimated_a1c" = "Estimated A1C: %.1f%%";
-"pdf.tir" = "TIR: %.1f%% (Target > 70%%)";
-"pdf.tar" = "TAR: %.1f%% (Target < 25%%)";
-"pdf.tbr" = "TBR: %.1f%% (Target < 4%%)";
-"pdf.cv" = "CV%%: %.1f%% (Target < 36%%)";
+"pdf.tir" = "TIR: %.1f%%";
+"pdf.tar" = "TAR: %.1f%%";
+"pdf.tbr" = "TBR: %.1f%%";
+"pdf.cv" = "CV%%: %.1f%%";
 "pdf.cv_insufficient" = "CV%%: Insufficient data";
 "pdf.medication_days" = "Medication Days: %d";
 "pdf.trend_chart" = "Trend Chart";
@@ -932,15 +929,16 @@
 /* Trend View */
 "trend.title" = "Trends";
 "trend.empty.hint" = "Start recording glucose to see your trend chart";
-"trend.tir.target" = "Target > 70%";
-"trend.cv.target" = "Target < 36%";
+"trend.tir.target" = "For reference only";
+"trend.cv.target" = "For reference only";
 
 /* Metric Explanation View */
 "metric.formula" = "Calculation Method";
-"metric.reference_standard" = "Reference Standard";
 "metric.clinical_significance" = "Clinical Significance";
 "metric.practical_use" = "Practical Use";
 "metric.disclaimer" = "This information is for reference only and does not constitute medical advice. Consult your doctor if in doubt.";
+"metric.references_link.title" = "References";
+"metric.references_link.subtitle" = "View literature links related to health information in this app";
 
 /* Daily Summary Card */
 "daily.recorded" = "Recorded";

@@ -60,18 +60,6 @@ enum AppConstants: Sendable {
     /// mmol/L 与 mg/dL 之间的换算因子
     nonisolated static let glucoseConversionFactor: Double = 18.0182
 
-    // MARK: - CV% 阈值
-    // 来源: Monnier L, et al. Diabetes Care, 2017;40(7):832-838.
-
-    /// 波动系数稳定阈值（低于此值认为血糖波动稳定）
-    static let cvStableThreshold: Double = 36.0
-
-    // MARK: - TIR 目标
-    // 来源: Battelino T, et al. Diabetes Care, 2019;42(8):1593-1603.
-
-    /// TIR 达标率目标（>70% 为良好）
-    static let tirGoodThreshold: Double = 70.0
-
     // MARK: - Widget 刷新
 
     /// Widget 刷新间隔（分钟）

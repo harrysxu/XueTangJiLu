@@ -283,12 +283,7 @@ struct DashboardView: View {
     }
 
     private var todayTIRColor: Color? {
-        guard !todayRecords.isEmpty else { return nil }
-        let tir = GlucoseCalculator.contextualTimeInRange(
-            records: todayRecords,
-            settings: settings
-        )
-        return tir >= AppConstants.tirGoodThreshold ? Color("GlucoseNormal") : Color("GlucoseHigh")
+        todayRecords.isEmpty ? nil : Color("BrandPrimary")
     }
 
     // MARK: - 快捷操作条

@@ -188,10 +188,7 @@ struct TrendView: View {
     }
 
     private var cvColor: Color? {
-        guard let cv = GlucoseCalculator.coefficientOfVariation(records: rangeRecords) else {
-            return nil
-        }
-        return cv < AppConstants.cvStableThreshold ? .glucoseNormal : .glucoseHigh
+        GlucoseCalculator.coefficientOfVariation(records: rangeRecords) == nil ? nil : Color("BrandPrimary")
     }
 
     private var tirValue: String {
@@ -204,12 +201,7 @@ struct TrendView: View {
     }
 
     private var tirColor: Color? {
-        guard !rangeRecords.isEmpty else { return nil }
-        let tir = GlucoseCalculator.contextualTimeInRange(
-            records: rangeRecords,
-            settings: settings
-        )
-        return tir >= AppConstants.tirGoodThreshold ? .glucoseNormal : .glucoseHigh
+        rangeRecords.isEmpty ? nil : Color("BrandPrimary")
     }
 }
 

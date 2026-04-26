@@ -35,23 +35,6 @@ enum ThresholdGroup: String, Codable, CaseIterable, Identifiable {
         }
     }
 
-    /// ADA 推荐范围描述
-    var adaRecommendation: String {
-        switch self {
-        case .fasting:       return "ADA 推荐：4.4 - 7.2 mmol/L (80-130 mg/dL)"
-        case .postprandial:  return "ADA 推荐：餐后 2h < 10.0 mmol/L (180 mg/dL)"
-        case .bedtime:       return "建议：5.0 - 7.8 mmol/L (90-140 mg/dL)"
-        }
-    }
-    
-    /// 本地化的ADA推荐范围描述
-    nonisolated var localizedAdaRecommendation: String {
-        switch self {
-        case .fasting:       return String(localized: "threshold.ada_fasting")
-        case .postprandial:  return String(localized: "threshold.ada_postmeal")
-        case .bedtime:       return String(localized: "threshold.ada_bedtime")
-        }
-    }
 }
 
 /// 用餐场景

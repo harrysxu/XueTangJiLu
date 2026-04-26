@@ -59,11 +59,7 @@ struct ThresholdConfig: Codable, Equatable, Sendable {
     /// 存在则优先使用，不存在则回退到所属分组默认
     var tagOverrides: [String: ThresholdRange]
 
-    /// 默认配置
-    /// 来源: ADA Standards of Care in Diabetes—2026.
-    /// 空腹/餐前: 80-130 mg/dL (4.4-7.2 mmol/L)
-    /// 餐后: <180 mg/dL (<10.0 mmol/L)
-    /// 睡前: 90-150 mg/dL (5.0-8.3 mmol/L)
+    /// 默认配置，用户可在设置中自定义
     static let defaults = ThresholdConfig(
         groupDefaults: [
             ThresholdGroup.fasting.rawValue:       ThresholdRange(low: 4.4, high: 7.2),
@@ -517,7 +513,8 @@ final class UserSettings {
         } else if thresholdConfigData != nil && other.thresholdConfigData != nil {
             var myConfig = thresholdConfig
             let otherConfig = other.thresholdConfig
-            for (key, value) in otherConfig.tagOverrides where myConfig.tagOverrides[key] == nil {
+            for (key, value) in otherConfig.tagOverrides {
+                guard !myConfig.tagOverrides.keys.contains(key) else { continue }
                 myConfig.tagOverrides[key] = value
             }
             thresholdConfig = myConfig

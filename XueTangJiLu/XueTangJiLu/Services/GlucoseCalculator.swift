@@ -50,7 +50,6 @@ struct GlucoseCalculator {
     }
 
     /// 计算变异系数 (CV%)
-    /// CV < 36% 认为血糖波动稳定
     static func coefficientOfVariation(records: [GlucoseRecord]) -> Double? {
         guard let avg = estimatedAverageGlucose(records: records),
               let sd = standardDeviation(records: records),

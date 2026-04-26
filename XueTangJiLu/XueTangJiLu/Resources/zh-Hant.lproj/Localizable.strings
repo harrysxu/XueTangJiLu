@@ -131,8 +131,8 @@
 "statistics.cv" = "波動係數 (CV%)";
 "statistics.cv.label" = "波動係數";
 "statistics.minmax" = "最高 / 最低";
-"statistics.ref.cv" = "參考 < 36%";
-"statistics.ref.tir" = "參考 > 70%";
+"statistics.ref.cv" = "僅供參考";
+"statistics.ref.tir" = "僅供參考";
 "statistics.weekly" = "週對比";
 
 /* Profile */
@@ -167,7 +167,7 @@
 "achievement.streak" = "連續記錄";
 "achievement.first" = "初次記錄";
 "achievement.hundred" = "百次記錄";
-"achievement.tir" = "TIR達標";
+"achievement.tir" = "規律記錄";
 
 /* Reminders */
 "reminder.title" = "提醒設定";
@@ -197,21 +197,22 @@
 "disclaimer.description" = "控糖幫手旨在幫助您記錄和瞭解血糖數據,但不應作為醫療決策的唯一依據。請定期複查,聽從醫生專業指導。";
 "disclaimer.navigation_title" = "使用須知";
 "disclaimer.accept" = "我已知曉";
-"disclaimer.item5" = "血糖分級標準參考權威醫學文獻,可在設定中查看參考來源";
+"disclaimer.item5" = "健康資訊來源可在設定中的參考文獻頁面查看";
 "disclaimer.banner" = "數據僅供參考,不構成醫療建議,請遵醫囑";
 "disclaimer.banner.references" = "查看參考來源";
-"citation.view_sources" = "分級標準來源";
+"citation.view_sources" = "參考文獻";
 "pdf.references_title" = "參考文獻";
 
 /* Medical References */
 "references.title" = "參考來源";
-"references.header" = "本應用中的血糖參考範圍及健康指標標準均來自以下權威醫學文獻，僅供參考，不構成醫療建議。";
+"references.header" = "以下文獻連結用於說明本應用健康資訊的出處。應用僅用於個人記錄，不提供醫療診斷、治療或用藥建議。";
 "references.view_source" = "查看原文";
 "references.disclaimer" = "以上參考文獻僅用於說明本應用所採用指標的學術來源，不構成對任何疾病的診斷或治療建議。如有健康問題，請諮詢專業醫生。";
 "reference.title.ada" = "ADA 診療標準";
+"reference.title.hypoglycemia" = "低血糖相關聲明";
 "reference.title.tir" = "國際 TIR 共識";
 "reference.title.ea1c" = "eA1C 換算公式";
-"reference.title.cv" = "CV% 波動閾值";
+"reference.title.cv" = "血糖波動相關文獻";
 "reference.title.cds" = "中國糖尿病防治指南";
 "reference.title.idf" = "IDF 臨床實踐建議";
 
@@ -234,9 +235,9 @@
 "onboarding.edu.title" = "瞭解關鍵指標";
 "onboarding.edu.subtitle" = "幫助您更好地理解血糖數據";
 "onboarding.edu.tir_title" = "TIR（達標率）";
-"onboarding.edu.tir_desc" = "血糖在目標範圍內的時間比例。目標 > 70% 為良好。";
+"onboarding.edu.tir_desc" = "血糖記錄落在您設定範圍內的比例。";
 "onboarding.edu.cv_title" = "CV%（波動係數）";
-"onboarding.edu.cv_desc" = "衡量血糖波動程度。< 36% 認為穩定。";
+"onboarding.edu.cv_desc" = "用於觀察血糖記錄的波動情況。";
 "onboarding.health.title" = "健康數據同步";
 "onboarding.health.subtitle" = "連接 Apple Health 後，\n您的血糖數據將自動備份到系統「健康」應用中。";
 "onboarding.health.benefit1" = "數據備份更安全";
@@ -314,9 +315,6 @@
 "threshold.fasting_premeal" = "空腹/餐前";
 "threshold.postmeal" = "餐後";
 "threshold.bedtime" = "睡前";
-"threshold.ada_fasting" = "ADA推薦：4.4-7.2 mmol/L";
-"threshold.ada_postmeal" = "ADA推薦：<10.0 mmol/L";
-"threshold.ada_bedtime" = "參考建議：5.0-8.3 mmol/L";
 
 /* MedicationType Units */
 "med.unit_insulin" = "單位(U)";
@@ -476,7 +474,6 @@
 "tag.target_range" = "達標範圍";
 "tag.lower_limit" = "下限";
 "tag.upper_limit" = "上限";
-"tag.reference_advice" = "參考建議";
 "tag.hide_warning_title" = "隱藏場景標籤";
 "tag.hide_warning_message" = "該場景有已啟用的提醒，隱藏後提醒也將不再顯示。";
 "tag.hide_anyway" = "仍然隱藏";
@@ -696,10 +693,10 @@
 "pdf.record_count" = "%d 次（%d 天有記錄，日均 %.1f 次）";
 "pdf.average_glucose" = "平均血糖：%@ %@";
 "pdf.estimated_a1c" = "預估 A1C：%.1f%%";
-"pdf.tir" = "達標率 (TIR)：%.1f%%（目標 > 70%%）";
-"pdf.tar" = "高於範圍 (TAR)：%.1f%%（目標 < 25%%）";
-"pdf.tbr" = "低於範圍 (TBR)：%.1f%%（目標 < 4%%）";
-"pdf.cv" = "波動系數 (CV%%)：%.1f%%（目標 < 36%%）";
+"pdf.tir" = "達標率 (TIR)：%.1f%%";
+"pdf.tar" = "高於範圍 (TAR)：%.1f%%";
+"pdf.tbr" = "低於範圍 (TBR)：%.1f%%";
+"pdf.cv" = "波動係數 (CV%%)：%.1f%%";
 "pdf.cv_insufficient" = "波動系數 (CV%%)：數據不足";
 "pdf.medication_days" = "用藥天數：%d 天";
 "pdf.trend_chart" = "趨勢圖表";
@@ -907,15 +904,16 @@
 /* Trend View */
 "trend.title" = "趨勢";
 "trend.empty.hint" = "開始記錄血糖後，這裡將展示您的趨勢圖表";
-"trend.tir.target" = "目標 > 70%";
-"trend.cv.target" = "目標 < 36%";
+"trend.tir.target" = "僅供參考";
+"trend.cv.target" = "僅供參考";
 
 /* Metric Explanation View */
 "metric.formula" = "計算方法";
-"metric.reference_standard" = "參考標準";
 "metric.clinical_significance" = "臨床意義";
 "metric.practical_use" = "輔助作用";
 "metric.disclaimer" = "本說明僅供參考，不構成醫療建議。如有疑問請諮詢專業醫生。";
+"metric.references_link.title" = "參考文獻";
+"metric.references_link.subtitle" = "查看與本應用健康資訊相關的文獻連結";
 
 /* Daily Summary Card */
 "daily.recorded" = "已記錄";

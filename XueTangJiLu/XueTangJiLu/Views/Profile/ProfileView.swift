@@ -186,13 +186,8 @@ struct ProfileView: View {
                     achievementBadge(
                         icon: "target",
                         title: String(localized: "achievement.tir"),
-                        subtitle: "> 70%",
-                        isAchieved: {
-                            let week = allRecords.filter { $0.timestamp >= Date.daysAgo(7) }
-                            guard !week.isEmpty else { return false }
-                            let tir = GlucoseCalculator.contextualTimeInRange(records: week, settings: settings)
-                            return tir >= 70
-                        }(),
+                        subtitle: String(localized: "statistics.ref.tir"),
+                        isAchieved: allRecords.count >= 30,
                         color: Color("GlucoseNormal")
                     )
                 }

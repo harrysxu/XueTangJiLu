@@ -58,7 +58,7 @@ struct MedicalReferencesView: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .lineSpacing(2)
-            
+
             if let urlString = ref.url, let url = URL(string: urlString) {
                 Link(destination: url) {
                     HStack(spacing: 4) {
@@ -70,6 +70,12 @@ struct MedicalReferencesView: View {
                     .foregroundStyle(.blue)
                 }
                 .padding(.top, 2)
+
+                Text(urlString)
+                    .font(.caption2.monospaced())
+                    .foregroundStyle(.tertiary)
+                    .textSelection(.enabled)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(AppConstants.Spacing.lg)

@@ -435,9 +435,7 @@ struct StatisticsView: View {
                                             .frame(height: 14)
 
                                         RoundedRectangle(cornerRadius: 4)
-                                            .fill(item.tir >= AppConstants.tirGoodThreshold
-                                                  ? Color("GlucoseNormal")
-                                                  : (item.tir >= 50 ? Color("GlucoseHigh") : Color("GlucoseVeryHigh")))
+                                            .fill(Color("BrandPrimary"))
                                             .frame(width: max(4, geo.size.width * item.tir / 100), height: 14)
                                     }
                                 }
@@ -446,7 +444,7 @@ struct StatisticsView: View {
                                 Text("\(Int(item.tir))%")
                                     .font(.caption.monospacedDigit().weight(.medium))
                                     .frame(width: 40, alignment: .trailing)
-                                    .foregroundStyle(item.tir >= AppConstants.tirGoodThreshold ? Color("GlucoseNormal") : Color("GlucoseHigh"))
+                                    .foregroundStyle(Color("BrandPrimary"))
                             }
                         }
                     }
@@ -1170,7 +1168,7 @@ struct StatisticsView: View {
                         let tir = Double(stat.inRange) / Double(stat.count) * 100
                         Text("\(Int(tir))%")
                             .font(.caption2.monospacedDigit())
-                            .foregroundStyle(tir >= AppConstants.tirGoodThreshold ? Color("GlucoseNormal") : Color("GlucoseHigh"))
+                            .foregroundStyle(Color("BrandPrimary"))
                             .frame(width: 40, alignment: .trailing)
                     }
                 }
@@ -1236,8 +1234,7 @@ struct StatisticsView: View {
     }
 
     private var cvColor: Color? {
-        guard let cv = GlucoseCalculator.coefficientOfVariation(records: rangeRecords) else { return nil }
-        return cv < AppConstants.cvStableThreshold ? Color("GlucoseNormal") : Color("GlucoseHigh")
+        GlucoseCalculator.coefficientOfVariation(records: rangeRecords) == nil ? nil : Color("BrandPrimary")
     }
 
     private var tirValue: String {
@@ -1254,14 +1251,7 @@ struct StatisticsView: View {
 
     private var tirColor: Color? {
         guard !rangeRecords.isEmpty else { return nil }
-        let tir: Double
-        if chartViewModel.selectedTagFilter == .all {
-            tir = GlucoseCalculator.contextualTimeInRange(records: rangeRecords, settings: settings)
-        } else {
-            let range = effectiveRange
-            tir = GlucoseCalculator.timeInRange(records: rangeRecords, low: range.low, high: range.high)
-        }
-        return tir >= AppConstants.tirGoodThreshold ? Color("GlucoseNormal") : Color("GlucoseHigh")
+        return Color("BrandPrimary")
     }
 }
 

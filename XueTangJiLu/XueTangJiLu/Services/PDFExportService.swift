@@ -118,10 +118,10 @@ struct PDFExportService {
                     String(localized: "pdf.record_count", defaultValue: "\(records.count) 次（\(daysWithRecords) 天有记录，日均 \(String(format: "%.1f", avgPerDay)) 次）"),
                     String(localized: "pdf.average_glucose", defaultValue: "平均血糖：\(displayValue) \(unit.rawValue)"),
                     String(localized: "pdf.estimated_a1c", defaultValue: "预估 A1C：\(String(format: "%.1f%%", a1c))"),
-                    String(localized: "pdf.tir", defaultValue: "达标率 (TIR)：\(String(format: "%.1f%%", tir))（目标 > 70%）"),
-                    String(localized: "pdf.tar", defaultValue: "高于范围 (TAR)：\(String(format: "%.1f%%", tar))（目标 < 25%）"),
-                    String(localized: "pdf.tbr", defaultValue: "低于范围 (TBR)：\(String(format: "%.1f%%", tbr))（目标 < 4%）"),
-                    cv != nil ? String(localized: "pdf.cv", defaultValue: "波动系数 (CV%)：\(String(format: "%.1f%%", cv!))（目标 < 36%）") : String(localized: "pdf.cv_insufficient"),
+                    String(localized: "pdf.tir", defaultValue: "达标率 (TIR)：\(String(format: "%.1f%%", tir))"),
+                    String(localized: "pdf.tar", defaultValue: "高于范围 (TAR)：\(String(format: "%.1f%%", tar))"),
+                    String(localized: "pdf.tbr", defaultValue: "低于范围 (TBR)：\(String(format: "%.1f%%", tbr))"),
+                    cv != nil ? String(localized: "pdf.cv", defaultValue: "波动系数 (CV%)：\(String(format: "%.1f%%", cv!))") : String(localized: "pdf.cv_insufficient"),
                     String(localized: "pdf.medication_days", defaultValue: "用药天数：\(medicationDays) 天")
                 ]
 
@@ -481,10 +481,10 @@ struct PDFExportService {
                     (String(localized: "pdf.total_records"), "\(monthRecords.count) 次（\(daysWithRecords) 天有记录，日均 \(String(format: "%.1f", avgPerDay)) 次）"),
                     (String(localized: "statistics.average"), "\(GlucoseUnitConverter.displayString(mmolLValue: avg, in: unit)) \(unit.rawValue)"),
                     (String(localized: "statistics.eA1C"), String(format: "%.1f%%", a1c)),
-                    (String(localized: "statistics.tir"), String(format: "%.1f%%（目标 > 70%%）", tir)),
-                    ("TAR", String(format: "%.1f%%（目标 < 25%%）", tar)),
-                    ("TBR", String(format: "%.1f%%（目标 < 4%%）", tbr)),
-                    (String(localized: "statistics.cv"), cv != nil ? String(format: "%.1f%%（目标 < 36%%）", cv!) : String(localized: "common.insufficient_data")),
+                    (String(localized: "statistics.tir"), String(format: "%.1f%%", tir)),
+                    ("TAR", String(format: "%.1f%%", tar)),
+                    ("TBR", String(format: "%.1f%%", tbr)),
+                    (String(localized: "statistics.cv"), cv != nil ? String(format: "%.1f%%", cv!) : String(localized: "common.insufficient_data")),
                     (String(localized: "pdf.medication_days").replacingOccurrences(of: "：%d 天", with: ""), "\(Set(monthMedications.map { calendar.startOfDay(for: $0.timestamp) }).count) 天")
                 ]
 
