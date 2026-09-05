@@ -82,6 +82,7 @@ struct MealPhotoView: View {
                     Button(String(localized: "save")) { saveMeal() }
                         .disabled(!isSaveEnabled || isSaving)
                         .fontWeight(.semibold)
+                        .accessibilityIdentifier("saveMealRecord")
                 }
             }
             .sheet(isPresented: $showCamera) {
@@ -160,6 +161,7 @@ struct MealPhotoView: View {
                 .padding(AppConstants.Spacing.md)
                 .background(Color(.tertiarySystemGroupedBackground))
                 .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.input))
+                .accessibilityIdentifier("mealDescriptionField")
         }
     }
     
@@ -184,6 +186,7 @@ struct MealPhotoView: View {
             .foregroundStyle(showPhotoSection ? .primary : .secondary)
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("mealPhotoToggle")
     }
 
     // MARK: - 照片区域
@@ -229,6 +232,7 @@ struct MealPhotoView: View {
                         .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.buttonMedium))
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("mealCameraButton")
 
                     PhotosPicker(
                         selection: $selectedItem,
@@ -247,6 +251,7 @@ struct MealPhotoView: View {
                         .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.buttonMedium))
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("mealPhotoLibraryButton")
                 }
                 .foregroundStyle(.secondary)
             }
@@ -281,6 +286,7 @@ struct MealPhotoView: View {
             }
             .foregroundStyle(.secondary)
         }
+        .accessibilityIdentifier("mealDateButton")
         .sheet(isPresented: $showDatePicker) {
             NavigationStack {
                 DatePicker(String(localized: "select.datetime"), selection: $selectedDate, in: ...Date.now, displayedComponents: [.date, .hourAndMinute])
@@ -309,6 +315,7 @@ struct MealPhotoView: View {
                 .padding(AppConstants.Spacing.md)
                 .background(Color(.tertiarySystemGroupedBackground))
                 .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.input))
+                .accessibilityIdentifier("mealNoteField")
         }
     }
 

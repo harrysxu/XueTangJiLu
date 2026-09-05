@@ -28,14 +28,14 @@ struct GlucoseRecordTests {
         let record = GlucoseRecord(
             value: 7.2,
             timestamp: timestamp,
-            sceneTagId: "beforeBreakfast",
+            sceneTagId: MealContext.beforeBreakfast.rawValue,
             note: "空腹测量",
             source: "manual"
         )
         
         #expect(record.value == 7.2)
         #expect(record.timestamp == timestamp)
-        #expect(record.sceneTagId == "beforeBreakfast")
+        #expect(record.sceneTagId == MealContext.beforeBreakfast.rawValue)
         #expect(record.note == "空腹测量")
         #expect(record.source == "manual")
     }
@@ -87,7 +87,7 @@ struct GlucoseRecordTests {
     
     @Test("内置场景标签")
     func testBuiltInMealContext() {
-        let record = GlucoseRecord(value: 5.5, sceneTagId: "beforeBreakfast")
+        let record = GlucoseRecord(value: 5.5, sceneTagId: MealContext.beforeBreakfast.rawValue)
         
         #expect(record.builtInMealContext == .beforeBreakfast)
     }
@@ -104,18 +104,18 @@ struct GlucoseRecordTests {
     
     @Test("去重键生成")
     func testDeduplicationKey() {
-        let record = GlucoseRecord(value: 5.6, timestamp: Date.now, sceneTagId: "beforeBreakfast")
+        let record = GlucoseRecord(value: 5.6, timestamp: Date.now, sceneTagId: MealContext.beforeBreakfast.rawValue)
         
         let key = record.deduplicationKey
         #expect(key.contains("5.6"))
-        #expect(key.contains("beforeBreakfast"))
+        #expect(key.contains(MealContext.beforeBreakfast.rawValue))
     }
     
     @Test("重复记录判断 - 相同")
     func testIsDuplicateSame() {
         let timestamp = Date.now
-        let record1 = GlucoseRecord(value: 5.6, timestamp: timestamp, sceneTagId: "beforeBreakfast")
-        let record2 = GlucoseRecord(value: 5.6, timestamp: timestamp, sceneTagId: "beforeBreakfast")
+        let record1 = GlucoseRecord(value: 5.6, timestamp: timestamp, sceneTagId: MealContext.beforeBreakfast.rawValue)
+        let record2 = GlucoseRecord(value: 5.6, timestamp: timestamp, sceneTagId: MealContext.beforeBreakfast.rawValue)
         
         #expect(record1.isDuplicate(of: record2))
     }

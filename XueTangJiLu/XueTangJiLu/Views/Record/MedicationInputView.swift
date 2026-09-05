@@ -47,6 +47,7 @@ struct MedicationInputView: View {
                     }
                     .disabled(!viewModel.isSaveEnabled || viewModel.isSaving)
                     .fontWeight(.semibold)
+                    .accessibilityIdentifier("saveMedicationRecord")
                 }
             }
         }
@@ -64,6 +65,7 @@ struct MedicationInputView: View {
                 .onChange(of: viewModel.dosageText) { _, newValue in
                     viewModel.validateDosageInput(newValue)
                 }
+                .accessibilityIdentifier("medicationDosageField")
 
             Text(viewModel.selectedType.localizedUnitLabel)
                 .font(.caption)
@@ -113,6 +115,7 @@ struct MedicationInputView: View {
             .background(Color(.tertiarySystemGroupedBackground))
             .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.input))
             .padding(.horizontal, AppConstants.Spacing.lg)
+            .accessibilityIdentifier("medicationNameField")
     }
 
     // MARK: - 日期时间
@@ -123,6 +126,7 @@ struct MedicationInputView: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
+        .accessibilityIdentifier("medicationDateButton")
         .sheet(isPresented: $showDatePicker) {
             NavigationStack {
                 DatePicker(

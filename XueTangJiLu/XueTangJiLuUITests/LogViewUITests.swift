@@ -13,7 +13,8 @@ final class LogViewUITests: XCTestCase {
     
     override func setUp() {
         continueAfterFailure = false
-        app.launchArguments.append("--uitesting")
+        XCUIDevice.shared.orientation = .portrait
+        app.launchArguments += ["--uitesting", "--uitesting-seeded-data"]
         app.launch()
     }
     
@@ -36,8 +37,8 @@ final class LogViewUITests: XCTestCase {
         switchToTab("记录", in: app)
         
         // 如果有记录，应该显示时间轴
-        let recordsList = app.scrollViews.firstMatch
-        XCTAssertTrue(recordsList.exists, "记录列表应该存在")
+        let firstRecord = app.cells.firstMatch
+        XCTAssertTrue(waitForElement(firstRecord, timeout: 3), "记录列表应该存在")
     }
     
     // MARK: - 添加记录测试
@@ -47,13 +48,17 @@ final class LogViewUITests: XCTestCase {
         switchToTab("记录", in: app)
         
         // 查找添加按钮（FAB或工具栏按钮）
-        let addButton = app.buttons.matching(NSPredicate(format: "identifier CONTAINS 'add' OR label CONTAINS '添加' OR label CONTAINS '+'")).firstMatch
+        let addButton = app.buttons["添加记录"]
         
         if waitForElement(addButton, timeout: 3) {
             addButton.tap()
+
+            let addGlucoseButton = app.buttons["记录血糖"]
+            XCTAssertTrue(waitForElement(addGlucoseButton, timeout: 3), "添加菜单应该包含血糖录入")
+            addGlucoseButton.tap()
             
             // 应该打开录入页
-            let preview = app.staticTexts["glucosePreview"]
+            let preview = app.textFields["glucosePreview"]
             XCTAssertTrue(waitForElement(preview), "应该打开录入页")
             
             // 返回
@@ -85,11 +90,14 @@ final class LogViewUITests: XCTestCase {
         switchToTab("记录", in: app)
         
         // 验证日期分组标题存在
-        let todayText = app.staticTexts["今天"]
-        let yesterdayText = app.staticTexts["昨天"]
+        let todayText = app.staticTexts["今日记录"]
+        let yesterdayText = app.staticTexts["昨日记录"]
         
         // 至少应该有一个日期标题
-        XCTAssertTrue(todayText.exists || yesterdayText.exists, "应该有日期分组")
+        XCTAssertTrue(
+            waitForElement(todayText, timeout: 3) || yesterdayText.exists,
+            "应该有日期分组"
+        )
     }
     
     // MARK: - 记录详情测试

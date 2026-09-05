@@ -43,7 +43,8 @@ struct GlucoseUnitConverter: Sendable {
     nonisolated static func displayString(mmolLValue: Double, in unit: GlucoseUnit) -> String {
         switch unit {
         case .mmolL:
-            return String(format: "%.1f", mmolLValue)
+            let rounded = (mmolLValue * 10).rounded() / 10
+            return String(format: "%.1f", rounded)
         case .mgdL:
             return String(format: "%.0f", toMgDL(mmolLValue))
         }

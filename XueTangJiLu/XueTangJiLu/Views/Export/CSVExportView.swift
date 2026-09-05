@@ -134,6 +134,7 @@ struct CSVExportView: View {
                 }
             }
             .pickerStyle(.segmented)
+            .accessibilityIdentifier("csvRecordTypePicker")
         }
         .padding(AppConstants.Spacing.lg)
         .background(Color.cardBackground)
@@ -187,6 +188,7 @@ struct CSVExportView: View {
                 .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.buttonLarge))
         }
         .disabled(filteredCount == 0)
+        .accessibilityIdentifier("csvExportButton")
     }
     
     // MARK: - 方法

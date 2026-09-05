@@ -78,12 +78,7 @@ final class GlucoseRecord {
 
     /// 格式化显示值
     func displayValue(in unit: GlucoseUnit) -> String {
-        switch unit {
-        case .mmolL:
-            return String(format: "%.1f", value)
-        case .mgdL:
-            return String(format: "%.0f", valueInMgDL)
-        }
+        GlucoseUnitConverter.displayString(mmolLValue: value, in: unit)
     }
 
     // MARK: - 初始化

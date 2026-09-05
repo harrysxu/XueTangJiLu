@@ -107,6 +107,7 @@ struct RecordInputView: View {
                     }
                     .disabled(!viewModel.isSaveEnabled(unit: unit) || viewModel.isSaving)
                     .fontWeight(.semibold)
+                    .accessibilityIdentifier("saveGlucoseRecord")
                 }
             }
             .featureLockAlert(isPresented: $showUpgradeAlert, feature: .unlimitedRecords)
@@ -263,6 +264,7 @@ struct RecordInputView: View {
             .background(Color(.quaternarySystemFill))
             .clipShape(Capsule())
         }
+        .accessibilityIdentifier("glucoseDateButton")
         .sheet(isPresented: $showDatePicker) {
             NavigationStack {
                 VStack(spacing: 0) {
@@ -322,6 +324,7 @@ struct RecordInputView: View {
             .background(Color(.tertiarySystemGroupedBackground))
             .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.input))
             .padding(.horizontal, AppConstants.Spacing.lg)
+            .accessibilityIdentifier("glucoseNoteField")
     }
 
     

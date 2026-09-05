@@ -9,6 +9,42 @@ import Foundation
 import UserNotifications
 import Observation
 
+protocol NotificationCenterClient: AnyObject {
+    func authorizationStatus() async -> UNAuthorizationStatus
+    func requestAuthorization(options: UNAuthorizationOptions) async throws -> Bool
+    func add(_ request: UNNotificationRequest) async throws
+    func removeAllPendingNotificationRequests()
+    func pendingNotificationRequests() async -> [UNNotificationRequest]
+}
+
+final class SystemNotificationCenterClient: NotificationCenterClient {
+    private let center: UNUserNotificationCenter
+
+    init(center: UNUserNotificationCenter = .current()) {
+        self.center = center
+    }
+
+    func authorizationStatus() async -> UNAuthorizationStatus {
+        await center.notificationSettings().authorizationStatus
+    }
+
+    func requestAuthorization(options: UNAuthorizationOptions) async throws -> Bool {
+        try await center.requestAuthorization(options: options)
+    }
+
+    func add(_ request: UNNotificationRequest) async throws {
+        try await center.add(request)
+    }
+
+    func removeAllPendingNotificationRequests() {
+        center.removeAllPendingNotificationRequests()
+    }
+
+    func pendingNotificationRequests() async -> [UNNotificationRequest] {
+        await center.pendingNotificationRequests()
+    }
+}
+
 /// 提醒通知管理器
 @Observable
 final class NotificationManager {
@@ -16,11 +52,19 @@ final class NotificationManager {
     /// 通知授权状态
     private(set) var isAuthorized = false
 
+    @ObservationIgnored
+    private let notificationCenter: any NotificationCenterClient
+
+    init(notificationCenter: any NotificationCenterClient = SystemNotificationCenterClient()) {
+        self.notificationCenter = notificationCenter
+    }
+
     /// 请求通知权限
     func requestAuthorization() async -> Bool {
         do {
-            let granted = try await UNUserNotificationCenter.current()
-                .requestAuthorization(options: [.alert, .sound, .badge])
+            let granted = try await notificationCenter.requestAuthorization(
+                options: [.alert, .sound, .badge]
+            )
             isAuthorized = granted
             return granted
         } catch {
@@ -33,8 +77,8 @@ final class NotificationManager {
 
     /// 检查当前授权状态
     func checkAuthorizationStatus() async {
-        let settings = await UNUserNotificationCenter.current().notificationSettings()
-        isAuthorized = settings.authorizationStatus == .authorized
+        let status = await notificationCenter.authorizationStatus()
+        isAuthorized = status == .authorized
     }
 
     // MARK: - 测量提醒
@@ -58,13 +102,14 @@ final class NotificationManager {
         print("🔔 开始调度提醒，共 \(enabledReminders.count) 个")
         #endif
         
-        let center = UNUserNotificationCenter.current()
-        let settings = await center.notificationSettings()
+        let status = await notificationCenter.authorizationStatus()
         
-        switch settings.authorizationStatus {
+        switch status {
         case .notDetermined:
             do {
-                let granted = try await center.requestAuthorization(options: [.alert, .sound, .badge])
+                let granted = try await notificationCenter.requestAuthorization(
+                    options: [.alert, .sound, .badge]
+                )
                 if granted {
                     isAuthorized = true
                 } else {
@@ -86,8 +131,6 @@ final class NotificationManager {
     
     /// 实际执行调度逻辑
     private func doScheduleReminders(_ reminders: [ReminderConfig], sceneTags: [SceneTag]) async {
-        let center = UNUserNotificationCenter.current()
-        
         for reminder in reminders {
             let content = UNMutableNotificationContent()
             content.title = String(localized: "notification.glucose_reminder_title")
@@ -113,7 +156,7 @@ final class NotificationManager {
             )
 
             do {
-                try await center.add(request)
+                try await notificationCenter.add(request)
                 #if DEBUG
                 print("✅ 已调度提醒: \(label) at \(reminder.hour):\(String(format: "%02d", reminder.minute))")
                 if let nextDate = trigger.nextTriggerDate() {
@@ -130,29 +173,30 @@ final class NotificationManager {
 
     /// 移除所有提醒
     func removeAllReminders() {
-        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+        notificationCenter.removeAllPendingNotificationRequests()
     }
     
     // MARK: - 调试功能
     
     /// 获取所有待处理的通知（用于调试）
     func getPendingNotifications() async -> [UNNotificationRequest] {
-        return await UNUserNotificationCenter.current().pendingNotificationRequests()
+        await notificationCenter.pendingNotificationRequests()
     }
     
     /// 发送测试通知（立即触发，用于调试）
     func sendTestNotification(label: String) async {
-        let center = UNUserNotificationCenter.current()
-        let settings = await center.notificationSettings()
+        let status = await notificationCenter.authorizationStatus()
         
         #if DEBUG
-        print("🔍 通知权限状态: \(settings.authorizationStatus.rawValue)")
+        print("🔍 通知权限状态: \(status.rawValue)")
         #endif
         
-        switch settings.authorizationStatus {
+        switch status {
         case .notDetermined:
             do {
-                let granted = try await center.requestAuthorization(options: [.alert, .sound, .badge])
+                let granted = try await notificationCenter.requestAuthorization(
+                    options: [.alert, .sound, .badge]
+                )
                 if granted {
                     isAuthorized = true
                 } else {
@@ -184,7 +228,7 @@ final class NotificationManager {
         )
         
         do {
-            try await center.add(request)
+            try await notificationCenter.add(request)
             #if DEBUG
             print("✅ 测试通知已调度，3秒后触发")
             #endif

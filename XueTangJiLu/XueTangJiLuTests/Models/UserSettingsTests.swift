@@ -62,9 +62,10 @@ struct UserSettingsTests {
     func testSceneTagForId() {
         let settings = UserSettings()
         
-        let tag = settings.sceneTag(for: "beforeBreakfast")
+        let tagId = MealContext.beforeBreakfast.rawValue
+        let tag = settings.sceneTag(for: tagId)
         #expect(tag != nil)
-        #expect(tag?.id == "beforeBreakfast")
+        #expect(tag?.id == tagId)
     }
     
     // MARK: - 阈值配置测试

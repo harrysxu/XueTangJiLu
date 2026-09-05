@@ -91,7 +91,7 @@ struct SettingsView: View {
         Section(String(localized: "settings.glucose_preferences")) {
             // 单位选择
             NavigationLink {
-                UnitPickerView()
+                UnitPickerView(settings: settings)
             } label: {
                 HStack {
                     Text(String(localized: "settings.unit"))

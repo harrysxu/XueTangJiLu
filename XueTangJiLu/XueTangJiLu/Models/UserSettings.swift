@@ -406,18 +406,14 @@ final class UserSettings {
     /// 阈值配置（分组默认 + 单标签覆盖）
     nonisolated var thresholdConfig: ThresholdConfig {
         get {
-            MainActor.assumeIsolated {
-                guard let data = thresholdConfigData,
-                      let decoded = try? JSONDecoder().decode(ThresholdConfig.self, from: data) else {
-                    return ThresholdConfig.defaults
-                }
-                return decoded
+            guard let data = thresholdConfigData,
+                  let decoded = try? JSONDecoder().decode(ThresholdConfig.self, from: data) else {
+                return ThresholdConfig.defaults
             }
+            return decoded
         }
         set {
-            MainActor.assumeIsolated {
-                thresholdConfigData = try? JSONEncoder().encode(newValue)
-            }
+            thresholdConfigData = try? JSONEncoder().encode(newValue)
         }
     }
 

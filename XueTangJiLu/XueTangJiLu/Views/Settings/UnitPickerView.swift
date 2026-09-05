@@ -10,18 +10,17 @@ import SwiftData
 
 /// 单位选择页面
 struct UnitPickerView: View {
-    @Query private var settingsArray: [UserSettings]
-
-    private var settings: UserSettings? {
-        settingsArray.first
-    }
+    @Environment(\.modelContext) private var modelContext
+    @Bindable var settings: UserSettings
 
     var body: some View {
         List {
             ForEach(GlucoseUnit.allCases, id: \.self) { unit in
                 Button(action: {
                     HapticManager.selection()
-                    settings?.preferredUnit = unit
+                    settings.preferredUnitRawValue = unit.rawValue
+                    settings.lastModified = .now
+                    try? modelContext.save()
                 }) {
                     HStack {
                         VStack(alignment: .leading, spacing: 4) {
@@ -36,7 +35,7 @@ struct UnitPickerView: View {
 
                         Spacer()
 
-                        if settings?.preferredUnit == unit {
+                        if settings.preferredUnitRawValue == unit.rawValue {
                             Image(systemName: "checkmark")
                                 .foregroundStyle(Color.brandPrimary)
                                 .fontWeight(.semibold)
@@ -60,7 +59,7 @@ struct UnitPickerView: View {
 
 #Preview {
     NavigationStack {
-        UnitPickerView()
+        UnitPickerView(settings: UserSettings())
     }
     .modelContainer(for: [UserSettings.self], inMemory: true)
 }

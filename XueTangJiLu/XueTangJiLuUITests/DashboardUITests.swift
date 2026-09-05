@@ -13,6 +13,7 @@ final class DashboardUITests: XCTestCase {
     
     override func setUp() {
         continueAfterFailure = false
+        XCUIDevice.shared.orientation = .portrait
         app.launchArguments.append("--uitesting")
         app.launch()
     }
@@ -45,7 +46,7 @@ final class DashboardUITests: XCTestCase {
         safeTap(addButton)
         
         // 应该打开录入页
-        let preview = app.staticTexts["glucosePreview"]
+        let preview = app.textFields["glucosePreview"]
         XCTAssertTrue(waitForElement(preview), "应该打开血糖录入页")
         
         // 返回
@@ -82,9 +83,9 @@ final class DashboardUITests: XCTestCase {
     @MainActor
     func testTodayTimelineDisplayed() {
         // 验证今日记录部分存在
-        let todaySection = app.staticTexts["今日记录"]
+        let todaySection = app.descendants(matching: .any)["todayRecordsTitle"]
         
-        if todaySection.exists {
+        if waitForElement(todaySection, timeout: 3) {
             XCTAssertTrue(todaySection.isHittable, "今日记录标题应该可见")
         }
     }

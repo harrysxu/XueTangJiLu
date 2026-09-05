@@ -17,6 +17,7 @@ struct CloudKitSyncManagerTests {
     
     @Test("初始状态为idle")
     func testInitialState() {
+        UserDefaults.standard.removeObject(forKey: "cloudkit_last_sync_date")
         let manager = CloudKitSyncManager()
         
         #expect(manager.currentState == .idle)
@@ -179,6 +180,7 @@ struct CloudKitSyncManagerTests {
     
     @Test("最后同步时间字符串")
     func testLastSyncTimeString() {
+        UserDefaults.standard.removeObject(forKey: "cloudkit_last_sync_date")
         let manager = CloudKitSyncManager()
         
         #expect(manager.lastSyncTimeString == "从未同步")

@@ -47,6 +47,10 @@ struct DashboardView: View {
     private var todayMeals: [MealRecord] {
         meals.filter { $0.timestamp.isToday }
     }
+
+    private var hasAnyRecords: Bool {
+        !records.isEmpty || !medications.isEmpty || !meals.isEmpty
+    }
     
     /// 合并的时间轴项目（用于今日记录展示）
     private enum TimelineItem: Identifiable {
@@ -91,7 +95,7 @@ struct DashboardView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: AppConstants.Spacing.xl) {
-                    if records.isEmpty {
+                    if !hasAnyRecords {
                         EmptyStateView(
                             icon: "drop",
                             title: String(localized: "empty.no_records"),
@@ -99,11 +103,13 @@ struct DashboardView: View {
                         )
                         .frame(maxWidth: .infinity)
                         .padding(.top, 40)
-                    } else {
+                    } else if !records.isEmpty {
                         // 核心血糖卡片
                         latestGlucoseCard
 
                         // 今日摘要卡片
+                        todaySummaryGrid
+                    } else {
                         todaySummaryGrid
                     }
 
@@ -111,12 +117,12 @@ struct DashboardView: View {
                     quickActionBar
 
                     // 今日摘要卡片
-                    if !records.isEmpty {
+                    if hasAnyRecords {
                         insightCard
                     }
 
                     // 最近记录
-                    if !records.isEmpty {
+                    if hasAnyRecords {
                         recentRecordsSection
                     }
                 }
@@ -211,6 +217,7 @@ struct DashboardView: View {
                 .fill(Color.cardBackground)
                 .shadow(color: .black.opacity(0.06), radius: 10, y: 4)
         )
+        .accessibilityIdentifier("latestGlucoseCard")
     }
 
     // MARK: - 迷你 Sparkline
@@ -293,7 +300,8 @@ struct DashboardView: View {
             quickActionButton(
                 icon: "drop.fill",
                 label: String(localized: "quick.glucose"),
-                color: Color.brandPrimary
+                color: Color.brandPrimary,
+                accessibilityIdentifier: "addRecord"
             ) {
                 glucoseViewModel.resetInput()
                 showRecordInput = true
@@ -302,7 +310,8 @@ struct DashboardView: View {
             quickActionButton(
                 icon: "syringe.fill",
                 label: String(localized: "quick.medication"),
-                color: Color("GlucoseHigh")
+                color: Color("GlucoseHigh"),
+                accessibilityIdentifier: "addMedication"
             ) {
                 medicationViewModel.resetInput()
                 showMedicationInput = true
@@ -311,7 +320,8 @@ struct DashboardView: View {
             quickActionButton(
                 icon: "fork.knife",
                 label: String(localized: "quick.meal"),
-                color: Color("GlucoseNormal")
+                color: Color("GlucoseNormal"),
+                accessibilityIdentifier: "addMeal"
             ) {
                 showMealInput = true
             }
@@ -319,7 +329,13 @@ struct DashboardView: View {
         .padding(.vertical, AppConstants.Spacing.md)
     }
 
-    private func quickActionButton(icon: String, label: String, color: Color, action: @escaping () -> Void) -> some View {
+    private func quickActionButton(
+        icon: String,
+        label: String,
+        color: Color,
+        accessibilityIdentifier: String,
+        action: @escaping () -> Void
+    ) -> some View {
         Button(action: {
             HapticManager.light()
             action()
@@ -339,6 +355,8 @@ struct DashboardView: View {
             }
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier(accessibilityIdentifier)
+        .accessibilityLabel(label)
     }
 
     // MARK: - 今日摘要卡片
@@ -379,7 +397,10 @@ struct DashboardView: View {
     private func generateTodaySummary() -> String {
         let count = todayRecords.count
         if count == 0 {
-            return String(localized: "dashboard.no_records_today")
+            let totalCount = todayTimelineItems.count
+            return totalCount == 0
+                ? String(localized: "dashboard.no_records_today")
+                : String(localized: "dashboard.recorded_count", defaultValue: "今日已记录 \(totalCount) 次")
         }
         if let avg = GlucoseCalculator.estimatedAverageGlucose(records: todayRecords) {
             let avgStr = GlucoseUnitConverter.displayString(mmolLValue: avg, in: unit)
@@ -396,6 +417,7 @@ struct DashboardView: View {
             HStack {
                 Text(String(localized: "today.records"))
                     .font(.subheadline.weight(.semibold))
+                    .accessibilityIdentifier("todayRecordsTitle")
                 Spacer()
             }
             

@@ -14,15 +14,26 @@ import CoreData
 struct XueTangJiLuApp: App {
     let modelContainer: ModelContainer
     let healthKitManager = HealthKitManager()
-    let cloudKitSyncManager = CloudKitSyncManager()
+    let cloudKitSyncManager: CloudKitSyncManager
     let deduplicationService = DataDeduplicationService()
     let storeManager = StoreManager()
     let subscriptionManager = SubscriptionManager()
+    let isUITesting = ProcessInfo.processInfo.arguments.contains("--uitesting")
+    let isAutomatedTesting: Bool
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
     init() {
+        let arguments = ProcessInfo.processInfo.arguments
+        let isUITesting = arguments.contains("--uitesting")
+        let isUnitTesting = Self.isRunningUnitTests
+        let usesIsolatedTestStore = isUITesting || isUnitTesting
+        isAutomatedTesting = usesIsolatedTestStore
+
         // 1. 读取用户的同步设置
-        let syncEnabled = UserDefaults.standard.object(forKey: "cloudkit_sync_enabled") as? Bool ?? true
+        let syncEnabled = usesIsolatedTestStore ? false : Self.readSyncEnabled()
+        cloudKitSyncManager = CloudKitSyncManager(
+            syncEnabledOverride: usesIsolatedTestStore ? false : nil
+        )
         
         #if DEBUG
         print("📱 应用启动 - iCloud 同步状态: \(syncEnabled ? "已启用" : "已禁用")")
@@ -46,8 +57,8 @@ struct XueTangJiLuApp: App {
                 MedicationRecord.self,
                 MealRecord.self
             ]),
-            isStoredInMemoryOnly: false,
-            groupContainer: .identifier(AppConstants.appGroupID),
+            isStoredInMemoryOnly: usesIsolatedTestStore,
+            groupContainer: usesIsolatedTestStore ? .none : .identifier(AppConstants.appGroupID),
             cloudKitDatabase: syncEnabled ? .private(AppConstants.cloudKitContainerID) : .none
         )
 
@@ -60,36 +71,17 @@ struct XueTangJiLuApp: App {
                 configurations: modelConfiguration
             )
         } catch {
-            // App Group 中残留了不兼容的旧数据库（卸载 app 不会清理 App Group），
-            // 删除旧数据库文件后重建
-            print("⚠️ 数据库加载失败: \(error)")
-            print("🔄 正在清理旧数据库并重建...")
-            
-            if let containerURL = FileManager.default.containerURL(
-                forSecurityApplicationGroupIdentifier: AppConstants.appGroupID
-            ) {
-                let supportDir = containerURL.appendingPathComponent("Library/Application Support")
-                if let contents = try? FileManager.default.contentsOfDirectory(
-                    at: supportDir, includingPropertiesForKeys: nil
-                ) {
-                    for url in contents where url.lastPathComponent.hasPrefix("default") {
-                        try? FileManager.default.removeItem(at: url)
-                    }
-                }
-            }
-            
-            do {
-                modelContainer = try ModelContainer(
-                    for: UserSettings.self,
-                    GlucoseRecord.self,
-                    MedicationRecord.self,
-                    MealRecord.self,
-                    configurations: modelConfiguration
-                )
-                print("✅ 数据库已成功重建（旧数据已清除）")
-            } catch {
-                fatalError("无法创建 ModelContainer: \(error)")
-            }
+            // 线上数据绝不能因为模型加载失败而被自动删除或重建。
+            // 让启动失败暴露问题，由迁移/恢复流程处理原数据库。
+            fatalError("无法加载现有数据库，未执行任何删除操作: \(error)")
+        }
+
+        if isUITesting {
+            Self.prepareUITestData(
+                in: modelContainer.mainContext,
+                includeSeedRecords: arguments.contains("--uitesting-seeded-data")
+            )
+            subscriptionManager.isPremiumUser = arguments.contains("--uitesting-premium")
         }
         
         cloudKitSyncManager.modelContainer = modelContainer
@@ -105,6 +97,80 @@ struct XueTangJiLuApp: App {
         }
     }
 
+    /// App-hosted unit tests start the production entry point before XCTest connects.
+    /// Detect that launch early so tests never open the user's App Group store.
+    private static var isRunningUnitTests: Bool {
+        let environment = ProcessInfo.processInfo.environment
+        return environment["XCTestConfigurationFilePath"] != nil
+            || environment["XCTestBundlePath"] != nil
+            || NSClassFromString("XCTestCase") != nil
+    }
+
+    /// UI tests run against an isolated in-memory store so they never mutate App Group data.
+    private static func prepareUITestData(
+        in context: ModelContext,
+        includeSeedRecords: Bool
+    ) {
+        let settings = UserSettings()
+        settings.hasCompletedOnboarding = true
+        settings.hasSeenDisclaimer = true
+        settings.preferredUnit = .mmolL
+        settings.initializeLocalizedDefaultTagsIfNeeded()
+        context.insert(settings)
+
+        guard includeSeedRecords else {
+            try? context.save()
+            return
+        }
+
+        context.insert(GlucoseRecord(
+            value: 6.2,
+            timestamp: .now,
+            sceneTagId: MealContext.afterBreakfast.rawValue,
+            note: "UI Test"
+        ))
+        context.insert(MedicationRecord(
+            medicationType: .oralMedicine,
+            name: "UI Test",
+            dosage: 1,
+            timestamp: .now
+        ))
+        context.insert(MealRecord(
+            carbLevel: .medium,
+            mealDescription: "UI Test",
+            timestamp: .now
+        ))
+        try? context.save()
+    }
+
+    /// UserDefaults 的命令行参数域会把 `NO`/`YES` 保存为字符串，不能只用 `as? Bool` 读取。
+    private static func readSyncEnabled() -> Bool {
+        guard let rawValue = UserDefaults.standard.object(forKey: "cloudkit_sync_enabled") else {
+            return true
+        }
+
+        if let boolValue = rawValue as? Bool {
+            return boolValue
+        }
+
+        if let stringValue = rawValue as? String {
+            switch stringValue.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() {
+            case "1", "true", "yes", "y":
+                return true
+            case "0", "false", "no", "n":
+                return false
+            default:
+                break
+            }
+        }
+
+        if let numberValue = rawValue as? NSNumber {
+            return numberValue.boolValue
+        }
+
+        return true
+    }
+
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
@@ -115,13 +181,14 @@ struct XueTangJiLuApp: App {
                 .environment(storeManager)
                 .environment(subscriptionManager)
                 .task {
+                    guard !isAutomatedTesting else { return }
                     try? await Task.sleep(for: .seconds(5))
                     let context = modelContainer.mainContext
                     _ = try? deduplicationService.deduplicateUserSettings(context: context)
                     subscriptionManager.updateSubscriptionStatus(from: storeManager)
                 }
                 .onChange(of: scenePhase) { _, newPhase in
-                    if newPhase == .active {
+                    if newPhase == .active && !isAutomatedTesting {
                         Task {
                             await storeManager.updatePurchasedProducts()
                             subscriptionManager.updateSubscriptionStatus(from: storeManager)

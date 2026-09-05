@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XueTangJiLu V2 UI/UX Design Board</title>
+  <style>
+    :root {
+      --page: #e9edf1;
+      --board: #f7f8fa;
+      --surface: #ffffff;
+      --surface-2: #eef1f4;
+      --surface-3: #e4e8ed;
+      --ink: #17191c;
+      --muted: #626970;
+      --quiet: #8b939b;
+      --line: #d9dee4;
+      --brand: #4f46e5;
+      --brand-soft: #ebeaff;
+      --within: #168a72;
+      --within-soft: #dff4ed;
+      --below: #2478a8;
+      --below-soft: #e0f1fb;
+      --above: #c34e4e;
+      --above-soft: #fae6e6;
+      --pending: #9b6b18;
+      --pending-soft: #fff1cf;
+      --radius: 8px;
+      --shadow: 0 16px 40px rgba(25, 31, 38, .12);
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--page); }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font);
+      background: var(--page);
+      letter-spacing: 0;
+    }
+    button { font: inherit; }
+    .board-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 18px 28px;
+      background: rgba(247, 248, 250, .94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 12px; }
+    .brand-lockup img { width: 36px; height: 36px; border-radius: 9px; }
+    .brand-lockup strong { display: block; font-size: 15px; }
+    .brand-lockup span { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+    .board-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .board-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+    }
+    .board-nav a:hover { color: var(--brand); border-color: var(--brand); }
+    main { max-width: 1680px; margin: 0 auto; padding: 28px; }
+    section { margin: 0 0 56px; scroll-margin-top: 92px; }
+    section > header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 18px; }
+    section h2 { margin: 0; font-size: 22px; letter-spacing: 0; }
+    section header p { margin: 0; color: var(--muted); font-size: 13px; }
+    .token-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .token { padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .swatch { height: 52px; border-radius: 6px; border: 1px solid rgba(0,0,0,.08); margin-bottom: 10px; }
+    .token strong { display: block; font-size: 13px; }
+    .token code { color: var(--muted); font-size: 11px; }
+    .component-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .component { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .component h3 { margin: 0 0 12px; font-size: 14px; }
+    .component p { margin: 10px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 40px; padding: 0 14px; border-radius: var(--radius);
+      border: 1px solid transparent; background: var(--brand); color: white; font-weight: 650; font-size: 13px;
+    }
+    .button.secondary { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
+    .button.tertiary { background: transparent; color: var(--brand); border-color: var(--line); }
+    .button.danger { background: var(--above); }
+    .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 650; }
+    .chip.within { color: var(--within); background: var(--within-soft); }
+    .chip.below { color: var(--below); background: var(--below-soft); }
+    .chip.above { color: var(--above); background: var(--above-soft); }
+    .chip.pending { color: var(--pending); background: var(--pending-soft); }
+    .chip.neutral { color: var(--muted); background: var(--surface-2); }
+    .metric-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .metric { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .metric label { display: block; color: var(--muted); font-size: 11px; }
+    .metric b { display: block; margin-top: 6px; font-size: 20px; font-variant-numeric: tabular-nums; }
+    .metric small { display: block; margin-top: 2px; color: var(--quiet); font-size: 10px; }
+    .board-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(410px, 1fr)); gap: 32px; align-items: start; }
+    .screen-card { min-width: 0; }
+    .screen-label { margin: 0 0 9px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .screen-label code { float: right; color: var(--quiet); font-weight: 500; }
+    .phone-shell {
+      width: 390px; max-width: 100%; margin: 0 auto; padding: 10px;
+      border: 1px solid #c6cbd1; border-radius: 34px; background: #1e2227; box-shadow: var(--shadow);
+    }
+    .phone-screen { height: 844px; overflow: hidden; position: relative; border-radius: 26px; background: var(--page); }
+    .phone-screen.dark { --page: #101214; --board: #101214; --surface: #191c1f; --surface-2: #24282c; --surface-3: #343a40; --ink: #f4f5f6; --muted: #aab0b6; --quiet: #7e8790; --line: #343a40; --brand: #8b83ff; --brand-soft: #2d2a59; --within: #55c7ac; --within-soft: #173f37; --below: #65b9e8; --below-soft: #17364a; --above: #f08080; --above-soft: #4a2424; --pending: #e5b85c; --pending-soft: #4e3e20; }
+    .statusbar { height: 34px; padding: 8px 16px 0; display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+    .status-icons { display: flex; gap: 8px; }
+    .app-content { height: calc(100% - 84px); overflow: hidden; padding: 8px 18px 20px; }
+    .scroll-content { height: 100%; overflow: hidden; }
+    .nav-title { display: flex; justify-content: space-between; align-items: center; margin: 6px 0 18px; }
+    .nav-title h1 { margin: 0; font-size: 27px; letter-spacing: 0; }
+    .nav-title h2 { margin: 0; font-size: 17px; }
+    .nav-title .nav-action { color: var(--brand); font-size: 13px; font-weight: 650; }
+    .subtle { color: var(--muted); font-size: 12px; }
+    .divider { height: 1px; background: var(--line); margin: 14px 0; }
+    .surface { padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .surface + .surface { margin-top: 10px; }
+    .surface-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .surface-title strong { font-size: 13px; }
+    .latest-value { display: flex; align-items: flex-end; gap: 8px; }
+    .latest-value b { font-size: 48px; line-height: .9; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+    .latest-value span { padding-bottom: 4px; color: var(--muted); font-size: 13px; }
+    .record-meta { display: flex; flex-wrap: wrap; gap: 6px 9px; align-items: center; color: var(--muted); font-size: 11px; }
+    .record-meta .dot { color: var(--quiet); }
+    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .timeline { display: grid; gap: 8px; }
+    .timeline-row { display: grid; grid-template-columns: 28px 1fr auto; gap: 9px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); }
+    .timeline-row:last-child { border-bottom: 0; }
+    .row-icon { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; color: var(--brand); background: var(--brand-soft); font-size: 15px; }
+    .row-main strong { display: block; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .row-main small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .row-side { text-align: right; color: var(--muted); font-size: 10px; }
+    .row-side b { display: block; color: var(--ink); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .fab { position: absolute; right: 18px; bottom: 68px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--brand); color: white; box-shadow: 0 8px 18px rgba(79,70,229,.25); font-size: 24px; }
+    .tabbar { position: absolute; left: 10px; right: 10px; bottom: 10px; height: 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 5px; border: 1px solid var(--line); border-radius: 18px; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(18px); }
+    .tabbar div { display: grid; place-items: center; align-content: center; gap: 2px; border-radius: 12px; color: var(--muted); font-size: 9px; }
+    .tabbar div.active { color: var(--brand); background: var(--brand-soft); font-weight: 700; }
+    .tabbar i { font-style: normal; font-size: 17px; line-height: 1; }
+    .sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 450px; padding: 12px 18px 22px; border-radius: 22px 22px 0 0; background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -12px 30px rgba(25,31,38,.14); }
+    .sheet-handle { width: 34px; height: 4px; margin: 0 auto 18px; border-radius: 4px; background: var(--quiet); opacity: .4; }
+    .sheet h2 { margin: 0 0 15px; font-size: 18px; }
+    .sheet-option { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .sheet-option:last-child { border-bottom: 0; }
+    .sheet-option .row-icon { flex: 0 0 auto; }
+    .sheet-option strong { display: block; font-size: 14px; }
+    .sheet-option small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .field { margin-top: 14px; }
+    .field label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 7px; font-size: 12px; font-weight: 700; }
+    .field label span { color: var(--above); font-weight: 700; }
+    .input { min-height: 44px; display: flex; align-items: center; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--muted); font-size: 13px; }
+    .input.focus { border: 2px solid var(--brand); color: var(--ink); }
+    .number-input { display: flex; align-items: baseline; justify-content: center; gap: 8px; padding: 16px 0 12px; border-bottom: 1px solid var(--line); }
+    .number-input b { font-size: 56px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .number-input span { color: var(--muted); font-size: 13px; }
+    .choice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .choice { min-height: 58px; display: grid; place-items: center; gap: 3px; padding: 7px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); color: var(--muted); font-size: 11px; text-align: center; }
+    .choice.selected { color: var(--brand); border-color: var(--brand); background: var(--brand-soft); font-weight: 700; }
+    .choice b { font-size: 16px; font-weight: 500; }
+    .inline-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .inline-row + .inline-row { margin-top: 12px; }
+    .range-line { height: 10px; position: relative; margin: 14px 0 8px; border-radius: 999px; background: linear-gradient(90deg, var(--below-soft) 0 22%, var(--within-soft) 22% 76%, var(--above-soft) 76%); }
+    .range-line:after { content: ""; position: absolute; left: 58%; top: -5px; width: 4px; height: 20px; border-radius: 2px; background: var(--brand); }
+    .chart { position: relative; height: 170px; padding: 14px 10px 10px 30px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+    .chart:before, .chart:after { content: ""; position: absolute; left: 30px; right: 10px; border-top: 1px dashed var(--line); }
+    .chart:before { top: 48px; }
+    .chart:after { top: 104px; }
+    .chart-grid { height: 100%; display: flex; align-items: flex-end; justify-content: space-around; gap: 8px; }
+    .chart-bar { width: 9px; border-radius: 5px 5px 2px 2px; background: var(--brand); opacity: .84; }
+    .chart-dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--within); box-shadow: 0 0 0 3px var(--within-soft); }
+    .chart-axis { position: absolute; left: 8px; top: 14px; bottom: 10px; display: flex; flex-direction: column; justify-content: space-between; color: var(--quiet); font-size: 9px; }
+    .filter-row { display: flex; gap: 7px; overflow: hidden; margin-bottom: 10px; }
+    .filter { flex: 0 0 auto; min-height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 11px; }
+    .filter.active { color: var(--brand); border-color: var(--brand); background: var(--brand-soft); font-weight: 700; }
+    .alert { display: flex; align-items: flex-start; gap: 8px; padding: 10px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .alert.pending { border-color: #d9bd78; background: var(--pending-soft); color: var(--pending); }
+    .alert.danger { border-color: #e1aaaa; background: var(--above-soft); color: var(--above); }
+    .list-section { margin-top: 16px; }
+    .list-section h3 { margin: 0 0 8px; font-size: 13px; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .setting-row:last-child { border-bottom: 0; }
+    .setting-row strong { display: block; font-size: 13px; }
+    .setting-row small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .chevron { color: var(--quiet); font-size: 18px; }
+    .toggle { width: 38px; height: 23px; position: relative; flex: 0 0 auto; border-radius: 999px; background: var(--surface-3); }
+    .toggle:after { content: ""; position: absolute; top: 3px; left: 3px; width: 17px; height: 17px; border-radius: 50%; background: white; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+    .toggle.on { background: var(--within); }
+    .toggle.on:after { left: 18px; }
+    .toast { position: absolute; left: 18px; right: 18px; bottom: 75px; padding: 10px 12px; border-radius: var(--radius); background: var(--ink); color: var(--page); font-size: 12px; text-align: center; }
+    .device-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 32px; align-items: start; }
+    #ipad .device-board { grid-template-columns: repeat(auto-fit, minmax(720px, 1fr)); }
+    .tablet-shell { width: 720px; max-width: 100%; margin: 0 auto; padding: 10px; border: 1px solid #c6cbd1; border-radius: 24px; background: #1e2227; box-shadow: var(--shadow); }
+    .tablet-screen { min-height: 560px; overflow: hidden; display: grid; grid-template-columns: 180px 1fr 290px; border-radius: 16px; background: var(--page); }
+    .tablet-sidebar { padding: 20px 12px; background: var(--surface); border-right: 1px solid var(--line); }
+    .tablet-sidebar h3 { margin: 0 8px 18px; font-size: 16px; }
+    .side-item { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 9px; border-radius: 7px; color: var(--muted); font-size: 12px; }
+    .side-item.active { color: var(--brand); background: var(--brand-soft); font-weight: 700; }
+    .tablet-main { padding: 22px; min-width: 0; }
+    .tablet-detail { padding: 22px; min-width: 0; background: var(--surface); border-left: 1px solid var(--line); }
+    .tablet-main h2, .tablet-detail h2 { margin: 0 0 14px; font-size: 21px; }
+    .tablet-main .surface + .surface, .tablet-detail .surface + .surface { margin-top: 12px; }
+    .watch-shell { width: 240px; max-width: 100%; margin: 0 auto; padding: 12px 10px 20px; border-radius: 44px; background: #1c2025; box-shadow: var(--shadow); }
+    .watch-screen { height: 300px; overflow: hidden; padding: 20px 16px; border-radius: 34px; background: #080a0c; color: #f4f5f6; }
+    .watch-time { text-align: center; color: #9fa7b0; font-size: 11px; }
+    .watch-screen h3 { margin: 24px 0 8px; font-size: 17px; text-align: center; }
+    .watch-value { font-size: 44px; text-align: center; font-variant-numeric: tabular-nums; }
+    .watch-sub { color: #aab0b6; font-size: 11px; text-align: center; }
+    .watch-button { min-height: 42px; display: grid; place-items: center; margin-top: 18px; border-radius: 999px; background: #8b83ff; color: #111318; font-weight: 750; font-size: 12px; }
+    .intent-card { width: 340px; max-width: 100%; margin: 0 auto; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+    .intent-card .intent-header { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .intent-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--brand-soft); color: var(--brand); }
+    .intent-card h3 { margin: 0; font-size: 15px; }
+    .intent-card p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .intent-value { padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .intent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .swatch-dark { background: #101214; }
+    .swatch-page { background: #f6f7f9; }
+    .swatch-brand { background: #4f46e5; }
+    .swatch-within { background: #168a72; }
+    .swatch-below { background: #2478a8; }
+    .swatch-above { background: #c34e4e; }
+    .hidden-note { color: var(--quiet); font-size: 10px; }
+    @media (max-width: 720px) {
+      .board-header { align-items: flex-start; flex-direction: column; padding: 14px 16px; }
+      .board-nav { justify-content: flex-start; }
+      main { padding: 18px 12px; }
+      .board-grid, .device-board { grid-template-columns: 1fr; }
+      #ipad .device-board { grid-template-columns: 1fr; }
+      .tablet-shell { transform-origin: top left; }
+    }
+    @media (max-width: 520px) {
+      .tablet-screen { grid-template-columns: 118px minmax(0, 1fr); }
+      .tablet-sidebar { padding: 16px 8px; }
+      .tablet-main { padding: 16px 12px; }
+      .tablet-detail { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="board-header">
+    <div class="brand-lockup">
+      <img src="icon/xuetangzhushou_icon.png" alt="学糖记录图标">
+      <div><strong>XueTangJiLu V2 Design Board</strong><span>原生安静工具型 · 全端高保真基线 · 2026-07-20</span></div>
+    </div>
+    <nav class="board-nav" aria-label="画板导航">
+      <a href="#tokens">令牌</a><a href="#iphone">iPhone</a><a href="#ipad">iPad</a><a href="#widgets">Widget</a><a href="#watch">Watch</a><a href="#intents">Siri</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tokens">
+      <header><h2>Design tokens</h2><p>Light/Dark shared values · no nested cards · 44pt minimum targets</p></header>
+      <div class="token-grid">
+        <div class="token"><div class="swatch swatch-page"></div><strong>surface.page</strong><code>#F6F7F9 / #101214</code></div>
+        <div class="token"><div class="swatch" style="background:#fff"></div><strong>surface.primary</strong><code>#FFFFFF / #191C1F</code></div>
+        <div class="token"><div class="swatch swatch-brand"></div><strong>brand.primary</strong><code>#4F46E5 / #8B83FF</code></div>
+        <div class="token"><div class="swatch swatch-within"></div><strong>relation.within</strong><code>#168A72 / #55C7AC</code></div>
+        <div class="token"><div class="swatch swatch-below"></div><strong>relation.below</strong><code>#2478A8 / #65B9E8</code></div>
+        <div class="token"><div class="swatch swatch-above"></div><strong>relation.above</strong><code>#C34E4E / #F08080</code></div>
+      </div>
+      <div class="component-grid" style="margin-top:14px">
+        <div class="component"><h3>主操作</h3><span class="button">＋ 新增记录</span><p>Fixed safe-area action. Does not hide behind the Tab Bar.</p></div>
+        <div class="component"><h3>范围关系</h3><span class="chip within">✓ 在您设置的范围内</span><p>Color is paired with text and icon.</p></div>
+        <div class="component"><h3>同步状态</h3><div class="alert pending">↻ 已保存在此设备，暂时无法确认云端状态</div><p>Unknown is never presented as success.</p></div>
+        <div class="component"><h3>统计指标</h3><div class="metric-row"><div class="metric"><label>记录数</label><b>18</b><small>7 个自然日</small></div><div class="metric"><label>平均值</label><b>6.5</b><small>mmol/L</small></div><div class="metric"><label>记录达标率</label><b>72%</b><small>18 条记录</small></div></div></div>
+      </div>
+    </section>
+
+    <section id="iphone">
+      <header><h2>iPhone · core flows</h2><p>390 × 844 pt frames · user-facing states</p></header>
+      <div class="board-grid">
+        <article class="screen-card" data-screen-id="iphone-onboarding"><p class="screen-label">Onboarding · boundary <code>OB-01</code></p><div class="phone-shell"><div class="phone-screen"><div class="statusbar"><span>9:41</span><span class="status-icons">▴ ▪︎ ▰</span></div><div class="app-content"><div style="height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center"><div class="intent-icon" style="margin:0 auto 18px;width:56px;height:56px;font-size:26px">⌁</div><h1 style="margin:0;font-size:28px">学糖记录</h1><p class="subtle" style="margin:10px 26px 30px;line-height:1.6">记录血糖、饮食和用药，整理属于您的历史数据。</p><div class="surface" style="text-align:left"><strong style="font-size:13px">这是记录工具</strong><p class="subtle" style="margin:6px 0 0;line-height:1.5">不提供诊断、治疗、用药或专业指导。</p></div><span class="button" style="margin-top:18px">继续</span><span class="subtle" style="margin-top:14px">1 / 4</span></div></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="iphone-migration"><p class="screen-label">Migration · validation <code>MIG-01</code></p><div class="phone-shell"><div class="phone-screen"><div class="statusbar"><span>9:41</span><span class="status-icons">▴ ▪︎ ▰</span></div><div class="app-content"><div style="padding-top:112px;text-align:center"><div style="font-size:36px;color:var(--brand)">↻</div><h1 style="margin:18px 0 10px;font-size:24px">正在升级本地数据</h1><p class="subtle" style="line-height:1.55">正在校验记录、照片和设置。<br>原始数据会在完成前保留。</p><div class="surface" style="margin-top:28px;text-align:left"><div class="setting-row"><div><strong>备份</strong><small>已完成</small></div><span class="chip within">完成</span></div><div class="setting-row"><div><strong>迁移</strong><small>正在处理 V4 → V5</small></div><span class="chip pending">处理中</span></div><div class="setting-row"><div><strong>校验</strong><small>等待迁移完成</small></div><span class="chip neutral">等待</span></div></div></div></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="iphone-home"><p class="screen-label">Home · populated <code>HOME-01</code></p><div class="phone-shell"><div class="phone-screen"><div class="statusbar"><span>9:41</span><span class="status-icons">▴ ▪︎ ▰</span></div><div class="app-content"><div class="nav-title"><h1>今天</h1><span class="nav-action">⌕</span></div><div class="surface"><div class="surface-title"><strong>最近记录</strong><span class="subtle">20:10</span></div><div class="latest-value"><b style="color:var(--within)">6.5</b><span>mmol/L</span></div><div class="record-meta" style="margin-top:10px"><span>晚餐后</span><span class="dot">·</span><span>手动记录</span><span class="chip within">✓ 范围内</span></div></div><div class="action-row" style="margin-top:12px"><span class="button">＋ 新增记录</span><span class="button secondary">查看全部</span></div><div class="list-section"><h3>今日摘要</h3><div class="metric-row"><div class="metric"><label>记录数</label><b>7</b><small>今天</small></div><div class="metric"><label>平均值</label><b>6.0</b><small>mmol/L</small></div><div class="metric"><label>记录达标率</label><b>72%</b><small>7 条记录</small></div></div></div><div class="list-section"><h3>最近时间线</h3><div class="surface"><div class="timeline"><div class="timeline-row"><span class="row-icon">●</span><div class="row-main"><strong>6.5 mmol/L</strong><small>晚餐后 · 范围内</small></div><div class="row-side"><b>20:10</b>手动</div></div><div class="timeline-row"><span class="row-icon">♨</span><div class="row-main"><strong>饮食记录</strong><small>米饭 + 青菜 + 鸡胸肉</small></div><div class="row-side"><b>19:20</b>照片</div></div></div></div></div></div><div class="fab">＋</div><div class="tabbar"><div class="active"><i>⌂</i>首页</div><div><i>☷</i>记录</div><div><i>▥</i>统计</div><div><i>●</i>我的</div></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="iphone-add-menu"><p class="screen-label">Add menu · unified entry <code>ADD-01</code></p><div class="phone-shell"><div class="phone-screen"><div class="statusbar"><span>9:41</span><span class="status-icons">▴ ▪︎ ▰</span></div><div class="app-content" style="opacity:.38"><div class="nav-title"><h1>今天</h1></div><div class="surface" style="height:170px"></div><div class="surface" style="height:170px;margin-top:12px"></div></div><div class="sheet"><div class="sheet-handle"></div><h2>新增记录</h2><div class="sheet-option"><span class="row-icon">●</span><div><strong>记录血糖</strong><small>数值、场景、时间和备注</small></div><span class="chevron">›</span></div><div class="sheet-option"><span class="row-icon">♨</span><div><strong>记录饮食</strong><small>描述、照片、碳水克数和时间</small></div><span class="chevron">›</span></div><div class="sheet-option"><span class="row-icon">＋</span><div><strong>记录用药</strong><small>类型、数值、名称和时间</small></div><span class="chevron">›</span></div><span class="button secondary" style="width:100%;margin-top:20px">取消</span></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="iphone-glucose-form"><p class="screen-label">Glucose input · focused <code>REC-01</code></p><div class="phone-shell"><div class="phone-screen"><div class="statusbar"><span>9:41</span><span class="status-icons">▴ ▪︎ ▰</span></div><div class="app-content"><div class="nav-title"><span class="nav-action">取消</span><h2>记录血糖</h2><span class="nav-action">保存</span></div><div class="number-input"><b>6.5</b><span>mmol/L</span></div><div style="text-align:center;margin:10px 0 16px"><span class="chip within">✓ 在您设置的范围内</span></div><div class="field"><label>场景 <span>必选</span></label><div class="choice-grid"><div class="choice"><b>☼</b>早餐前</div><div class="choice selected"><b>☼</b>晚餐后</div><div class="choice"><b>◷</b>睡前</div></div></div><div class="field"><label>快捷操作</label><div class="action-row"><span class="button secondary">复制上一条</span><span class="button tertiary">更多场景</span></div></div><div class="field"><label>时间</label><div class="input">今天 · 20:10 <span style="margin-left:auto;color:var(--brand)">›</span></div></div><div class="field"><label>备注</label><div class="input">可选</div></div></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="iphone-glucose-validation"><p class="screen-label">Glucose input · validation <code>REC-02</code></p><div class="phone-shell"><div class="phone-screen"><div class="statusbar"><span>9:41</span><span class="status-icons">▴ ▪︎ ▰</span></div><div class="app-content"><div class="nav-title"><span class="nav-action">取消</span><h2>记录血糖</h2><span class="nav-action" style="color:var(--quiet)">保存</span></div><div class="number-input" style="border-bottom:2px solid var(--above)"><b style="color:var(--above)">--</b><span>mmol/L</span></div><div class="alert danger" style="margin-top:12px">! 请输入数字，例如 6.5。当前内容不会被保存。</div><div class="field"><label>场景 <span>必选</span></label><div class="choice-grid"><div class="choice selected"><b>☼</b>早餐前</div><div class="choice"><b>☼</b>晚餐后</div><div class="choice"><b>◷</b>睡前</div></div></div><div class="field"><label>时间</label><div class="input">今天 · 20:10</div></div></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="iphone-meal-form"><p class="screen-label">Meal input · photo and carbs <code>MEAL-01</code></p><div class="phone-shell"><div class="phone-screen"><div class="statusbar"><span>9:41</span><span class="status-icons">▴ ▪︎ ▰</span></div><div class="app-content"><div class="nav-title"><span class="nav-action">取消</span><h2>记录饮食</h2><span class="nav-action">保存</span></div><div class="field" style="margin-top:0"><label>饮食描述 <span>必填</span></label><div class="input focus" style="color:var(--ink)">米饭 + 青菜 + 鸡胸肉</div></div><div class="field"><label>照片 <small class="subtle">可选</small></label><div style="height:86px;display:grid;place-items:center;border:1px dashed var(--line);border-radius:var(--radius);background:var(--surface)"><span class="subtle">▧ 添加照片</span></div></div><div class="field"><label>用户描述标签</label><div class="choice-grid"><div class="choice selected"><b>⌁</b>低碳水</div><div class="choice"><b>·</b>中碳水</div><div class="choice"><b>⌁</b>高碳水</div></div></div><div class="field"><label>碳水克数 <small class="subtle">可选</small></label><div class="input">例如 45 g</div></div><div class="field"><label>时间</label><div class="input">今天 · 19:20</div></div></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="iphone-ocr-confirm"><p class="screen-label">OCR · user confirmation <code>MEAL-02</code></p><div class="phone-shell"><div class="phone-screen"><div class="statusbar"><span>9:41</span><span class="status-icons">▴ ▪︎ ▰</span></div><div class="app-content"><div class="nav-title"><span class="nav-action">‹ 返回</span><h2>确认识别内容</h2><span class="nav-action">使用</span></div><div class="surface"><div style="height:116px;display:grid;place-items:center;border-radius:6px;background:linear-gradient(135deg,#dadde1,#f1f2f3);color:#6d757d;font-size:28px">▧</div><p class="subtle" style="margin:9px 0 0">内容仅在此设备识别，保存前请检查。</p></div><div class="list-section"><h3>候选内容</h3><div class="surface"><div class="setting-row"><div><strong>碳水克数</strong><small>45 g · 可编辑</small></div><span class="chip within">✓ 已选择</span></div><div class="setting-row"><div><strong>识别文字</strong><small>米饭、青菜、鸡胸肉</small></div><span class="chip within">✓ 已选择</span></div><div class="setting-row"><div><strong>来源</strong><small>用户确认的 OCR 内容</small></div><span class="chip neutral">记录</span></div></div></div><span class="button" style="width:100%;margin-top:18px">使用所选内容</span></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="iphone-medication-form"><p class="screen-label">Medication input · no guidance <code>MED-01</code></p><div class="phone-shell"><div class="phone-screen"><div class="statusbar"><span>9:41</span><span class="status-icons">▴ ▪︎ ▰</span></div><div class="app-content"><div class="nav-title"><span class="nav-action">取消</span><h2>记录用药</h2><span class="nav-action">保存</span></div><div class="field" style="margin-top:0"><label>类型 <span>必选</span></label><div class="choice-grid"><div class="choice selected"><b>＋</b>速效胰岛素</div><div class="choice"><b>＋</b>长效胰岛素</div><div class="choice"><b>＋</b>其他药物</div></div></div><div class="field"><label>数值</label><div class="number-input" style="padding:13px 0"><b style="font-size:42px">4</b><span>U</span></div></div><div class="field"><label>名称 <small class="subtle">可选</small></label><div class="input">例如：诺和锐</div></div><div class="field"><label>时间</label><div class="input">今天 · 19:00</div></div><div class="alert" style="margin-top:16px">记录内容由您输入。此 App 不计算剂量，也不提供用药建议。</div></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="iphone-log"><p class="screen-label">Log · search and filters <code>LOG-01</code></p><div class="phone-shell"><div class="phone-screen"><div class="statusbar"><span>9:41</span><span class="status-icons">▴ ▪︎ ▰</span></div><div class="app-content"><div class="nav-title"><h1>记录</h1><span class="nav-action">＋</span></div><div class="input">⌕&nbsp; 搜索备注、饮食或用药</div><div class="filter-row" style="margin-top:12px"><span class="filter active">全部</span><span class="filter">7 个自然日</span><span class="filter">类型</span><span class="filter">场景</span></div><div class="alert" style="margin-bottom:10px">筛选：最近 7 个自然日 · 全部来源 <span style="margin-left:auto;color:var(--brand)">清除</span></div><div class="list-section"><h3>今天 · 3 条</h3><div class="surface"><div class="timeline"><div class="timeline-row"><span class="row-icon">●</span><div class="row-main"><strong>6.5 mmol/L</strong><small>晚餐后 · <span style="color:var(--within)">在您设置的范围内</span></small></div><div class="row-side"><b>20:10</b>手动</div></div><div class="timeline-row"><span class="row-icon">♨</span><div class="row-main"><strong>饮食记录</strong><small>米饭 + 青菜 + 鸡胸肉</small></div><div class="row-side"><b>19:20</b>照片</div></div><div class="timeline-row"><span class="row-icon">＋</span><div class="row-main"><strong>4 U</strong><small>速效胰岛素 · 记录</small></div><div class="row-side"><b>19:00</b>手动</div></div></div></div></div><div class="list-section"><h3>昨天 · 2 条</h3><div class="surface"><div class="timeline-row"><span class="row-icon">●</span><div class="row-main"><strong>7.8 mmol/L</strong><small>早餐后 · 高于您设置的范围</small></div><div class="row-side"><b>09:20</b>健康</div></div></div></div></div><div class="tabbar"><div><i>⌂</i>首页</div><div class="active"><i>☷</i>记录</div><div><i>▥</i>统计</div><div><i>●</i>我的</div></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="iphone-detail"><p class="screen-label">Record detail · edit/delete <code>LOG-02</code></p><div class="phone-shell"><div class="phone-screen"><div class="statusbar"><span>9:41</span><span class="status-icons">▴ ▪︎ ▰</span></div><div class="app-content"><div class="nav-title"><span class="nav-action">‹ 返回</span><h2>记录详情</h2><span class="nav-action">•••</span></div><div class="surface" style="text-align:center"><div class="subtle">血糖记录</div><div class="latest-value" style="justify-content:center;margin-top:14px"><b style="color:var(--above)">7.8</b><span>mmol/L</span></div><div style="margin-top:12px"><span class="chip above">↑ 高于您设置的范围</span></div><div class="record-meta" style="justify-content:center;margin-top:12px"><span>早餐后</span><span class="dot">·</span><span>2026-07-20 09:20</span></div></div><div class="list-section"><h3>记录信息</h3><div class="surface"><div class="setting-row"><div><strong>来源</strong><small>Apple 健康</small></div><span class="chip neutral">HealthKit</span></div><div class="setting-row"><div><strong>备注</strong><small>出门前</small></div><span class="chevron">›</span></div></div></div><div class="list-section"><h3>附近记录</h3><div class="surface"><div class="subtle">仅显示时间相近的客观记录，不表示因果关系。</div><div class="timeline-row"><span class="row-icon">♨</span><div class="row-main"><strong>饮食记录</strong><small>08:40 · 照片</small></div><div class="row-side">›</div></div></div></div><div class="action-row" style="margin-top:20px"><span class="button secondary">编辑</span><span class="button danger">删除</span></div></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="iphone-statistics"><p class="screen-label">Statistics · objective metrics <code>STAT-01</code></p><div class="phone-shell"><div class="phone-screen"><div class="statusbar"><span>9:41</span><span class="status-icons">▴ ▪︎ ▰</span></div><div class="app-content"><div class="nav-title"><h1>统计</h1><span class="nav-action">ⓘ</span></div><div class="filter-row"><span class="filter active">7 日</span><span class="filter">14 日</span><span class="filter">30 日</span><span class="filter">自定义</span></div><div class="filter-row"><span class="filter active">全部场景</span><span class="filter">晚餐后</span><span class="filter">早餐后</span></div><div class="alert">基于 18 条手工记录 · 2026-07-14 至 2026-07-20</div><div class="chart" style="margin-top:12px"><div class="chart-axis"><span>10</span><span>7</span><span>4</span></div><div class="chart-grid"><span class="chart-bar" style="height:58%"></span><span class="chart-bar" style="height:46%;background:var(--within)"></span><span class="chart-bar" style="height:70%;background:var(--above)"></span><span class="chart-bar" style="height:52%"></span><span class="chart-bar" style="height:42%;background:var(--within)"></span><span class="chart-bar" style="height:62%;background:var(--above)"></span><span class="chart-bar" style="height:49%;background:var(--within)"></span></div><span class="chart-dot" style="left:67%;top:42%"></span></div><div class="metric-row" style="margin-top:12px"><div class="metric"><label>记录数</label><b>18</b><small>7 日</small></div><div class="metric"><label>平均值</label><b>6.5</b><small>mmol/L</small></div><div class="metric"><label>记录达标率</label><b>72%</b><small>用户范围</small></div></div><div class="surface" style="margin-top:12px"><div class="surface-title"><strong>更多统计</strong><span class="chevron">⌄</span></div><div class="setting-row"><div><strong>标准差</strong><small>样本离散程度 · 18 条记录</small></div><b style="font-variant-numeric:tabular-nums">1.4</b></div><div class="setting-row"><div><strong>CV</strong><small>标准差 ÷ 平均值 × 100</small></div><b style="font-variant-numeric:tabular-nums">21.5%</b></div></div></div><div class="tabbar"><div><i>⌂</i>首页</div><div><i>☷</i>记录</div><div class="active"><i>▥</i>统计</div><div><i>●</i>我的</div></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="iphone-statistics-empty"><p class="screen-label">Statistics · empty range <code>STAT-02</code></p><div class="phone-shell"><div class="phone-screen"><div class="statusbar"><span>9:41</span><span class="status-icons">▴ ▪︎ ▰</span></div><div class="app-content"><div class="nav-title"><h1>统计</h1><span class="nav-action">ⓘ</span></div><div class="filter-row"><span class="filter">7 日</span><span class="filter">14 日</span><span class="filter active">自定义</span></div><div class="surface" style="margin-top:18px;text-align:center;padding:42px 18px"><div style="font-size:30px;color:var(--quiet)">⌁</div><h2 style="margin:14px 0 8px;font-size:18px">此范围内没有记录</h2><p class="subtle" style="line-height:1.5">请选择其他日期或清除场景筛选。</p><span class="button secondary" style="margin-top:16px">更改日期</span></div></div><div class="tabbar"><div><i>⌂</i>首页</div><div><i>☷</i>记录</div><div class="active"><i>▥</i>统计</div><div><i>●</i>我的</div></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="iphone-profile"><p class="screen-label">Profile · settings hub <code>PRO-01</code></p><div class="phone-shell"><div class="phone-screen"><div class="statusbar"><span>9:41</span><span class="status-icons">▴ ▪︎ ▰</span></div><div class="app-content"><div class="nav-title"><h1>我的</h1></div><div class="surface"><div class="inline-row"><div><strong>当前方案</strong><small>免费版 · 每日 5 条记录</small></div><span class="chip neutral">免费</span></div><div class="button tertiary" style="width:100%;margin-top:12px">查看方案</div></div><div class="list-section"><h3>数据与显示</h3><div class="surface"><div class="setting-row"><div><strong>单位</strong><small>mmol/L</small></div><span class="chevron">›</span></div><div class="setting-row"><div><strong>标签与场景</strong><small>管理常用记录场景</small></div><span class="chevron">›</span></div><div class="setting-row"><div><strong>显示模式</strong><small>简化</small></div><span class="chevron">›</span></div></div></div><div class="list-section"><h3>系统能力</h3><div class="surface"><div class="setting-row"><div><strong>Apple 健康</strong><small>写入未开启</small></div><span class="chevron">›</span></div><div class="setting-row"><div><strong>iCloud 同步</strong><small>高级功能</small></div><span class="chevron">›</span></div><div class="setting-row"><div><strong>提醒</strong><small>已关闭</small></div><span class="chevron">›</span></div></div></div><div class="list-section"><h3>数据与隐私</h3><div class="surface"><div class="setting-row"><div><strong>导出与备份</strong><small>CSV、PDF、恢复副本</small></div><span class="chevron">›</span></div><div class="setting-row"><div><strong>隐私和免责声明</strong><small>数据位置与产品边界</small></div><span class="chevron">›</span></div></div></div></div><div class="tabbar"><div><i>⌂</i>首页</div><div><i>☷</i>记录</div><div><i>▥</i>统计</div><div class="active"><i>●</i>我的</div></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="iphone-sync"><p class="screen-label">Sync · cannot confirm <code>SYNC-01</code></p><div class="phone-shell"><div class="phone-screen"><div class="statusbar"><span>9:41</span><span class="status-icons">▴ ▪︎ ▰</span></div><div class="app-content"><div class="nav-title"><span class="nav-action">‹ 返回</span><h2>iCloud 同步</h2><span></span></div><div class="alert pending">↻ 本地记录已保存，暂时无法确认云端状态。</div><div class="surface" style="margin-top:14px"><div class="surface-title"><strong>同步状态</strong><span class="chip pending">无法确认</span></div><div class="setting-row"><div><strong>本地记录</strong><small>可继续新增、编辑和查看</small></div><span class="chip within">✓ 可用</span></div><div class="setting-row"><div><strong>iCloud 账号</strong><small>已登录 · 服务响应超时</small></div><span class="chevron">›</span></div><div class="setting-row"><div><strong>最后确认</strong><small>2026-07-20 18:42</small></div><span class="subtle">3 小时前</span></div></div><div class="list-section"><h3>最近事件</h3><div class="surface"><div class="timeline-row"><span class="row-icon">↻</span><div class="row-main"><strong>等待重试</strong><small>无健康数据内容</small></div><div class="row-side"><b>18:45</b>15 秒</div></div><div class="timeline-row"><span class="row-icon">✓</span><div class="row-main"><strong>本地保存</strong><small>3 条记录</small></div><div class="row-side"><b>18:42</b>完成</div></div></div></div><span class="button" style="width:100%;margin-top:18px">重试同步</span></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="iphone-health-import"><p class="screen-label">HealthKit import · review <code>HK-01</code></p><div class="phone-shell"><div class="phone-screen"><div class="statusbar"><span>9:41</span><span class="status-icons">▴ ▪︎ ▰</span></div><div class="app-content"><div class="nav-title"><span class="nav-action">‹ 返回</span><h2>导入 Apple 健康</h2><span class="nav-action">取消</span></div><div class="surface"><div class="setting-row"><div><strong>日期范围</strong><small>2026-07-14 至 2026-07-20</small></div><span class="chevron">›</span></div><div class="setting-row"><div><strong>找到记录</strong><small>Apple 健康样本</small></div><b>12</b></div></div><div class="surface" style="margin-top:12px"><div class="setting-row"><div><strong>可导入</strong><small>新的 sample ID</small></div><span class="chip within">9 条</span></div><div class="setting-row"><div><strong>已存在</strong><small>跳过重复 sample ID</small></div><span class="chip neutral">3 条</span></div><div class="setting-row"><div><strong>未分类</strong><small>没有可用场景元数据</small></div><span class="chip pending">4 条</span></div></div><div class="alert" style="margin-top:12px">导入只读取 Apple 健康已有数据，不会自动推断早餐、午餐或其他场景。</div><span class="button" style="width:100%;margin-top:18px">确认导入 9 条</span></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="iphone-reminders"><p class="screen-label">Reminders · low interruption <code>SET-01</code></p><div class="phone-shell"><div class="phone-screen"><div class="statusbar"><span>9:41</span><span class="status-icons">▴ ▪︎ ▰</span></div><div class="app-content"><div class="nav-title"><span class="nav-action">‹ 返回</span><h2>记录提醒</h2><span class="nav-action">＋</span></div><div class="alert">提醒只通知您记录时间，不提供健康或用药建议。</div><div class="surface" style="margin-top:12px"><div class="setting-row"><div><strong>早餐后记录</strong><small>每天 09:30</small></div><span class="toggle on"></span></div><div class="setting-row"><div><strong>晚餐后记录</strong><small>每天 20:00</small></div><span class="toggle"></span></div><div class="setting-row"><div><strong>自定义提醒</strong><small>尚未设置</small></div><span class="chevron">›</span></div></div><div class="list-section"><h3>系统权限</h3><div class="surface"><div class="setting-row"><div><strong>通知权限</strong><small>已允许 · 可在系统设置修改</small></div><span class="chip within">可用</span></div></div></div></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="iphone-export"><p class="screen-label">Export · user initiated <code>EXP-01</code></p><div class="phone-shell"><div class="phone-screen"><div class="statusbar"><span>9:41</span><span class="status-icons">▴ ▪︎ ▰</span></div><div class="app-content"><div class="nav-title"><span class="nav-action">‹ 返回</span><h2>导出与备份</h2><span></span></div><div class="surface"><div class="setting-row"><div><strong>数据范围</strong><small>过去 7 个自然日</small></div><span class="chevron">›</span></div><div class="setting-row"><div><strong>记录类型</strong><small>血糖、饮食、用药</small></div><span class="chevron">›</span></div><div class="setting-row"><div><strong>预计内容</strong><small>18 条记录 · 3 个来源</small></div><span class="chip neutral">预览</span></div></div><div class="list-section"><h3>导出方式</h3><div class="surface"><div class="sheet-option"><span class="row-icon">⇩</span><div><strong>导出原始数据</strong><small>标准 CSV，适合备份和整理</small></div><span class="chevron">›</span></div><div class="sheet-option"><span class="row-icon">▤</span><div><strong>生成数据报告</strong><small>PDF，包含样本量和数据来源</small></div><span class="chevron">›</span></div><div class="sheet-option"><span class="row-icon">□</span><div><strong>生成分享卡片</strong><small>只分享您选择的摘要</small></div><span class="chevron">›</span></div></div></div><div class="alert" style="margin-top:12px">分享前请检查日期范围、记录类型和收件对象。分享由系统分享面板完成。</div></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="iphone-subscription"><p class="screen-label">Subscription · current limits <code>SUB-01</code></p><div class="phone-shell"><div class="phone-screen"><div class="statusbar"><span>9:41</span><span class="status-icons">▴ ▪︎ ▰</span></div><div class="app-content"><div class="nav-title"><span class="nav-action">关闭</span><h2>升级方案</h2><span></span></div><div class="surface"><div class="subtle">当前方案</div><h1 style="margin:8px 0 0;font-size:28px">免费版</h1><p class="subtle" style="margin:7px 0 0">每日最多 5 条记录 · 历史查看范围有限</p></div><div class="surface" style="margin-top:12px;border:2px solid var(--brand)"><div class="surface-title"><strong>高级版</strong><span class="chip" style="color:var(--brand);background:var(--brand-soft)">推荐</span></div><div class="setting-row"><div><strong>iCloud 同步</strong><small>跨设备使用</small></div><span>✓</span></div><div class="setting-row"><div><strong>高级统计与报告</strong><small>标准差、CV、自定义报告</small></div><span>✓</span></div><div class="setting-row"><div><strong>Watch、Siri 和模板</strong><small>扩展记录入口</small></div><span>✓</span></div><span class="button" style="width:100%;margin-top:12px">选择高级版</span></div><span class="button tertiary" style="width:100%;margin-top:14px">恢复购买</span><p class="hidden-note" style="text-align:center;margin-top:14px">原始数据不会因订阅状态变化而被删除。</p></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="iphone-recovery"><p class="screen-label">Recovery · migration failed <code>MIG-02</code></p><div class="phone-shell"><div class="phone-screen"><div class="statusbar"><span>9:41</span><span class="status-icons">▴ ▪︎ ▰</span></div><div class="app-content"><div style="padding-top:68px;text-align:center"><div style="font-size:38px;color:var(--above)">!</div><h1 style="margin:18px 0 10px;font-size:23px">数据暂时无法打开</h1><p class="subtle" style="line-height:1.55">升级校验没有完成。<br>原数据库和恢复副本未被删除。</p><div class="surface" style="margin-top:24px;text-align:left"><div class="setting-row"><div><strong>最近备份</strong><small>2026-07-20 18:41 · 可用</small></div><span class="chip within">可恢复</span></div><div class="setting-row"><div><strong>数据副本</strong><small>照片和设置已包含</small></div><span class="chip within">已保留</span></div></div><div class="action-row" style="margin-top:18px"><span class="button">重试</span><span class="button secondary">导出副本</span></div><span class="button tertiary" style="width:100%;margin-top:10px">支持信息</span></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="iphone-dark"><p class="screen-label">Dark mode · same semantics <code>A11Y-01</code></p><div class="phone-shell"><div class="phone-screen dark"><div class="statusbar"><span>9:41</span><span class="status-icons">▴ ▪︎ ▰</span></div><div class="app-content"><div class="nav-title"><h1>今天</h1><span class="nav-action">⌕</span></div><div class="surface"><div class="surface-title"><strong>最近记录</strong><span class="subtle">20:10</span></div><div class="latest-value"><b style="color:var(--within)">6.5</b><span>mmol/L</span></div><div class="record-meta" style="margin-top:10px"><span>晚餐后</span><span class="dot">·</span><span>手动记录</span><span class="chip within">✓ 范围内</span></div></div><div class="action-row" style="margin-top:12px"><span class="button">＋ 新增记录</span><span class="button secondary">查看全部</span></div><div class="list-section"><h3>今日摘要</h3><div class="metric-row"><div class="metric"><label>记录数</label><b>7</b><small>今天</small></div><div class="metric"><label>平均值</label><b>6.0</b><small>mmol/L</small></div><div class="metric"><label>记录达标率</label><b>72%</b><small>7 条记录</small></div></div></div></div><div class="tabbar"><div class="active"><i>⌂</i>首页</div><div><i>☷</i>记录</div><div><i>▥</i>统计</div><div><i>●</i>我的</div></div></div></div></article>
+      </div>
+    </section>
+
+    <section id="ipad">
+      <header><h2>iPad · split view</h2><p>NavigationSplitView · detail stays readable</p></header>
+      <div class="device-board">
+        <article class="screen-card" data-screen-id="ipad-dashboard"><p class="screen-label">Dashboard split view <code>IPAD-01</code></p><div class="tablet-shell"><div class="tablet-screen"><aside class="tablet-sidebar"><h3>学糖记录</h3><div class="side-item active">⌂ 首页</div><div class="side-item">☷ 记录</div><div class="side-item">▥ 统计</div><div class="side-item">● 我的</div><div class="button" style="width:100%;margin-top:18px">＋ 新增记录</div></aside><div class="tablet-main"><div class="nav-title"><h1>今天</h1><span class="nav-action">⌕</span></div><div class="surface"><div class="surface-title"><strong>最近记录</strong><span class="subtle">20:10</span></div><div class="latest-value"><b style="color:var(--within)">6.5</b><span>mmol/L</span></div><div class="record-meta" style="margin-top:10px"><span>晚餐后</span><span class="chip within">✓ 在您设置的范围内</span></div></div><div class="metric-row" style="margin-top:12px"><div class="metric"><label>记录数</label><b>7</b><small>今天</small></div><div class="metric"><label>平均值</label><b>6.0</b><small>mmol/L</small></div><div class="metric"><label>记录达标率</label><b>72%</b><small>7 条记录</small></div></div></div><div class="tablet-detail"><h2>今日时间线</h2><div class="surface"><div class="timeline"><div class="timeline-row"><span class="row-icon">●</span><div class="row-main"><strong>6.5 mmol/L</strong><small>晚餐后 · 手动</small></div><div class="row-side"><b>20:10</b></div></div><div class="timeline-row"><span class="row-icon">♨</span><div class="row-main"><strong>饮食记录</strong><small>照片 · 19:20</small></div><div class="row-side"><b>›</b></div></div></div></div><div class="alert" style="margin-top:12px">本地已保存 · iCloud 状态可在同步详情查看</div></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="ipad-log"><p class="screen-label">Log split view <code>IPAD-02</code></p><div class="tablet-shell"><div class="tablet-screen"><aside class="tablet-sidebar"><h3>记录</h3><div class="side-item active">全部记录</div><div class="side-item">血糖</div><div class="side-item">饮食</div><div class="side-item">用药</div><div class="divider"></div><div class="side-item">⌕ 搜索</div><div class="side-item">▣ 日期</div></aside><div class="tablet-main"><div class="nav-title"><h1>最近 7 个自然日</h1><span class="nav-action">筛选</span></div><div class="filter-row"><span class="filter active">全部</span><span class="filter">手动</span><span class="filter">Apple 健康</span></div><div class="surface"><div class="timeline"><div class="timeline-row"><span class="row-icon">●</span><div class="row-main"><strong>6.5 mmol/L</strong><small>晚餐后 · 范围内</small></div><div class="row-side"><b>20:10</b>今天</div></div><div class="timeline-row"><span class="row-icon">♨</span><div class="row-main"><strong>饮食记录</strong><small>米饭 + 青菜</small></div><div class="row-side"><b>19:20</b>照片</div></div><div class="timeline-row"><span class="row-icon">●</span><div class="row-main"><strong>7.8 mmol/L</strong><small>早餐后 · 高于范围</small></div><div class="row-side"><b>09:20</b>昨天</div></div></div></div></div><div class="tablet-detail"><h2>选择一条记录</h2><p class="subtle">从中栏选择记录，在这里查看详情、来源和编辑操作。</p><div class="surface" style="margin-top:18px;text-align:center;padding:34px 14px"><div style="font-size:28px;color:var(--quiet)">⌁</div><div class="subtle" style="margin-top:10px">未选择记录</div></div></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="ipad-statistics"><p class="screen-label">Statistics split view <code>IPAD-03</code></p><div class="tablet-shell"><div class="tablet-screen"><aside class="tablet-sidebar"><h3>统计</h3><div class="side-item active">趋势</div><div class="side-item">场景分布</div><div class="side-item">更多统计</div><div class="divider"></div><div class="side-item">日期范围</div><div class="side-item">来源</div></aside><div class="tablet-main"><div class="nav-title"><h1>趋势</h1><span class="nav-action">7 日⌄</span></div><div class="alert">基于 18 条手工记录 · 2026-07-14 至 2026-07-20</div><div class="chart" style="height:230px;margin-top:12px"><div class="chart-axis"><span>10</span><span>7</span><span>4</span></div><div class="chart-grid"><span class="chart-bar" style="height:58%"></span><span class="chart-bar" style="height:46%;background:var(--within)"></span><span class="chart-bar" style="height:70%;background:var(--above)"></span><span class="chart-bar" style="height:52%"></span><span class="chart-bar" style="height:42%;background:var(--within)"></span><span class="chart-bar" style="height:62%;background:var(--above)"></span><span class="chart-bar" style="height:49%;background:var(--within)"></span></div></div></div><div class="tablet-detail"><h2>指标</h2><div class="metric" style="margin-top:10px"><label>记录数</label><b>18</b><small>7 个自然日</small></div><div class="metric" style="margin-top:10px"><label>平均值</label><b>6.5</b><small>mmol/L</small></div><div class="metric" style="margin-top:10px"><label>记录达标率</label><b>72%</b><small>基于用户范围</small></div><div class="alert" style="margin-top:12px">标准差和 CV 在专业显示模式中展示。</div></div></div></div></article>
+
+        <article class="screen-card" data-screen-id="ipad-profile"><p class="screen-label">Settings split view <code>IPAD-04</code></p><div class="tablet-shell"><div class="tablet-screen"><aside class="tablet-sidebar"><h3>我的</h3><div class="side-item">方案</div><div class="side-item active">数据与显示</div><div class="side-item">Apple 健康与 iCloud</div><div class="side-item">提醒</div><div class="side-item">导出与备份</div><div class="side-item">隐私</div></aside><div class="tablet-main"><div class="nav-title"><h1>数据与显示</h1></div><div class="surface"><div class="setting-row"><div><strong>单位</strong><small>mmol/L</small></div><span class="chevron">›</span></div><div class="setting-row"><div><strong>显示模式</strong><small>简化</small></div><span class="chevron">›</span></div><div class="setting-row"><div><strong>标签与场景</strong><small>6 个可见标签</small></div><span class="chevron">›</span></div></div></div><div class="tablet-detail"><h2>单位</h2><p class="subtle">选择后，记录和统计会保持同一显示单位。内部数据仍保持可迁移的统一格式。</p><div class="choice-grid" style="margin-top:18px;grid-template-columns:1fr 1fr"><div class="choice selected"><b>mmol/L</b>当前单位</div><div class="choice"><b>mg/dL</b>切换单位</div></div></div></div></div></article>
+      </div>
+    </section>
+
+    <section id="widgets">
+      <header><h2>Widget · all families</h2><p>Snapshot-only · stale data is labeled</p></header>
+      <div class="device-board">
+        <article class="screen-card" data-screen-id="widget-small"><p class="screen-label">Small · latest value <code>W-SMALL</code></p><div class="surface" style="width:180px;height:180px;margin:0 auto;background:#191c1f;color:#f4f5f6;border:0;border-radius:24px;padding:18px"><div class="subtle" style="color:#aab0b6">最近记录</div><div style="margin-top:32px;font-size:34px;font-weight:700;font-variant-numeric:tabular-nums">6.5</div><div style="color:#55c7ac;font-size:11px;margin-top:6px">mmol/L · 范围内</div><div style="color:#7e8790;font-size:10px;margin-top:24px">20:10 · 2 分钟前</div></div></article>
+        <article class="screen-card" data-screen-id="widget-medium"><p class="screen-label">Medium · recent records <code>W-MEDIUM</code></p><div class="surface" style="width:360px;max-width:100%;height:180px;margin:0 auto;background:#191c1f;color:#f4f5f6;border:0;border-radius:24px;padding:18px"><div class="inline-row"><strong>学糖记录</strong><span style="color:#8b83ff">＋ 记录</span></div><div style="display:grid;grid-template-columns:116px 1fr;gap:16px;margin-top:24px"><div><div style="font-size:32px;font-weight:700;font-variant-numeric:tabular-nums">6.5</div><div style="color:#55c7ac;font-size:10px;margin-top:5px">范围内 · 20:10</div></div><div style="display:grid;gap:8px;font-size:11px;color:#aab0b6"><div><b style="color:#f4f5f6">7.8</b> · 早餐后 <span style="float:right;color:#f08080">高于范围</span></div><div><b style="color:#f4f5f6">5.9</b> · 午餐后 <span style="float:right;color:#55c7ac">范围内</span></div><div><b style="color:#f4f5f6">6.2</b> · 睡前 <span style="float:right;color:#55c7ac">范围内</span></div></div></div></div></article>
+        <article class="screen-card" data-screen-id="widget-large"><p class="screen-label">Large · seven-day dots <code>W-LARGE</code></p><div class="surface" style="width:360px;max-width:100%;height:250px;margin:0 auto;background:#191c1f;color:#f4f5f6;border:0;border-radius:24px;padding:18px"><div class="inline-row"><strong>过去 7 个自然日</strong><span style="color:#7e8790;font-size:10px">18 条记录</span></div><div class="chart" style="height:112px;margin-top:18px;background:#24282c;border-color:#343a40"><div class="chart-axis" style="color:#7e8790"><span>10</span><span>7</span><span>4</span></div><div class="chart-grid"><span class="chart-bar" style="height:58%;background:#55c7ac"></span><span class="chart-bar" style="height:46%;background:#55c7ac"></span><span class="chart-bar" style="height:70%;background:#f08080"></span><span class="chart-bar" style="height:52%;background:#55c7ac"></span><span class="chart-bar" style="height:42%;background:#55c7ac"></span><span class="chart-bar" style="height:62%;background:#f08080"></span><span class="chart-bar" style="height:49%;background:#55c7ac"></span></div></div><div class="inline-row" style="margin-top:16px;font-size:11px"><span>记录达标率 <b style="color:#55c7ac">72%</b> · 18 条</span><span style="color:#8b83ff">打开 App ›</span></div></div></article>
+        <article class="screen-card" data-screen-id="widget-lockscreen"><p class="screen-label">Lock Screen · private mode <code>W-LOCK</code></p><div style="width:360px;max-width:100%;height:180px;margin:0 auto;padding:44px 20px 20px;border-radius:20px;background:linear-gradient(135deg,#24282c,#101214);color:#f4f5f6;position:relative"><div style="font-size:12px;color:#aab0b6">学糖记录</div><div style="margin-top:16px;font-size:15px;font-weight:700">已隐藏记录</div><div style="margin-top:6px;font-size:10px;color:#7e8790">打开 App 查看</div><div style="position:absolute;right:20px;top:44px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#8b83ff;color:#101214">●</div></div></article>
+        <article class="screen-card" data-screen-id="widget-no-snapshot"><p class="screen-label">No snapshot · neutral state <code>W-EMPTY</code></p><div class="surface" style="width:180px;height:180px;margin:0 auto;background:#191c1f;color:#f4f5f6;border:0;border-radius:24px;padding:18px;text-align:center"><div style="padding-top:36px;font-size:27px;color:#8b83ff">⌁</div><div style="margin-top:16px;font-size:12px;font-weight:650">打开 App 完成设置</div><div style="margin-top:7px;color:#7e8790;font-size:10px;line-height:1.4">Widget 尚未获得可用快照</div></div></article>
+        <article class="screen-card" data-screen-id="widget-stale"><p class="screen-label">Stale snapshot · transparent timestamp <code>W-STALE</code></p><div class="surface" style="width:180px;height:180px;margin:0 auto;background:#191c1f;color:#f4f5f6;border:0;border-radius:24px;padding:18px"><div class="subtle" style="color:#aab0b6">最近记录</div><div style="margin-top:32px;font-size:34px;font-weight:700;font-variant-numeric:tabular-nums">6.5</div><div style="color:#e5b85c;font-size:10px;margin-top:6px">快照较旧</div><div style="color:#7e8790;font-size:10px;margin-top:24px">最后更新 3 小时前</div></div></article>
+      </div>
+    </section>
+
+    <section id="watch">
+      <header><h2>Apple Watch · quick record</h2><p>Phone acknowledgment · pending is explicit</p></header>
+      <div class="device-board">
+        <article class="screen-card" data-screen-id="watch-home"><p class="screen-label">Watch home <code>WATCH-01</code></p><div class="watch-shell"><div class="watch-screen"><div class="watch-time">9:41</div><h3>最近记录</h3><div class="watch-value">6.5</div><div class="watch-sub">mmol/L · 范围内</div><div class="watch-sub" style="margin-top:6px">20:10</div><div class="watch-button">记录血糖</div></div></div></article>
+        <article class="screen-card" data-screen-id="watch-input"><p class="screen-label">Watch input <code>WATCH-02</code></p><div class="watch-shell"><div class="watch-screen"><div class="watch-time">9:41</div><h3>记录血糖</h3><div class="watch-value">6.5</div><div class="watch-sub">mmol/L</div><div class="choice-grid" style="grid-template-columns:1fr 1fr;margin-top:16px"><div class="choice selected" style="background:#2d2a59;border-color:#8b83ff;color:#f4f5f6">晚餐后</div><div class="choice" style="background:#24282c;color:#aab0b6">更多</div></div><div class="watch-button">确认记录</div></div></div></article>
+        <article class="screen-card" data-screen-id="watch-pending"><p class="screen-label">Watch pending <code>WATCH-03</code></p><div class="watch-shell"><div class="watch-screen"><div class="watch-time">9:41</div><h3>记录已排队</h3><div class="watch-value" style="color:#e5b85c">6.5</div><div class="watch-sub">等待发送到 iPhone</div><div class="watch-sub" style="margin-top:16px;color:#7e8790">连接可用后自动重试</div><div class="watch-button" style="background:#e5b85c">重试</div></div></div></article>
+        <article class="screen-card" data-screen-id="watch-complication"><p class="screen-label">Complication · stale aware <code>WATCH-04</code></p><div style="width:180px;height:180px;margin:0 auto;border-radius:50%;background:#080a0c;display:grid;place-items:center;color:#f4f5f6;box-shadow:var(--shadow)"><div style="text-align:center"><div style="font-size:11px;color:#aab0b6">最近</div><div style="font-size:32px;font-weight:700;font-variant-numeric:tabular-nums">6.5</div><div style="font-size:10px;color:#55c7ac">范围内</div><div style="font-size:9px;color:#7e8790;margin-top:5px">20:10</div></div></div></article>
+      </div>
+    </section>
+
+    <section id="intents">
+      <header><h2>Siri / App Intents</h2><p>Confirm value and unit before final save</p></header>
+      <div class="device-board">
+        <article class="screen-card" data-screen-id="intent-confirm"><p class="screen-label">Intent confirmation <code>INTENT-01</code></p><div class="intent-card"><div class="intent-header"><div class="intent-icon">●</div><div><h3>记录血糖</h3><p>请确认下面的内容</p></div></div><div class="intent-value">6.5 <span style="font-size:13px;color:var(--muted);font-weight:500">mmol/L</span></div><div class="record-meta" style="margin-top:12px"><span>晚餐后</span><span class="dot">·</span><span>今天 20:10</span></div><div class="intent-actions"><span class="button secondary">取消</span><span class="button">确认保存</span></div></div></article>
+        <article class="screen-card" data-screen-id="intent-pending"><p class="screen-label">Intent pending / failure <code>INTENT-02</code></p><div class="intent-card"><div class="intent-header"><div class="intent-icon" style="color:var(--pending);background:var(--pending-soft)">↻</div><div><h3>已保存在待发送队列</h3><p>本地记录已完成</p></div></div><div class="alert pending">手机当前不可达。连接恢复后会继续处理，不会重复创建。</div><div class="intent-actions"><span class="button secondary">关闭</span><span class="button tertiary">打开 App</span></div></div></article>
+      </div>
+    </section>
+
+    <section id="states">
+      <header><h2>State matrix</h2><p>Every surface uses the same state vocabulary</p></header>
+      <div class="component-grid">
+        <div class="component"><h3>Loading</h3><div class="surface"><div class="subtle">正在加载本地记录…</div><div style="height:6px;margin-top:12px;border-radius:999px;background:linear-gradient(90deg,var(--brand-soft),var(--brand),var(--brand-soft));opacity:.6"></div></div><p>External services never block first local screen.</p></div>
+        <div class="component"><h3>Offline</h3><div class="alert">⌁ 当前离线。记录会保存在此设备。</div><p>Local create/edit/delete remain available.</p></div>
+        <div class="component"><h3>Permission denied</h3><div class="alert">♡ Apple 健康写入未开启。本地记录仍可使用。</div><p>Separate capability state from local record state.</p></div>
+        <div class="component"><h3>Premium limit</h3><div class="alert pending">今日已达到 5 条记录限制。已有数据仍可查看。</div><p>Offer restore/upgrade without destructive overlay.</p></div>
+        <div class="component"><h3>Empty</h3><div class="surface" style="text-align:center;padding:28px 12px"><div style="font-size:25px;color:var(--quiet)">⌁</div><strong style="display:block;margin-top:9px;font-size:13px">此范围内没有记录</strong><span class="button secondary" style="margin-top:12px">更改筛选</span></div><p>One factual sentence and one next action.</p></div>
+        <div class="component"><h3>Recovery</h3><div class="alert danger">! 数据暂时无法打开。恢复副本仍可用。</div><p>Never present reset as the default fix.</p></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

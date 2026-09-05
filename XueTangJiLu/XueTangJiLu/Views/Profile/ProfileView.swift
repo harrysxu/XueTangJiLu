@@ -225,19 +225,58 @@ struct ProfileView: View {
                 .font(.subheadline.weight(.semibold))
 
             VStack(spacing: 0) {
-                settingsRow(icon: "scalemass", title: String(localized: "profile.unit"), detail: settings.preferredUnit.rawValue) {
-                    UnitPickerView()
+                VStack(alignment: .leading, spacing: AppConstants.Spacing.sm) {
+                    Text(String(localized: "settings.display_mode"))
+                        .font(.subheadline)
+
+                    Picker(String(localized: "settings.display_mode"), selection: Binding(
+                        get: { settings.displayMode },
+                        set: { settings.displayMode = $0 }
+                    )) {
+                        ForEach(DisplayMode.allCases, id: \.self) { mode in
+                            Text(mode.localizedDisplayName).tag(mode)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .accessibilityIdentifier("displayModePicker")
+
+                    Text(settings.displayMode.localizedDescription)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                .padding(.horizontal, AppConstants.Spacing.lg)
+                .padding(.vertical, AppConstants.Spacing.md)
+
+                Divider().padding(.leading, 52)
+
+                settingsRow(
+                    icon: "scalemass",
+                    title: String(localized: "profile.unit"),
+                    detail: settings.preferredUnit.rawValue,
+                    accessibilityIdentifier: "unitSettingsRow"
+                ) {
+                    UnitPickerView(settings: settings)
                 }
 
                 Divider().padding(.leading, 52)
 
-                settingsRow(icon: "bell.badge", title: String(localized: "profile.reminders"), detail: reminderSummary) {
+                settingsRow(
+                    icon: "bell.badge",
+                    title: String(localized: "profile.reminders"),
+                    detail: reminderSummary,
+                    accessibilityIdentifier: "reminderSettingsRow"
+                ) {
                     ReminderSettingsView()
                 }
 
                 Divider().padding(.leading, 52)
 
-                settingsRow(icon: "tag", title: String(localized: "profile.tag_management"), detail: tagManagementSummary) {
+                settingsRow(
+                    icon: "tag",
+                    title: String(localized: "profile.tag_management"),
+                    detail: tagManagementSummary,
+                    accessibilityIdentifier: "tagManagementRow"
+                ) {
                     TagManagementView()
                 }
             }
@@ -254,7 +293,13 @@ struct ProfileView: View {
         return String(format: String(localized: "profile.tag_summary"), visibleCount, annotationCount)
     }
 
-    private func settingsRow<Destination: View>(icon: String, title: String, detail: String, @ViewBuilder destination: () -> Destination) -> some View {
+    private func settingsRow<Destination: View>(
+        icon: String,
+        title: String,
+        detail: String,
+        accessibilityIdentifier: String,
+        @ViewBuilder destination: () -> Destination
+    ) -> some View {
         NavigationLink(destination: destination) {
             HStack(spacing: AppConstants.Spacing.md) {
                 Image(systemName: icon)
@@ -276,6 +321,7 @@ struct ProfileView: View {
             .padding(.vertical, AppConstants.Spacing.md)
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier(accessibilityIdentifier)
     }
 
     private var reminderSummary: String {
@@ -336,6 +382,7 @@ struct ProfileView: View {
                     .padding(.horizontal, AppConstants.Spacing.lg)
                     .padding(.vertical, AppConstants.Spacing.md)
                 }
+                .accessibilityIdentifier("iCloudSyncRow")
 
                 Divider().padding(.leading, 52)
 
@@ -358,6 +405,29 @@ struct ProfileView: View {
                     .padding(.vertical, AppConstants.Spacing.md)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("exportPDFRow")
+
+                Divider().padding(.leading, 52)
+
+                NavigationLink(destination: WeeklyReportView()) {
+                    HStack(spacing: AppConstants.Spacing.md) {
+                        Image(systemName: "calendar.badge.clock")
+                            .font(.body)
+                            .foregroundStyle(Color.brandPrimary)
+                            .frame(width: 28)
+                        Text(String(localized: "weekly.title"))
+                            .font(.subheadline)
+                            .foregroundStyle(.primary)
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(.caption2)
+                            .foregroundStyle(.tertiary)
+                    }
+                    .padding(.horizontal, AppConstants.Spacing.lg)
+                    .padding(.vertical, AppConstants.Spacing.md)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("weeklyReportRow")
 
                 Divider().padding(.leading, 52)
 
@@ -380,6 +450,7 @@ struct ProfileView: View {
                     .padding(.vertical, AppConstants.Spacing.md)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("monthlyReportRow")
 
                 Divider().padding(.leading, 52)
 
@@ -402,6 +473,7 @@ struct ProfileView: View {
                     .padding(.vertical, AppConstants.Spacing.md)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("exportCSVRow")
 
                 Divider().padding(.leading, 52)
 
@@ -423,6 +495,7 @@ struct ProfileView: View {
                     .padding(.vertical, AppConstants.Spacing.md)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("shareSummaryRow")
             }
             .background(
                 RoundedRectangle(cornerRadius: AppConstants.CornerRadius.card)
@@ -474,6 +547,7 @@ struct ProfileView: View {
                     .padding(.vertical, AppConstants.Spacing.md)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("privacyRow")
 
                 Divider().padding(.leading, 52)
 
@@ -495,6 +569,7 @@ struct ProfileView: View {
                     .padding(.vertical, AppConstants.Spacing.md)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("disclaimerRow")
 
                 Divider().padding(.leading, 52)
 
@@ -516,6 +591,7 @@ struct ProfileView: View {
                     .padding(.vertical, AppConstants.Spacing.md)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("referencesRow")
 
                 Divider().padding(.leading, 52)
 

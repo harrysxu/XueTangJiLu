@@ -222,8 +222,8 @@ final class CloudKitSyncManager {
     /// 网络监控器
     let networkMonitor: NetworkMonitor
     
-    /// CloudKit 容器
-    private let container: CKContainer
+    /// CloudKit 容器。关闭同步时保持为 nil，避免在无 CloudKit entitlement 的测试包中触发崩溃。
+    private let container: CKContainer?
     
     /// 对 SwiftData ModelContainer 的弱引用（用于手动触发同步）
     @ObservationIgnored
@@ -254,14 +254,15 @@ final class CloudKitSyncManager {
     
     // MARK: - Initialization
     
-    init(networkMonitor: NetworkMonitor = NetworkMonitor()) {
+    init(
+        networkMonitor: NetworkMonitor = NetworkMonitor(),
+        syncEnabledOverride: Bool? = nil
+    ) {
         self.networkMonitor = networkMonitor
-        self.container = CKContainer(identifier: AppConstants.cloudKitContainerID)
-        
-        self.isSyncEnabled = UserDefaults.standard.bool(forKey: "cloudkit_sync_enabled")
-        if UserDefaults.standard.object(forKey: "cloudkit_sync_enabled") == nil {
-            self.isSyncEnabled = true
-        }
+        let syncEnabled = syncEnabledOverride
+            ?? (Self.isRunningUnitTests ? false : Self.readSyncEnabled())
+        self.isSyncEnabled = syncEnabled
+        self.container = syncEnabled ? CKContainer(identifier: AppConstants.cloudKitContainerID) : nil
         self.wifiOnlySync = UserDefaults.standard.bool(forKey: "cloudkit_wifi_only")
         
         if let savedDate = UserDefaults.standard.object(forKey: "cloudkit_last_sync_date") as? Date {
@@ -276,6 +277,43 @@ final class CloudKitSyncManager {
         
         setupNotifications()
     }
+
+    /// UserDefaults 的命令行参数域可能把 NO/YES 保存为字符串，统一按实际值解析。
+    private static func readSyncEnabled() -> Bool {
+        guard let rawValue = UserDefaults.standard.object(forKey: "cloudkit_sync_enabled") else {
+            return true
+        }
+
+        if let boolValue = rawValue as? Bool {
+            return boolValue
+        }
+
+        if let stringValue = rawValue as? String {
+            switch stringValue.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() {
+            case "1", "true", "yes", "y":
+                return true
+            case "0", "false", "no", "n":
+                return false
+            default:
+                break
+            }
+        }
+
+        if let numberValue = rawValue as? NSNumber {
+            return numberValue.boolValue
+        }
+
+        return true
+    }
+
+    /// Tests may instantiate the manager directly, before the App entry point runs.
+    /// Keep those instances local-only as well, so XCTest never contacts CloudKit.
+    private static var isRunningUnitTests: Bool {
+        let environment = ProcessInfo.processInfo.environment
+        return environment["XCTestConfigurationFilePath"] != nil
+            || environment["XCTestBundlePath"] != nil
+            || NSClassFromString("XCTestCase") != nil
+    }
     
     deinit {
         NotificationCenter.default.removeObserver(self)
@@ -286,6 +324,11 @@ final class CloudKitSyncManager {
     /// 检查 iCloud 账户状态
     @MainActor
     func checkAccountStatus() async {
+        guard let container else {
+            iCloudAccountStatus = .couldNotDetermine
+            return
+        }
+
         do {
             let status = try await container.accountStatus()
             iCloudAccountStatus = status
@@ -322,6 +365,7 @@ final class CloudKitSyncManager {
     /// 执行 CloudKit 诊断
     private func performCloudKitDiagnostics() async {
         #if DEBUG
+        guard let container else { return }
         let database = container.privateCloudDatabase
         
         print("🔍 正在测试 CloudKit 连接...")

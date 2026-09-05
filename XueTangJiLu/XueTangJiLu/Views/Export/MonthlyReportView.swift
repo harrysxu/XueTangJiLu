@@ -40,6 +40,7 @@ struct MonthlyReportView: View {
 
             if let pdfData {
                 PDFKitView(data: pdfData)
+                    .accessibilityIdentifier("monthlyReportPreview")
                     .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.card))
                     .padding(.horizontal, AppConstants.Spacing.lg)
             } else {
@@ -60,6 +61,7 @@ struct MonthlyReportView: View {
                         .background(Color("BrandPrimary"))
                         .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.buttonLarge))
                 }
+                .accessibilityIdentifier("monthlyShareButton")
                 .padding(.horizontal, AppConstants.Spacing.lg)
                 .padding(.bottom, AppConstants.Spacing.sm)
             }

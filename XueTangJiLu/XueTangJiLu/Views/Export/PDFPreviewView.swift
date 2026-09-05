@@ -40,6 +40,7 @@ struct PDFPreviewView: View {
             // PDF 预览
             if let pdfData {
                 PDFKitView(data: pdfData)
+                    .accessibilityIdentifier("pdfPreview")
                     .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.card))
                     .padding(.horizontal, AppConstants.Spacing.lg)
             } else {
@@ -61,6 +62,7 @@ struct PDFPreviewView: View {
                         .background(Color.brandPrimary)
                         .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.buttonLarge))
                 }
+                .accessibilityIdentifier("pdfShareButton")
                 .padding(.horizontal, AppConstants.Spacing.lg)
                 .padding(.bottom, AppConstants.Spacing.sm)
             }
@@ -121,6 +123,7 @@ struct PDFPreviewView: View {
                 }
             }
             .pickerStyle(.segmented)
+            .accessibilityIdentifier("pdfRecordTypePicker")
         }
         .padding(AppConstants.Spacing.lg)
         .background(Color(.secondarySystemGroupedBackground))

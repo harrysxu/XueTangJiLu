@@ -2,236 +2,157 @@
 //  SettingsUITests.swift
 //  XueTangJiLuUITests
 //
-//  Created by AI Assistant on 2026/2/23.
-//
 
 import XCTest
 
 final class SettingsUITests: XCTestCase {
-    
-    let app = XCUIApplication()
-    
+
+    private let app = XCUIApplication()
+
     override func setUp() {
         continueAfterFailure = false
-        app.launchArguments.append("--uitesting")
+        XCUIDevice.shared.orientation = .portrait
+        app.launchArguments += [
+            "--uitesting",
+            "-AppleLanguages", "(zh-Hans)",
+            "-AppleLocale", "zh_CN"
+        ]
         app.launch()
+        switchToTab("我的", in: app)
     }
-    
-    // MARK: - 设置页加载测试
-    
+
     @MainActor
     func testSettingsViewLoads() {
-        switchToTab("我的", in: app)
-        
-        // 查找设置入口
-        let settingsButton = app.buttons.matching(NSPredicate(format: "label CONTAINS '设置' OR label CONTAINS 'Settings'")).firstMatch
-        
-        if waitForElement(settingsButton, timeout: 3) {
-            settingsButton.tap()
-            
-            // 验证设置页打开
-            let settingsTitle = app.navigationBars["设置"]
-            XCTAssertTrue(waitForElement(settingsTitle), "设置页应该打开")
-            
-            // 返回
-            app.navigationBars.buttons.firstMatch.tap()
-        }
+        XCTAssertTrue(app.staticTexts["偏好设置"].waitForExistence(timeout: 5))
+        XCTAssertTrue(scrollToElement(identifier: "displayModePicker"))
+        XCTAssertTrue(app.descendants(matching: .any)["displayModePicker"].exists)
+        XCTAssertTrue(scrollToElement(identifier: "unitSettingsRow"))
+        XCTAssertTrue(app.descendants(matching: .any)["unitSettingsRow"].exists)
     }
-    
-    // MARK: - 单位切换测试
-    
+
     @MainActor
     func testUnitSelection() {
-        switchToTab("我的", in: app)
-        
-        let settingsButton = app.buttons.matching(NSPredicate(format: "label CONTAINS '设置'")).firstMatch
-        if settingsButton.exists {
-            settingsButton.tap()
-            
-            // 查找单位设置
-            let unitSetting = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '单位' OR label CONTAINS 'mmol'")).firstMatch
-            
-            if unitSetting.exists {
-                unitSetting.tap()
-                sleep(1)
-                
-                // 返回
-                app.navigationBars.buttons.firstMatch.tap()
-            }
-            
-            app.navigationBars.buttons.firstMatch.tap()
-        }
+        openProfileRow(identifier: "unitSettingsRow", label: "血糖单位", title: "血糖单位")
+
+        let mgdL = app.staticTexts["mg/dL"]
+        XCTAssertTrue(mgdL.waitForExistence(timeout: 3))
+        mgdL.tap()
+        navigateBack()
+
+        let unitRow = app.descendants(matching: .any)["unitSettingsRow"]
+        app.swipeDown()
+        app.swipeDown()
+        XCTAssertTrue(unitRow.waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["mg/dL"].waitForExistence(timeout: 3))
     }
-    
-    // MARK: - 标签管理测试
-    
+
     @MainActor
     func testTagManagement() {
-        switchToTab("我的", in: app)
-        
-        let settingsButton = app.buttons.matching(NSPredicate(format: "label CONTAINS '设置'")).firstMatch
-        if settingsButton.exists {
-            settingsButton.tap()
-            
-            // 查找标签管理
-            let tagManagement = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '标签' OR label CONTAINS '场景'")).firstMatch
-            
-            if tagManagement.exists {
-                tagManagement.tap()
-                sleep(1)
-                
-                // 返回
-                app.navigationBars.buttons.firstMatch.tap()
-            }
-            
-            app.navigationBars.buttons.firstMatch.tap()
-        }
+        openProfileRow(identifier: "tagManagementRow", label: "标签管理", title: "标签管理")
+        XCTAssertTrue(app.staticTexts["场景标签"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["备注标签"].exists)
     }
-    
-    // MARK: - 阈值配置测试
-    
+
     @MainActor
     func testThresholdConfiguration() {
-        switchToTab("我的", in: app)
-        
-        let settingsButton = app.buttons.matching(NSPredicate(format: "label CONTAINS '设置'")).firstMatch
-        if settingsButton.exists {
-            settingsButton.tap()
-            
-            // 查找阈值设置
-            let thresholdSetting = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '阈值' OR label CONTAINS '目标'")).firstMatch
-            
-            if thresholdSetting.exists {
-                thresholdSetting.tap()
-                sleep(1)
-                
-                // 返回
-                app.navigationBars.buttons.firstMatch.tap()
-            }
-            
-            app.navigationBars.buttons.firstMatch.tap()
+        openProfileRow(identifier: "tagManagementRow", label: "标签管理", title: "标签管理")
+
+        let fastingTag = app.staticTexts["空腹"]
+        XCTAssertTrue(fastingTag.waitForExistence(timeout: 3))
+        fastingTag.tap()
+
+        XCTAssertTrue(app.navigationBars["编辑场景标签"].waitForExistence(timeout: 3))
+        let targetRange = app.staticTexts["达标范围"]
+        for _ in 0..<6 where !targetRange.isHittable {
+            app.swipeUp()
         }
+        XCTAssertTrue(targetRange.isHittable)
+        app.buttons["取消"].tap()
     }
-    
-    // MARK: - HealthKit开关测试
-    
+
     @MainActor
-    func testHealthKitToggle() {
-        switchToTab("我的", in: app)
-        
-        let settingsButton = app.buttons.matching(NSPredicate(format: "label CONTAINS '设置'")).firstMatch
-        if settingsButton.exists {
-            settingsButton.tap()
-            
-            // 查找HealthKit开关
-            let healthKitSwitch = app.switches.matching(NSPredicate(format: "identifier CONTAINS 'healthkit' OR label CONTAINS 'Health'")).firstMatch
-            
-            if healthKitSwitch.exists {
-                // 不实际切换，避免触发权限请求
-                XCTAssertTrue(healthKitSwitch.isHittable, "HealthKit开关应该可见")
-            }
-            
-            app.navigationBars.buttons.firstMatch.tap()
-        }
+    func testHealthKitStateIsVisible() {
+        XCTAssertTrue(scrollToElement(label: "Apple Health"))
+        XCTAssertTrue(app.staticTexts["Apple Health"].exists)
+
+        let connect = app.buttons["连接"]
+        let connected = app.staticTexts["已连接"]
+        XCTAssertTrue(connect.exists || connected.exists, "应展示 HealthKit 当前状态")
     }
-    
-    // MARK: - 同步设置测试
-    
+
     @MainActor
     func testSyncSettings() {
-        switchToTab("我的", in: app)
-        
-        let settingsButton = app.buttons.matching(NSPredicate(format: "label CONTAINS '设置'")).firstMatch
-        if settingsButton.exists {
-            settingsButton.tap()
-            
-            // 查找同步设置
-            let syncSetting = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '同步' OR label CONTAINS 'iCloud'")).firstMatch
-            
-            if syncSetting.exists {
-                syncSetting.tap()
-                sleep(1)
-                
-                // 返回
-                app.navigationBars.buttons.firstMatch.tap()
-            }
-            
-            app.navigationBars.buttons.firstMatch.tap()
-        }
+        openProfileRow(identifier: "iCloudSyncRow", label: "iCloud 同步", title: "iCloud 同步")
+        XCTAssertTrue(app.staticTexts["iCloud 账户"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.switches["启用 iCloud 同步"].exists)
     }
-    
-    // MARK: - 提醒设置测试
-    
+
     @MainActor
     func testReminderSettings() {
-        switchToTab("我的", in: app)
-        
-        let settingsButton = app.buttons.matching(NSPredicate(format: "label CONTAINS '设置'")).firstMatch
-        if settingsButton.exists {
-            settingsButton.tap()
-            
-            // 查找提醒设置
-            let reminderSetting = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '提醒'")).firstMatch
-            
-            if reminderSetting.exists {
-                reminderSetting.tap()
-                sleep(1)
-                
-                // 返回
-                app.navigationBars.buttons.firstMatch.tap()
-            }
-            
-            app.navigationBars.buttons.firstMatch.tap()
-        }
+        openProfileRow(identifier: "reminderSettingsRow", label: "提醒设置", title: "提醒设置")
+        XCTAssertTrue(app.staticTexts["通知权限"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["测量提醒"].exists)
     }
-    
-    // MARK: - 关于页面测试
-    
+
     @MainActor
-    func testAboutPage() {
-        switchToTab("我的", in: app)
-        
-        let settingsButton = app.buttons.matching(NSPredicate(format: "label CONTAINS '设置'")).firstMatch
-        if settingsButton.exists {
-            settingsButton.tap()
-            
-            // 查找关于
-            let aboutButton = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '关于'")).firstMatch
-            
-            if aboutButton.exists {
-                aboutButton.tap()
-                sleep(1)
-                
-                // 返回
-                app.navigationBars.buttons.firstMatch.tap()
-            }
-            
-            app.navigationBars.buttons.firstMatch.tap()
-        }
+    func testAboutPages() {
+        openProfileRow(identifier: "privacyRow", label: "隐私政策", title: "隐私政策")
+        XCTAssertTrue(app.navigationBars["隐私政策"].exists)
+        navigateBack()
+
+        openProfileRow(identifier: "disclaimerRow", label: "免责声明", title: "免责声明")
+        XCTAssertTrue(app.navigationBars["免责声明"].exists)
+        navigateBack()
+
+        openProfileRow(identifier: "referencesRow", label: "医学参考来源", title: "参考来源")
+        XCTAssertTrue(app.navigationBars["参考来源"].exists)
     }
-    
-    // MARK: - 显示模式切换测试
-    
+
     @MainActor
     func testDisplayModeToggle() {
-        switchToTab("我的", in: app)
-        
-        let settingsButton = app.buttons.matching(NSPredicate(format: "label CONTAINS '设置'")).firstMatch
-        if settingsButton.exists {
-            settingsButton.tap()
-            
-            // 查找显示模式设置
-            let displayModeSetting = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '显示模式' OR label CONTAINS '简化'")).firstMatch
-            
-            if displayModeSetting.exists {
-                displayModeSetting.tap()
-                sleep(1)
-                
-                // 返回
-                app.navigationBars.buttons.firstMatch.tap()
-            }
-            
-            app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(scrollToElement(identifier: "displayModePicker"))
+
+        let professional = app.buttons["专业模式"]
+        XCTAssertTrue(professional.waitForExistence(timeout: 3))
+        professional.tap()
+
+        XCTAssertTrue(app.staticTexts["显示完整统计分析"].waitForExistence(timeout: 3))
+    }
+
+    private func openProfileRow(identifier: String, label: String, title: String) {
+        XCTAssertTrue(scrollToElement(identifier: identifier), "找不到入口: \(identifier)")
+        let row = app.descendants(matching: .any)[identifier]
+        let visibleLabel = app.staticTexts[label]
+        if visibleLabel.isHittable {
+            visibleLabel.tap()
+        } else {
+            XCTAssertTrue(row.isHittable, "入口不可点击: \(label)")
+            row.tap()
         }
+        XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 5), "未进入页面: \(title)")
+    }
+
+    private func scrollToElement(identifier: String) -> Bool {
+        let element = app.descendants(matching: .any)[identifier]
+        for _ in 0..<10 {
+            if element.isHittable { return true }
+            app.swipeUp()
+        }
+        return element.isHittable
+    }
+
+    private func scrollToElement(label: String) -> Bool {
+        let element = app.staticTexts[label]
+        for _ in 0..<10 {
+            if element.isHittable { return true }
+            app.swipeUp()
+        }
+        return element.isHittable
+    }
+
+    private func navigateBack() {
+        let backButton = app.navigationBars.buttons.firstMatch
+        XCTAssertTrue(backButton.waitForExistence(timeout: 3))
+        backButton.tap()
     }
 }

@@ -53,6 +53,7 @@ struct ShareCardView: View {
             }
             .pickerStyle(.segmented)
             .padding(.horizontal, AppConstants.Spacing.lg)
+            .accessibilityIdentifier("sharePeriodPicker")
 
             // 预览
             if let image = generatedImage {
@@ -62,6 +63,7 @@ struct ShareCardView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 16))
                     .shadow(color: .black.opacity(0.1), radius: 10, y: 5)
                     .padding(.horizontal, AppConstants.Spacing.xl)
+                    .accessibilityIdentifier("shareCardPreview")
             } else {
                 ProgressView()
                     .frame(height: 300)
@@ -79,6 +81,7 @@ struct ShareCardView: View {
             }
             .padding(.horizontal, AppConstants.Spacing.lg)
             .disabled(generatedImage == nil)
+            .accessibilityIdentifier("shareCardButton")
 
             Spacer()
         }

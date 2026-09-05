@@ -81,6 +81,7 @@ struct WeeklyReportView: View {
             // PDF 预览
             if let pdfData {
                 PDFKitView(data: pdfData)
+                    .accessibilityIdentifier("weeklyReportPreview")
                     .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.card))
                     .padding(.horizontal, AppConstants.Spacing.lg)
             } else {
@@ -102,6 +103,7 @@ struct WeeklyReportView: View {
                         .background(Color.brandPrimary)
                         .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.buttonLarge))
                 }
+                .accessibilityIdentifier("weeklyShareButton")
                 .padding(.horizontal, AppConstants.Spacing.lg)
                 .padding(.bottom, AppConstants.Spacing.sm)
             }
@@ -133,6 +135,7 @@ struct WeeklyReportView: View {
                 }
             }
             .pickerStyle(.menu)
+            .accessibilityIdentifier("weeklyPeriodPicker")
         }
         .padding(AppConstants.Spacing.lg)
         .background(Color.cardBackground)
