@@ -9,6 +9,7 @@ import Testing
 import Foundation
 @testable import XueTangJiLu
 
+@MainActor
 struct PDFExportServiceTests {
     
     // MARK: - PDF生成基本测试

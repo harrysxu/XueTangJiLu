@@ -42,8 +42,11 @@ struct UnitPickerView: View {
                                 .fontWeight(.semibold)
                         }
                     }
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("unit.\(unit.rawValue)")
+                .accessibilityAddTraits(settings?.preferredUnit == unit ? .isSelected : [])
             }
         }
         .navigationTitle(String(localized: "unit.title"))

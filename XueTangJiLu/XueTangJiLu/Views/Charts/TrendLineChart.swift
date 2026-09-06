@@ -18,11 +18,17 @@ struct TrendLineChart: View {
 
     /// Y 轴范围
     private var yDomain: ClosedRange<Double> {
-        let values = dataPoints.map(\.value)
-        let minVal = min(values.min() ?? 2.0, targetLow) - 1.0
-        let maxVal = max(values.max() ?? 12.0, targetHigh) + 1.0
+        let values = dataPoints.map { displayValue($0.value) }
+        let low = displayValue(targetLow)
+        let high = displayValue(targetHigh)
+        let padding = unit == .mgdL ? 18.0 : 1.0
+        let minVal = min(values.min() ?? (unit == .mgdL ? 36.0 : 2.0), low) - padding
+        let maxVal = max(values.max() ?? (unit == .mgdL ? 216.0 : 12.0), high) + padding
         return max(minVal, 0)...maxVal
     }
+
+    private var displayedTargetLow: Double { displayValue(targetLow) }
+    private var displayedTargetHigh: Double { displayValue(targetHigh) }
 
     var body: some View {
         Group {
@@ -67,8 +73,8 @@ struct TrendLineChart: View {
                 Chart {
                     // 目标范围背景带
                     RectangleMark(
-                        yStart: .value("Low", targetLow),
-                        yEnd: .value("High", targetHigh)
+                        yStart: .value("Low", displayedTargetLow),
+                        yEnd: .value("High", displayedTargetHigh)
                     )
                     .foregroundStyle(Color.glucoseNormal.opacity(0.1))
 
@@ -182,10 +188,10 @@ struct TrendLineChart: View {
     private var chartAccessibilityLabel: String {
         guard !dataPoints.isEmpty else { return String(localized: "chart.no_trend_data") }
         let values = dataPoints.map(\.value)
-        let maxVal = values.max() ?? 0
-        let minVal = values.min() ?? 0
-        let avgVal = values.reduce(0, +) / Double(values.count)
-        return String(localized: "chart.trend_summary", defaultValue: "血糖趋势图，共\(dataPoints.count)个数据点，最高\(String(format: "%.1f", maxVal))，最低\(String(format: "%.1f", minVal))，平均\(String(format: "%.1f", avgVal))")
+        let maxVal = GlucoseUnitConverter.displayString(mmolLValue: values.max() ?? 0, in: unit)
+        let minVal = GlucoseUnitConverter.displayString(mmolLValue: values.min() ?? 0, in: unit)
+        let avgVal = GlucoseUnitConverter.displayString(mmolLValue: values.reduce(0, +) / Double(values.count), in: unit)
+        return String(localized: "chart.trend_summary", defaultValue: "血糖趋势图，共\(dataPoints.count)个数据点，最高\(maxVal)，最低\(minVal)，平均\(avgVal)（\(unit.rawValue)）")
     }
 }
 

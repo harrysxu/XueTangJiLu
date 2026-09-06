@@ -86,7 +86,7 @@
         </div>
 
         <h2>1. 我们收集的数据</h2>
-        <p>本应用在您使用过程中会存储以下数据，所有数据均保存在您的设备本地及您的私人 iCloud 账户中：</p>
+        <p>本应用在您使用过程中会存储以下数据。数据默认保存在您的设备本地；如果您启用 iCloud 同步，相关数据还会存储在您 Apple 账户对应的 CloudKit 私有数据库中：</p>
         <table>
             <tr><th>数据类型</th><th>说明</th></tr>
             <tr><td>血糖记录</td><td>您手动输入的血糖值、测量时间、用餐场景标签和备注</td></tr>
@@ -104,10 +104,10 @@
         <p>HealthKit 数据的访问需要您明确授权，您可以随时在系统"设置 > 健康 > 数据访问与设备"中修改权限。本应用不会将 HealthKit 数据用于广告或数据挖掘，也不会将其分享给第三方。</p>
 
         <h2>3. iCloud 同步</h2>
-        <p>如果您启用了 iCloud 同步功能（付费功能），您的数据将通过 Apple CloudKit 存储在您的<strong>私有数据库</strong>中。这意味着：</p>
+        <p>如果您启用了 iCloud 同步功能（高级功能），相关数据将通过 Apple CloudKit 存储在您 Apple 账户对应的<strong>私有数据库</strong>中。未启用同步时，数据不会上传到本应用的 CloudKit 数据库。这意味着：</p>
         <ul>
-            <li>只有您本人可以访问这些数据。</li>
-            <li>开发者无法查看、访问或提取您的任何数据。</li>
+            <li>CloudKit 私有数据库中的记录与您的 Apple 账户关联。</li>
+            <li>本应用没有用于查看或提取您健康记录的开发者服务器。</li>
             <li>数据在您的设备之间自动同步。</li>
         </ul>
         <p><strong>中国大陆用户注意</strong>：根据相关法律法规，中国大陆地区的 iCloud 服务由云上贵州大数据产业发展有限公司运营。您的数据存储和处理受其服务条款约束。</p>
@@ -134,8 +134,8 @@
         <p>您的数据通过以下方式受到保护：</p>
         <ul>
             <li>本地数据受设备锁屏密码和生物识别保护。</li>
-            <li>iCloud 数据传输采用端到端加密。</li>
-            <li>CloudKit 私有数据库确保只有您本人可以访问。</li>
+            <li>iCloud 数据使用 Apple 提供的传输和存储安全机制。</li>
+            <li>CloudKit 私有数据库的访问由 Apple 账户和 CloudKit 权限机制控制。</li>
         </ul>
 
         <h2>9. 数据删除</h2>
@@ -167,7 +167,7 @@
         </div>
 
         <h2>1. 我們收集的資料</h2>
-        <p>本應用在您使用過程中會儲存以下資料，所有資料均儲存在您的裝置本機及您的私人 iCloud 帳號中：</p>
+        <p>本應用在您使用過程中會儲存以下資料。資料預設儲存在您的裝置本機；如果您啟用 iCloud 同步，相關資料也會儲存在您 Apple 帳號對應的 CloudKit 私有資料庫中：</p>
         <table>
             <tr><th>資料類型</th><th>說明</th></tr>
             <tr><td>血糖記錄</td><td>您手動輸入的血糖值、測量時間、用餐場景標籤和備註</td></tr>
@@ -185,10 +185,10 @@
         <p>HealthKit 資料的存取需要您明確授權，您可以隨時在系統「設定 > 健康 > 資料取用與裝置」中修改權限。本應用不會將 HealthKit 資料用於廣告或資料探勘，也不會將其分享給第三方。</p>
 
         <h2>3. iCloud 同步</h2>
-        <p>如果您啟用了 iCloud 同步功能（付費功能），您的資料將透過 Apple CloudKit 儲存在您的<strong>私有資料庫</strong>中。這意味著：</p>
+        <p>如果您啟用了 iCloud 同步功能（高級功能），相關資料將透過 Apple CloudKit 儲存在您 Apple 帳號對應的<strong>私有資料庫</strong>中。未啟用同步時，資料不會上傳到本應用的 CloudKit 資料庫。這意味著：</p>
         <ul>
-            <li>只有您本人可以存取這些資料。</li>
-            <li>開發者無法查看、存取或提取您的任何資料。</li>
+            <li>CloudKit 私有資料庫中的記錄與您的 Apple 帳號關聯。</li>
+            <li>本應用沒有用於查看或提取您健康記錄的開發者伺服器。</li>
             <li>資料在您的裝置之間自動同步。</li>
         </ul>
 
@@ -214,8 +214,8 @@
         <p>您的資料透過以下方式受到保護：</p>
         <ul>
             <li>本機資料受裝置鎖定密碼和生物辨識保護。</li>
-            <li>iCloud 資料傳輸採用端對端加密。</li>
-            <li>CloudKit 私有資料庫確保只有您本人可以存取。</li>
+            <li>iCloud 資料使用 Apple 提供的傳輸和儲存安全機制。</li>
+            <li>CloudKit 私有資料庫的存取由 Apple 帳號和 CloudKit 權限機制控制。</li>
         </ul>
 
         <h2>9. 資料刪除</h2>
@@ -247,7 +247,7 @@
         </div>
 
         <h2>1. Data We Collect</h2>
-        <p>The App stores the following data during your use. All data is stored locally on your device and in your private iCloud account:</p>
+        <p>The App stores the following data during your use. Data is stored locally on your device by default. If you enable iCloud Sync, the relevant data is also stored in the CloudKit private database associated with your Apple Account:</p>
         <table>
             <tr><th>Data Type</th><th>Description</th></tr>
             <tr><td>Glucose Records</td><td>Blood glucose values, measurement times, meal context tags, and notes you enter manually</td></tr>
@@ -265,10 +265,10 @@
         <p>Access to HealthKit data requires your explicit authorization. You can modify permissions at any time in Settings > Health > Data Access & Devices. The App will never use HealthKit data for advertising or data mining, nor share it with any third party.</p>
 
         <h2>3. iCloud Sync</h2>
-        <p>If you enable iCloud sync (a premium feature), your data is stored in your <strong>private database</strong> via Apple CloudKit. This means:</p>
+        <p>If you enable iCloud Sync (a premium feature), the relevant data is stored through Apple CloudKit in the <strong>private database</strong> associated with your Apple Account. When sync is disabled, data is not uploaded to this App's CloudKit database. This means:</p>
         <ul>
-            <li>Only you can access your data.</li>
-            <li>The developer cannot view, access, or extract any of your data.</li>
+            <li>Records in the CloudKit private database are associated with your Apple Account.</li>
+            <li>The App has no developer-operated server used to view or extract your health records.</li>
             <li>Data syncs automatically across your devices.</li>
         </ul>
         <p><strong>Note for users in mainland China</strong>: In accordance with applicable laws, iCloud services in mainland China are operated by Guizhou-Cloud Big Data Industry Co., Ltd. (GCBD). Your data storage and processing are subject to their terms of service.</p>
@@ -295,8 +295,8 @@
         <p>Your data is protected by:</p>
         <ul>
             <li>Local data is protected by your device passcode and biometrics.</li>
-            <li>iCloud data is transmitted with end-to-end encryption.</li>
-            <li>CloudKit private database ensures only you can access your data.</li>
+            <li>iCloud data uses Apple's security mechanisms for transmission and storage.</li>
+            <li>Access to the CloudKit private database is controlled by your Apple Account and CloudKit permissions.</li>
         </ul>
 
         <h2>9. Data Deletion</h2>

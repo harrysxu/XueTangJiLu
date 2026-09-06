@@ -167,18 +167,17 @@ final class ChartViewModel {
 
     /// 应用时间范围 + 标签筛选
     private func applyFilters(to records: [GlucoseRecord], settings: UserSettings?) -> [GlucoseRecord] {
-        let startDate: Date
-        let endDate: Date
-        
+        var result: [GlucoseRecord]
         if selectedRange == .custom {
-            startDate = customStartDate
-            endDate = customEndDate
+            let calendar = Calendar.current
+            let startDate = calendar.startOfDay(for: customStartDate)
+            let endDate = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: customEndDate))!
+            result = records.filter { $0.timestamp >= startDate && $0.timestamp < endDate }
         } else {
-            startDate = Date.daysAgo(selectedRange.days)
-            endDate = Date.now
+            let startDate = Date.daysAgo(selectedRange.days)
+            let endDate = Date.now
+            result = records.filter { $0.timestamp >= startDate && $0.timestamp <= endDate }
         }
-        
-        var result = records.filter { $0.timestamp >= startDate && $0.timestamp <= endDate }
 
         switch selectedTagFilter {
         case .all:

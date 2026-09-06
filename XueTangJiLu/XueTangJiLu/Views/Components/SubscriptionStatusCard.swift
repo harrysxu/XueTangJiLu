@@ -40,6 +40,7 @@ struct SubscriptionStatusCard: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(String(localized: "subscription.status.premium"))
                         .font(.headline)
+                        .accessibilityIdentifier("subscription.premium")
                     
                     Text(subscriptionManager.statusDescription)
                         .font(.subheadline)
@@ -142,6 +143,7 @@ struct SubscriptionStatusCard: View {
             )
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("subscription.upgrade")
         .sheet(isPresented: $showPaywall) {
             PaywallView()
         }

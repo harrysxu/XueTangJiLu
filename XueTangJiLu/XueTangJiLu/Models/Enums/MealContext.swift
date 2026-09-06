@@ -51,6 +51,31 @@ enum MealContext: String, Codable, CaseIterable, Identifiable {
     case bedtime         = "bedtime"           // 睡前
     case other           = "other"             // 其他
 
+    /// 兼容早期版本使用的驼峰场景 ID。新数据统一写入当前 rawValue。
+    init?(rawValue: String) {
+        switch rawValue {
+        case "beforeBreakfast": self = .beforeBreakfast
+        case "afterBreakfast": self = .afterBreakfast
+        case "beforeLunch": self = .beforeLunch
+        case "afterLunch": self = .afterLunch
+        case "beforeDinner": self = .beforeDinner
+        case "afterDinner": self = .afterDinner
+        default:
+            switch rawValue {
+            case "breakfast_before": self = .beforeBreakfast
+            case "breakfast_after": self = .afterBreakfast
+            case "lunch_before": self = .beforeLunch
+            case "lunch_after": self = .afterLunch
+            case "dinner_before": self = .beforeDinner
+            case "dinner_after": self = .afterDinner
+            case "fasting": self = .fasting
+            case "bedtime": self = .bedtime
+            case "other": self = .other
+            default: return nil
+            }
+        }
+    }
+
     /// 默认显示名称（内置，不可修改）
     var defaultDisplayName: String {
         switch self {

@@ -7,9 +7,9 @@
 	<key>NSCameraUsageDescription</key>
 	<string>控糖助手需要使用相机来拍摄饮食照片，帮助您记录每餐的饮食情况。</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>控糖助手需要读取您的血糖数据，以便在应用内展示完整的血糖记录历史。</string>
+	<string>控糖助手仅在您授权后读取血糖数据，用于在应用内展示健康记录。</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>控糖助手需要将您手动输入的血糖数据同步到&quot;健康&quot;应用中，确保数据安全备份。</string>
+	<string>控糖助手仅在您授权后将手动输入的血糖数据写入&quot;健康&quot;应用，便于统一管理。</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>

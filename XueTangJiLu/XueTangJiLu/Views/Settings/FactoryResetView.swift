@@ -187,19 +187,21 @@ struct FactoryResetView: View {
             .background(Color(.systemGray6))
             .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.card))
             
-            VStack(alignment: .leading, spacing: AppConstants.Spacing.xs) {
-                Text(String(localized: "factory_reset.icloud_warning_title"))
-                    .font(.caption.bold())
-                    .foregroundStyle(.red)
-                
-                Text(String(localized: "factory_reset.icloud_sync_warning"))
-                    .font(.caption)
-                    .foregroundStyle(.red)
+            if syncManager.isSyncEnabled {
+                VStack(alignment: .leading, spacing: AppConstants.Spacing.xs) {
+                    Text(String(localized: "factory_reset.icloud_warning_title"))
+                        .font(.caption.bold())
+                        .foregroundStyle(.red)
+
+                    Text(String(localized: "factory_reset.icloud_sync_warning"))
+                        .font(.caption)
+                        .foregroundStyle(.red)
+                }
+                .padding(AppConstants.Spacing.sm)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.red.opacity(0.1))
+                .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.card))
             }
-            .padding(AppConstants.Spacing.sm)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.red.opacity(0.1))
-            .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.card))
         }
     }
     

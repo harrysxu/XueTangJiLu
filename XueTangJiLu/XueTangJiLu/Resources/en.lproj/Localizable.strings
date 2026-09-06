@@ -219,7 +219,7 @@
 /* About - Privacy & Disclaimer */
 "about.privacy.title" = "Privacy Policy";
 "about.disclaimer.title" = "Disclaimer";
-"about.privacy.content" = "Glucose Control Assistant Privacy Policy\n\nLast Updated: February 12, 2026\n\n1. Data Collection\nThis app does not collect any personal information to developer servers. All glucose records are stored only on your device locally and in your private iCloud account.\n\n2. Data Storage\n• Local Storage: Glucose records are saved in your device's local database\n• iCloud Sync: If you enable iCloud, data will sync across your devices through your private iCloud account\n• Apple Health: If you authorize, glucose data will sync to the Apple Health app\n\n3. Data Security\n• All local data is protected by iOS system-level encryption\n• iCloud transmission uses TLS encryption\n• Developers cannot access any of your data\n\n4. Third-Party Services\nThis app does not integrate any third-party analytics, advertising, or tracking SDKs.\n\n5. Data Export & Deletion\n• You can export all data at any time through the settings page (PDF or CSV format)\n• You can delete any record at any time\n• Deleting the app will remove all local data (data in iCloud and Health needs to be managed separately)\n\n6. Contact Us\nFor privacy-related questions, please contact us through the App Store page.";
+"about.privacy.content" = "Glucose Control Assistant Privacy Policy\n\nLast Updated: March 1, 2026\n\n1. Data Collection\nThis App does not collect personal information to developer-operated servers. Data is stored locally on your device by default. If you enable iCloud Sync, relevant data is stored in the CloudKit private database associated with your Apple Account.\n\n2. Data Storage\n• Local Storage: Records are saved in the local database on your device\n• iCloud Sync: Only when enabled, records sync across devices through Apple CloudKit private database\n• Apple Health: Blood glucose data is read or written only after you authorize access\n\n3. Data Security\n• Local data is protected by iOS system protections\n• iCloud data uses Apple's security mechanisms for transmission and storage\n• The App has no developer-operated server used to view or extract your health records\n\n4. Third-Party Services\nThis App does not integrate any third-party analytics, advertising, or tracking SDKs.\n\n5. Data Export & Deletion\n• Premium features can export PDF or CSV reports\n• You can delete records at any time\n• Deleting the App removes local data; iCloud and Apple Health data must be managed separately in their respective settings\n\n6. Contact Us\nFor privacy-related questions, please contact us through the App Store page.";
 "about.disclaimer.content" = "Disclaimer\n\nImportant Notice: Please read the following carefully before using this application.\n\n1. Not a Medical Device\nGlucose Control Assistant (XueTangJiLu) is a personal health data recording tool, not a medical device, and does not have medical diagnostic capabilities.\n\n2. No Medical Advice\nThis app does not provide any form of medical diagnosis, treatment advice, or medication guidance. Statistical data shown in the app (such as average glucose, time in range, etc.) are for reference only and should not be used as a basis for medical decisions.\n\n3. Consult Your Doctor\nBefore making any medical decisions, always consult your doctor or professional healthcare provider. Do not adjust medication dosages or treatment plans based solely on data from this app.\n\n4. Data Accuracy\nData recorded in this app is based on user manual input, and data accuracy is the user's responsibility. Please ensure that the glucose values you enter match your glucose meter readings.\n\n5. Emergency Situations\nIf you experience severe hypoglycemia, hyperglycemia, or other medical emergencies, immediately call emergency services or go to the nearest medical facility.\n\n6. Limitation of Liability\nTo the maximum extent permitted by law, the developer is not responsible for any direct or indirect damages arising from the use of this app.";
 
 /* Onboarding */
@@ -291,7 +291,7 @@
 "factory_reset.confirm_delete" = "Confirm Delete";
 "factory_reset.think_again" = "Think Again";
 "factory_reset.complete_title" = "✅ Reset Complete";
-"factory_reset.complete_message" = "All data has been cleared and settings restored to defaults. The app will sync to iCloud automatically.";
+"factory_reset.complete_message" = "All local data has been cleared and settings restored to defaults.";
 "factory_reset.required_text" = "Delete All Data";
 
 /* ThresholdGroup */
@@ -352,6 +352,11 @@
 "record.edit" = "Edit Record";
 "record.save_changes" = "Save Changes";
 "record.more" = "More";
+"record.keypad.delete" = "Delete";
+"record.keypad.decimal" = "Decimal point";
+"persistence.recovery.notice" = "Saved locally while cloud sync is unavailable. New records are kept.";
+"persistence.unavailable.title" = "Records are temporarily unavailable";
+"persistence.unavailable.message" = "Your existing database files have been kept, but new data cannot be saved, so recording is paused. Try restarting the app. If the issue continues, contact support without uninstalling the app.";
 "record.select_scene" = "Select Scene";
 "record.quick_select" = "Quick Select";
 "record.time.now" = "Now";
@@ -380,7 +385,8 @@
 "statistics.per_tag_tir" = "TIR by Scenario";
 "statistics.tag_distribution" = "Glucose by Scenario";
 "statistics.meal_pair" = "Pre/Post Meal Pairs";
-"statistics.spike_hint" = "Spike > 3.0 highlighted";
+"statistics.spike_hint" = "Spike > %@ highlighted";
+"statistics.advanced_section" = "Detailed analysis";
 "statistics.box_typical" = "Typical";
 "statistics.box_range" = "Daily Range";
 "statistics.box_target" = "Target";
@@ -574,7 +580,7 @@
 "factory_reset.navigation_title" = "Clear History";
 "factory_reset.cancel" = "Cancel";
 "factory_reset.danger_title" = "Dangerous Operation";
-"factory_reset.danger_description" = "This will permanently delete all data and sync via iCloud";
+"factory_reset.danger_description" = "This permanently deletes all App data; when iCloud Sync is enabled, cloud data will also be deleted";
 "factory_reset.data_to_delete" = "Data to be Deleted";
 "factory_reset.glucose_records" = "Glucose Records";
 "factory_reset.meal_records" = "Meal Records";
@@ -594,14 +600,14 @@
 "factory_reset.confirm_button" = "Confirm Clear All Data";
 "factory_reset.required_text" = "Delete All Data";
 "factory_reset.first_warning_title" = "⚠️ First Confirmation";
-"factory_reset.first_warning_message" = "This will permanently delete %d records and all custom settings.\n\n⚠️ Important: Data will sync via iCloud to all devices, clearing all device data!\n\nData cannot be recovered after deletion. Are you sure?";
+"factory_reset.first_warning_message" = "This will permanently delete %d records and all custom settings.\n\nData cannot be recovered after deletion. Are you sure?";
 "factory_reset.think_again_button" = "Think Again";
 "factory_reset.continue_button" = "Continue";
 "factory_reset.second_warning_title" = "⚠️ Final Confirmation";
-"factory_reset.second_warning_message" = "This is your last chance.\n\nAfter clicking \"Confirm Delete\", all data will be permanently deleted, including:\n• %d glucose records\n• %d meal records\n• %d medication records\n• All custom tags and settings\n\n⚠️ This will sync via iCloud to all devices!\n⚠️ This action cannot be undone!";
+"factory_reset.second_warning_message" = "This is your last chance.\n\nAfter clicking \"Confirm Delete\", all data will be permanently deleted, including:\n• %d glucose records\n• %d meal records\n• %d medication records\n• All custom tags and settings\n\nThis action cannot be undone!";
 "factory_reset.confirm_delete_button" = "Confirm Delete";
 "factory_reset.complete_title" = "✅ Clear Complete";
-"factory_reset.complete_message" = "All history has been cleared and settings restored to defaults. Data will sync to all devices via iCloud.";
+"factory_reset.complete_message" = "All local history has been cleared and settings restored to defaults.";
 "factory_reset.done_button" = "Done";
 
 /* Sync Components */
@@ -807,8 +813,12 @@
 "subscription.label.per_period" = "per period";
 "subscription.label.per_month" = "%@/mo";
 "subscription.header.title" = "Unlock Full Features";
-"subscription.header.subtitle" = "Unlimited records, iCloud sync, professional reports and more";
+"subscription.header.subtitle" = "Advanced charts, iCloud sync, professional reports and more";
 "subscription.button.subscribe" = "Subscribe Now";
+"settings.save_error.title" = "Settings Not Saved";
+"settings.save_error.message" = "Could not save display preferences. Please try again.";
+"subscription.button.buy_once" = "Buy Once";
+"subscription.button.one_time_info" = "One payment. Lifetime access. No automatic renewal.";
 "subscription.button.price_info" = "Price includes all taxes. Subscription auto-renews";
 "subscription.button.restore" = "Restore Purchases";
 "subscription.button.manage" = "Manage Subscription";
@@ -822,18 +832,18 @@
 "subscription.summary.expires" = "Expires";
 "subscription.summary.early_bird" = "Early bird";
 "subscription.upgrade.title" = "Unlock Premium Features";
-"subscription.upgrade.subtitle" = "Unlimited records • iCloud sync • PDF export";
+"subscription.upgrade.subtitle" = "Advanced statistics • iCloud sync • PDF export";
 "subscription.badge.pro" = "Pro";
 
 /* Features */
-"feature.unlimited_records" = "Unlimited Records";
+"feature.unlimited_records" = "Core Glucose Logging (Free)";
 "feature.icloud_sync" = "iCloud Sync";
 "feature.pdf_export" = "PDF Export";
 "feature.csv_export" = "CSV Export";
 "feature.apple_watch" = "Apple Watch";
 "feature.advanced_charts" = "Advanced Charts";
 "feature.medication_tracking" = "Medication Tracking";
-"feature.description.unlimited_records" = "No daily limit on glucose records";
+"feature.description.unlimited_records" = "Free logging with no record limit";
 "feature.description.icloud_sync" = "Sync data across all your devices";
 "feature.description.pdf_export" = "Generate professional reports for medical visits";
 "feature.description.csv_export" = "Export raw data for further analysis";
@@ -844,7 +854,7 @@
 "feature.button.unlock_short" = "Unlock";
 "feature.button.upgrade" = "Upgrade";
 "feature.alert.title" = "Upgrade Required";
-"feature.unlock.unlimited_records" = "Upgrade to record unlimited glucose data";
+"feature.unlock.unlimited_records" = "Core glucose logging is free and does not require an upgrade";
 "feature.unlock.icloud_sync" = "Upgrade to sync data across devices";
 "feature.unlock.pdf_export" = "Upgrade to export professional PDF reports";
 "feature.unlock.csv_export" = "Upgrade to export CSV data";
@@ -852,14 +862,14 @@
 "feature.unlock.advanced_charts" = "Upgrade to view advanced charts";
 
 /* Limitations */
-"limit.daily_records" = "Daily record limit reached";
-"limit.upgrade_prompt" = "Upgrade for unlimited records";
-"limit.history_restricted" = "Free version shows last 7 days only";
-"limit.banner.daily_records" = "%d/%d records remaining";
-"limit.banner.history_days" = "Free version shows last %d days only";
+"limit.daily_records" = "Core logging has no daily limit";
+"limit.upgrade_prompt" = "Core logging is free with no record limit";
+"limit.history_restricted" = "History has no time limit";
+"limit.banner.daily_records" = "No record limit";
+"limit.banner.history_days" = "History has no time limit";
 
 /* Store */
-"store.error.title" = "Purchase Failed";
+"store.error.title" = "Purchase Status";
 "store.error.load_failed" = "Unable to load products";
 "store.error.purchase_failed" = "Purchase failed, please try again";
 "store.error.restore_failed" = "Restore failed";

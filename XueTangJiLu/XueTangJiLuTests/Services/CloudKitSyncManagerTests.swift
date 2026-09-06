@@ -10,22 +10,43 @@ import Foundation
 import CloudKit
 @testable import XueTangJiLu
 
+private final class SyncDefaultsFixture {
+    let suiteName = "CloudKitSyncManagerTests.\(UUID().uuidString)"
+    let defaults: UserDefaults
+
+    init() {
+        defaults = UserDefaults(suiteName: suiteName)!
+    }
+
+    deinit {
+        defaults.removePersistentDomain(forName: suiteName)
+    }
+}
+
+@Suite(.serialized)
 @MainActor
 struct CloudKitSyncManagerTests {
+
+    private let fixture = SyncDefaultsFixture()
+
+    private func makeManager() -> CloudKitSyncManager {
+        CloudKitSyncManager(defaults: fixture.defaults, observeSystemEvents: false)
+    }
     
     // MARK: - 同步状态测试
     
     @Test("初始状态为idle")
     func testInitialState() {
-        let manager = CloudKitSyncManager()
+        let manager = makeManager()
         
         #expect(manager.currentState == .idle)
         #expect(manager.lastSyncDate == nil)
+        #expect(manager.isSyncEnabled)
     }
     
     @Test("同步状态转换 - 成功")
     func testSyncStateTransitionSuccess() {
-        let manager = CloudKitSyncManager()
+        let manager = makeManager()
         
         manager.currentState = .syncing
         #expect(manager.currentState == .syncing)
@@ -42,7 +63,7 @@ struct CloudKitSyncManagerTests {
     
     @Test("同步状态转换 - 失败")
     func testSyncStateTransitionFailure() {
-        let manager = CloudKitSyncManager()
+        let manager = makeManager()
         let error = MockError.simulatedError
         
         manager.currentState = .failed(error)
@@ -56,21 +77,25 @@ struct CloudKitSyncManagerTests {
     
     // MARK: - iCloud账户状态测试
     
-    @Test("账户状态检查")
-    func testCheckAccountStatus() async {
-        let manager = CloudKitSyncManager()
-        
-        await manager.checkAccountStatus()
-        
-        // 账户状态应该被更新（可能是任何状态）
-        #expect(manager.iCloudAccountStatus != .couldNotDetermine || manager.iCloudAccountStatus == .couldNotDetermine)
+    @Test("重新创建管理器后恢复同步偏好")
+    func testRestoreSyncPreferences() {
+        let manager = makeManager()
+        manager.isSyncEnabled = false
+        manager.wifiOnlySync = true
+        let date = Date(timeIntervalSince1970: 1_700_000_000)
+        manager.lastSyncDate = date
+
+        let restored = makeManager()
+        #expect(!restored.isSyncEnabled)
+        #expect(restored.wifiOnlySync)
+        #expect(restored.lastSyncDate == date)
     }
     
     // MARK: - 同步设置测试
     
     @Test("同步开关设置")
     func testSyncEnabledSetting() {
-        let manager = CloudKitSyncManager()
+        let manager = makeManager()
         
         manager.isSyncEnabled = true
         #expect(manager.isSyncEnabled == true)
@@ -81,7 +106,7 @@ struct CloudKitSyncManagerTests {
     
     @Test("WiFi限制设置")
     func testWiFiOnlySetting() {
-        let manager = CloudKitSyncManager()
+        let manager = makeManager()
         
         manager.wifiOnlySync = true
         #expect(manager.wifiOnlySync == true)
@@ -94,7 +119,7 @@ struct CloudKitSyncManagerTests {
     
     @Test("同步历史记录")
     func testSyncHistory() {
-        let manager = CloudKitSyncManager()
+        let manager = makeManager()
         
         let event = CloudKitSyncManager.SyncEvent(
             type: .downloadFromCloud,
@@ -109,7 +134,7 @@ struct CloudKitSyncManagerTests {
     
     @Test("清空同步历史")
     func testClearSyncHistory() {
-        let manager = CloudKitSyncManager()
+        let manager = makeManager()
         
         manager.syncHistory.append(CloudKitSyncManager.SyncEvent(type: .downloadFromCloud, isSuccess: true))
         manager.syncHistory.append(CloudKitSyncManager.SyncEvent(type: .uploadToCloud, isSuccess: true))
@@ -126,7 +151,7 @@ struct CloudKitSyncManagerTests {
     
     @Test("账户不可用时清除同步数据")
     func testClearSyncDataWhenAccountUnavailable() {
-        let manager = CloudKitSyncManager()
+        let manager = makeManager()
         
         // 添加同步数据
         manager.syncHistory.append(CloudKitSyncManager.SyncEvent(type: .downloadFromCloud, isSuccess: true))
@@ -145,7 +170,7 @@ struct CloudKitSyncManagerTests {
     
     @Test("账户受限时清除同步数据")
     func testClearSyncDataWhenAccountRestricted() {
-        let manager = CloudKitSyncManager()
+        let manager = makeManager()
         
         // 添加同步数据
         manager.syncHistory.append(CloudKitSyncManager.SyncEvent(type: .downloadFromCloud, isSuccess: true))
@@ -161,7 +186,7 @@ struct CloudKitSyncManagerTests {
     
     @Test("账户状态不确定时不清除数据")
     func testKeepSyncDataWhenStatusUndetermined() {
-        let manager = CloudKitSyncManager()
+        let manager = makeManager()
         
         // 添加同步数据
         manager.syncHistory.append(CloudKitSyncManager.SyncEvent(type: .downloadFromCloud, isSuccess: true))
@@ -179,12 +204,12 @@ struct CloudKitSyncManagerTests {
     
     @Test("最后同步时间字符串")
     func testLastSyncTimeString() {
-        let manager = CloudKitSyncManager()
+        let manager = makeManager()
         
-        #expect(manager.lastSyncTimeString == "从未同步")
+        #expect(manager.lastSyncTimeString == String(localized: "sync.never_synced"))
         
         manager.lastSyncDate = Date.now
         
-        #expect(manager.lastSyncTimeString != "从未同步")
+        #expect(manager.lastSyncTimeString != String(localized: "sync.never_synced"))
     }
 }

@@ -11,18 +11,30 @@ import Foundation
 /// CloudKit 初始化助手
 /// 仅执行诊断检查，Zone 创建交由 CoreData+CloudKit 自动管理
 class CloudKitInitializer {
-    private let container: CKContainer
+    private let container: CKContainer?
     private let containerIdentifier: String
     
     init(containerIdentifier: String) {
         self.containerIdentifier = containerIdentifier
+        #if targetEnvironment(simulator)
+        // Simulator debug builds may not carry a valid CloudKit entitlement.
+        self.container = nil
+        #else
         self.container = CKContainer(identifier: containerIdentifier)
+        #endif
     }
     
     /// 诊断 CloudKit 连接状态（只读，不做写入操作）
     /// - Returns: 诊断是否通过
     @discardableResult
     func initializeCloudKit() async -> Bool {
+        guard let container else {
+            #if DEBUG
+            print("ℹ️ [CloudKit] 模拟器未配置 CloudKit，保持本地模式")
+            #endif
+            return false
+        }
+
         #if DEBUG
         print("🔧 [CloudKit] 开始诊断检查...")
         print("   Container ID: \(containerIdentifier)")

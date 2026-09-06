@@ -105,7 +105,7 @@ class StoreManager {
     }
     
     /// 购买产品
-    func purchase(_ product: Product) async throws {
+    func purchase(_ product: Product) async throws -> Bool {
         isPurchasing = true
         errorMessage = nil
         
@@ -121,29 +121,32 @@ class StoreManager {
                 // 验证交易
                 let transaction = try checkVerified(verification)
                 
-                // 更新购买状态
-                await updatePurchasedProducts()
-                
                 // 完成交易
                 await transaction.finish()
+
+                // 完成交易后刷新有效权益。
+                await updatePurchasedProducts(including: transaction)
                 
                 #if DEBUG
                 print("✅ 购买成功: \(product.displayName)")
                 #endif
+                return true
                 
             case .userCancelled:
                 #if DEBUG
                 print("⚠️ 用户取消购买")
                 #endif
+                return false
                 
             case .pending:
                 #if DEBUG
                 print("⏳ 购买待处理（需要家长批准）")
                 #endif
                 errorMessage = String(localized: "store.error.pending")
+                return false
                 
             @unknown default:
-                break
+                return false
             }
             
         } catch StoreError.failedVerification {
@@ -208,30 +211,35 @@ class StoreManager {
     // MARK: - Private Methods
     
     /// 更新已购买的产品
-    func updatePurchasedProducts() async {
-        var newPurchasedIDs = Set<String>()
-        var newExpirationDate: Date?
+    func updatePurchasedProducts(including verifiedTransaction: StoreKit.Transaction? = nil) async {
+        var entitlements: [String: StoreKit.Transaction] = [:]
         
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result else {
+                #if DEBUG
+                if case .unverified(_, let error) = result {
+                    print("StoreKit entitlement verification failed: \(error)")
+                }
+                #endif
                 continue
             }
             
-            if transaction.revocationDate == nil {
-                newPurchasedIDs.insert(transaction.productID)
-                
-                if let expiry = transaction.expirationDate {
-                    if let current = newExpirationDate {
-                        newExpirationDate = max(current, expiry)
-                    } else {
-                        newExpirationDate = expiry
-                    }
-                }
-            }
+            entitlements[transaction.productID] = transaction
+        }
+
+        // A verified purchase/update can arrive before currentEntitlements reflects it.
+        if let verifiedTransaction {
+            entitlements[verifiedTransaction.productID] = verifiedTransaction
+        }
+        let active = entitlements.values.filter {
+            productIDs.contains($0.productID)
+                && $0.revocationDate == nil
+                && !$0.isUpgraded
+                && ($0.expirationDate.map { $0 > .now } ?? true)
         }
         
-        purchasedProductIDs = newPurchasedIDs
-        latestExpirationDate = newExpirationDate
+        purchasedProductIDs = Set(active.map(\.productID))
+        latestExpirationDate = active.compactMap(\.expirationDate).max()
         
         #if DEBUG
         if !purchasedProductIDs.isEmpty {
@@ -254,7 +262,7 @@ class StoreManager {
                     let transaction = try await self.checkVerified(result)
                     
                     // 更新购买状态
-                    await self.updatePurchasedProducts()
+                    await self.updatePurchasedProducts(including: transaction)
                     
                     // 完成交易
                     await transaction.finish()

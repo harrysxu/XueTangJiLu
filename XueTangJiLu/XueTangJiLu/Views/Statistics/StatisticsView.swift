@@ -23,6 +23,10 @@ struct StatisticsView: View {
     private var unit: GlucoseUnit {
         settings.preferredUnit
     }
+
+    private func glucoseValue(_ value: Double) -> String {
+        GlucoseUnitConverter.displayString(mmolLValue: value, in: unit)
+    }
     
     /// 根据付费状态过滤历史数据
     private var displayRecords: [GlucoseRecord] {
@@ -83,14 +87,21 @@ struct StatisticsView: View {
                                 unit: unit,
                                 selectedPoint: $chartViewModel.selectedPoint
                             )
+                            .accessibilityIdentifier("statistics.trend")
 
-                            // 指标卡片
+                            // 核心指标
                             metricsGrid
 
                             // TAR / TBR 卡片
                             tarTbrCard
 
                             if FeatureManager.canAccessFeature(.advancedCharts, isPremium: subscriptionManager.isPremiumUser) {
+                                if settings.showProfessionalMetrics {
+                                    Text(String(localized: "statistics.advanced_section"))
+                                        .font(.headline)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .padding(.top, AppConstants.Spacing.sm)
+                                }
                                 perTagTIRChart
                                 mealPairChart
                                 weeklyComparison
@@ -99,6 +110,7 @@ struct StatisticsView: View {
                                 tagDistributionChart
                             } else {
                                 FeatureLockView(feature: .advancedCharts)
+                                    .accessibilityIdentifier("statistics.advanced.lock")
                             }
                             
                             DisclaimerBanner()
@@ -123,6 +135,7 @@ struct StatisticsView: View {
                 }
             }
             .pickerStyle(.segmented)
+            .accessibilityIdentifier("statistics.timeRange")
             .onChange(of: chartViewModel.selectedRange) { _, newValue in
                 if newValue == .custom {
                     showCustomDatePicker = true
@@ -209,6 +222,7 @@ struct StatisticsView: View {
                 )
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     // MARK: - 指标网格
@@ -243,21 +257,23 @@ struct StatisticsView: View {
                 subtitle: String(format: String(localized: "statistics.records_near"), chartViewModel.selectedRange.localizedDisplayName)
             )
             
-            metricCardWithExplanation(
-                title: String(localized: "statistics.eA1C"),
-                value: eA1CValue,
-                subtitle: "eA1C",
-                tintColor: eA1CColor,
-                metricType: .estimatedA1C
-            )
+            if settings.showProfessionalMetrics {
+                metricCardWithExplanation(
+                    title: String(localized: "statistics.eA1C"),
+                    value: eA1CValue,
+                    subtitle: "eA1C",
+                    tintColor: eA1CColor,
+                    metricType: .estimatedA1C
+                )
 
-            metricCardWithExplanation(
-                title: String(localized: "statistics.cv.label"),
-                value: cvValue,
-                subtitle: "CV%",
-                tintColor: cvColor,
-                metricType: .coefficientOfVariation
-            )
+                metricCardWithExplanation(
+                    title: String(localized: "statistics.cv.label"),
+                    value: cvValue,
+                    subtitle: "CV%",
+                    tintColor: cvColor,
+                    metricType: .coefficientOfVariation
+                )
+            }
         }
     }
     
@@ -296,6 +312,7 @@ struct StatisticsView: View {
         .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.card))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(title) \(value) \(subtitle ?? "")")
+        .accessibilityIdentifier("statistics.metric.\(metricType.rawValue)")
     }
 
     // MARK: - TAR / TBR 卡片
@@ -514,7 +531,7 @@ struct StatisticsView: View {
                         MetricExplanationView(metricType: .mealPair)
                         
                         Spacer()
-                        Text(String(localized: "statistics.spike_hint"))
+                        Text(String(format: String(localized: "statistics.spike_hint"), glucoseValue(3.0)))
                             .font(.caption2)
                             .foregroundStyle(.tertiary)
                     }
@@ -535,9 +552,10 @@ struct StatisticsView: View {
                                 mealPairDumbbell(preValue: pair.preValue, postValue: pair.postValue, spike: pair.spike)
 
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text("+\(String(format: "%.1f", pair.spike))")
+                                    Text("\(pair.spike > 0 ? "+" : "")\(glucoseValue(pair.spike))")
                                         .font(.caption.monospacedDigit().weight(.medium))
                                         .foregroundStyle(pair.spike > 3.0 ? Color("GlucoseVeryHigh") : Color("GlucoseNormal"))
+                                        .accessibilityIdentifier("statistics.mealPair.delta")
                                     Text(unit.rawValue)
                                         .font(.caption2)
                                         .foregroundStyle(.tertiary)
@@ -580,7 +598,7 @@ struct StatisticsView: View {
                     .position(x: preX, y: geo.size.height / 2)
 
                 // 餐前数值
-                Text(String(format: "%.1f", preValue))
+                Text(glucoseValue(preValue))
                     .font(.system(size: 8).monospacedDigit())
                     .foregroundStyle(.secondary)
                     .position(x: preX, y: geo.size.height / 2 - 10)
@@ -592,7 +610,7 @@ struct StatisticsView: View {
                     .position(x: postX, y: geo.size.height / 2)
 
                 // 餐后数值
-                Text(String(format: "%.1f", postValue))
+                Text(glucoseValue(postValue))
                     .font(.system(size: 8).monospacedDigit())
                     .foregroundStyle(.secondary)
                     .position(x: postX, y: geo.size.height / 2 - 10)
@@ -741,7 +759,7 @@ struct StatisticsView: View {
                                     .frame(height: 24)
 
                                     VStack(alignment: .trailing, spacing: 0) {
-                                        Text(String(format: "%.1f", tagStat.median))
+                                        Text(glucoseValue(tagStat.median))
                                             .font(.caption.monospacedDigit().weight(.medium))
                                             .foregroundStyle(tagStat.median >= tagStat.rangeLow && tagStat.median <= tagStat.rangeHigh ? Color("GlucoseNormal") : Color("GlucoseHigh"))
                                         Text(String(format: String(localized: "statistics.records_count"), tagStat.count))
@@ -754,7 +772,7 @@ struct StatisticsView: View {
                                 // 数值范围说明
                                 HStack(spacing: 4) {
                                     Spacer().frame(width: 44)
-                                    Text(String(format: String(localized: "statistics.range_label"), String(format: "%.1f", tagStat.min), String(format: "%.1f", tagStat.max), unit.rawValue))
+                                    Text(String(format: String(localized: "statistics.range_label"), glucoseValue(tagStat.min), glucoseValue(tagStat.max), unit.rawValue))
                                         .font(.caption2)
                                         .foregroundStyle(.tertiary)
                                     Spacer()
@@ -865,7 +883,7 @@ struct StatisticsView: View {
                     lastWeekValue: GlucoseUnitConverter.displayString(mmolLValue: lastAvg, in: unit),
                     thisWeekSubtitle: String(localized: "statistics.this_week"),
                     lastWeekSubtitle: String(localized: "statistics.last_week"),
-                    diff: avgDiff,
+                    diff: unit == .mgdL ? GlucoseUnitConverter.toMgDL(avgDiff) : avgDiff,
                     diffUnit: unit.rawValue,
                     isGoodWhenLower: true
                 )
@@ -1041,7 +1059,7 @@ struct StatisticsView: View {
                                     .foregroundStyle(hasData ? .primary : .tertiary)
                                 
                                 if hasData {
-                                    Text(String(format: "%.1f", avg))
+                                    Text(glucoseValue(avg))
                                         .font(.system(size: 9).monospacedDigit())
                                         .foregroundStyle(.secondary)
                                     Text("(\(stat!.count))")
@@ -1150,12 +1168,12 @@ struct StatisticsView: View {
                             .font(.caption2)
                             .frame(width: 60, alignment: .leading)
                         
-                        Text(String(format: "%.1f", stat.avg))
+                        Text(glucoseValue(stat.avg))
                             .font(.caption.monospacedDigit())
                             .foregroundStyle(stat.avg >= range.low && stat.avg <= range.high ? Color("GlucoseNormal") : Color("GlucoseHigh"))
                             .frame(width: 40, alignment: .trailing)
                         
-                        Text("\(String(format: "%.1f", stat.min)) - \(String(format: "%.1f", stat.max))")
+                        Text("\(glucoseValue(stat.min)) - \(glucoseValue(stat.max))")
                             .font(.caption2.monospacedDigit())
                             .foregroundStyle(.secondary)
                             .frame(maxWidth: .infinity, alignment: .center)

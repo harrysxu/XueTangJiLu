@@ -180,9 +180,9 @@ final class CloudKitSyncManager {
     var lastSyncDate: Date? {
         didSet {
             if let date = lastSyncDate {
-                UserDefaults.standard.set(date, forKey: "cloudkit_last_sync_date")
+                defaults.set(date, forKey: "cloudkit_last_sync_date")
             } else {
-                UserDefaults.standard.removeObject(forKey: "cloudkit_last_sync_date")
+                defaults.removeObject(forKey: "cloudkit_last_sync_date")
             }
         }
     }
@@ -197,16 +197,16 @@ final class CloudKitSyncManager {
     }
     
     /// 是否启用同步（由用户控制）
-    var isSyncEnabled: Bool = true {
+    var isSyncEnabled: Bool = false {
         didSet {
-            UserDefaults.standard.set(isSyncEnabled, forKey: "cloudkit_sync_enabled")
+            defaults.set(isSyncEnabled, forKey: "cloudkit_sync_enabled")
         }
     }
     
     /// 是否仅 WiFi 同步
     var wifiOnlySync: Bool = false {
         didSet {
-            UserDefaults.standard.set(wifiOnlySync, forKey: "cloudkit_wifi_only")
+            defaults.set(wifiOnlySync, forKey: "cloudkit_wifi_only")
         }
     }
     
@@ -222,8 +222,10 @@ final class CloudKitSyncManager {
     /// 网络监控器
     let networkMonitor: NetworkMonitor
     
-    /// CloudKit 容器
-    private let container: CKContainer
+    /// CloudKit 容器。模拟器没有可用的签名 CloudKit 容器时保持为空，应用仍可使用本地存储。
+    private let container: CKContainer?
+    @ObservationIgnored
+    private let defaults: UserDefaults
     
     /// 对 SwiftData ModelContainer 的弱引用（用于手动触发同步）
     @ObservationIgnored
@@ -254,27 +256,32 @@ final class CloudKitSyncManager {
     
     // MARK: - Initialization
     
-    init(networkMonitor: NetworkMonitor = NetworkMonitor()) {
+    init(networkMonitor: NetworkMonitor = NetworkMonitor(), defaults: UserDefaults = .standard, observeSystemEvents: Bool = true) {
         self.networkMonitor = networkMonitor
+        #if targetEnvironment(simulator)
+        // CKContainer(identifier:) can raise an Objective-C exception when a simulator
+        // build has no CloudKit entitlement. Keep simulator launches local-only.
+        self.container = nil
+        #else
         self.container = CKContainer(identifier: AppConstants.cloudKitContainerID)
+        #endif
+        self.defaults = defaults
         
-        self.isSyncEnabled = UserDefaults.standard.bool(forKey: "cloudkit_sync_enabled")
-        if UserDefaults.standard.object(forKey: "cloudkit_sync_enabled") == nil {
-            self.isSyncEnabled = true
-        }
-        self.wifiOnlySync = UserDefaults.standard.bool(forKey: "cloudkit_wifi_only")
+        self.isSyncEnabled = defaults.object(forKey: "cloudkit_sync_enabled") as? Bool ?? false
+        self.wifiOnlySync = defaults.bool(forKey: "cloudkit_wifi_only")
         
-        if let savedDate = UserDefaults.standard.object(forKey: "cloudkit_last_sync_date") as? Date {
+        if let savedDate = defaults.object(forKey: "cloudkit_last_sync_date") as? Date {
             self.lastSyncDate = savedDate
         }
         
         loadSyncHistory()
         
-        Task {
-            await checkAccountStatus()
+        if observeSystemEvents {
+            Task {
+                await checkAccountStatus()
+            }
+            setupNotifications()
         }
-        
-        setupNotifications()
     }
     
     deinit {
@@ -286,6 +293,11 @@ final class CloudKitSyncManager {
     /// 检查 iCloud 账户状态
     @MainActor
     func checkAccountStatus() async {
+        guard let container else {
+            iCloudAccountStatus = .couldNotDetermine
+            return
+        }
+
         do {
             let status = try await container.accountStatus()
             iCloudAccountStatus = status
@@ -322,6 +334,7 @@ final class CloudKitSyncManager {
     /// 执行 CloudKit 诊断
     private func performCloudKitDiagnostics() async {
         #if DEBUG
+        guard let container else { return }
         let database = container.privateCloudDatabase
         
         print("🔍 正在测试 CloudKit 连接...")
@@ -873,13 +886,13 @@ final class CloudKitSyncManager {
     /// 保存同步历史
     private func saveSyncHistory() {
         if let encoded = try? JSONEncoder().encode(syncHistory) {
-            UserDefaults.standard.set(encoded, forKey: "cloudkit_sync_history")
+            defaults.set(encoded, forKey: "cloudkit_sync_history")
         }
     }
     
     /// 加载同步历史
     private func loadSyncHistory() {
-        if let data = UserDefaults.standard.data(forKey: "cloudkit_sync_history"),
+        if let data = defaults.data(forKey: "cloudkit_sync_history"),
            let decoded = try? JSONDecoder().decode([SyncEvent].self, from: data) {
             syncHistory = decoded
         }

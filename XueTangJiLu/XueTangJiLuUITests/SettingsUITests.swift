@@ -15,6 +15,7 @@ final class SettingsUITests: XCTestCase {
         continueAfterFailure = false
         app.launchArguments.append("--uitesting")
         app.launch()
+        XCTAssertTrue(app.tabBars.buttons["我的"].waitForExistence(timeout: 20))
     }
     
     // MARK: - 设置页加载测试
@@ -150,13 +151,9 @@ final class SettingsUITests: XCTestCase {
             
             if syncSetting.exists {
                 syncSetting.tap()
-                sleep(1)
-                
-                // 返回
+                XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS '同步' OR label CONTAINS 'iCloud'")).firstMatch.waitForExistence(timeout: 5))
                 app.navigationBars.buttons.firstMatch.tap()
             }
-            
-            app.navigationBars.buttons.firstMatch.tap()
         }
     }
     
@@ -215,23 +212,53 @@ final class SettingsUITests: XCTestCase {
     @MainActor
     func testDisplayModeToggle() {
         switchToTab("我的", in: app)
-        
-        let settingsButton = app.buttons.matching(NSPredicate(format: "label CONTAINS '设置'")).firstMatch
-        if settingsButton.exists {
-            settingsButton.tap()
-            
-            // 查找显示模式设置
-            let displayModeSetting = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '显示模式' OR label CONTAINS '简化'")).firstMatch
-            
-            if displayModeSetting.exists {
-                displayModeSetting.tap()
-                sleep(1)
-                
-                // 返回
-                app.navigationBars.buttons.firstMatch.tap()
-            }
-            
-            app.navigationBars.buttons.firstMatch.tap()
-        }
+
+        let settingsButton = app.buttons["profileSettings"]
+        XCTAssertTrue(waitForElement(settingsButton), "设置入口应该存在")
+        settingsButton.tap()
+
+        let displayModePicker = app.segmentedControls["displayModePicker"]
+        XCTAssertTrue(waitForElement(displayModePicker), "显示模式控件应该存在")
+
+        let simpleMode = displayModePicker.buttons["简化模式"]
+        simpleMode.tap()
+        XCTAssertTrue(simpleMode.wait(for: \.isSelected, toEqual: true, timeout: 5))
+
+        let professionalMode = displayModePicker.buttons["专业模式"]
+        XCTAssertTrue(waitForElement(professionalMode), "专业模式选项应该存在")
+        professionalMode.tap()
+        let isProfessional = professionalMode.wait(for: \.isSelected, toEqual: true, timeout: 5)
+
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "Professional mode enabled"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+        let hierarchy = XCTAttachment(string: "\(displayModePicker.value ?? "nil")\n\(displayModePicker.debugDescription)")
+        hierarchy.name = "Display mode control"
+        hierarchy.lifetime = .keepAlways
+        add(hierarchy)
+        XCTAssertTrue(isProfessional, "专业模式应该被选中")
+
+        let backButton = app.navigationBars.buttons.firstMatch
+        XCTAssertTrue(backButton.waitForExistence(timeout: 5))
+        backButton.tap()
+        XCTAssertTrue(settingsButton.waitForExistence(timeout: 5))
+
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.tabBars.buttons["我的"].waitForExistence(timeout: 20))
+        switchToTab("我的", in: app)
+        XCTAssertTrue(settingsButton.waitForExistence(timeout: 5))
+        settingsButton.tap()
+        XCTAssertTrue(professionalMode.waitForExistence(timeout: 5))
+        XCTAssertTrue(professionalMode.isSelected, "重启后应保留专业模式")
+        app.navigationBars.buttons.firstMatch.tap()
+        switchToTab("统计", in: app)
+        XCTAssertTrue(app.tabBars.buttons["统计"].isSelected)
+
+        let statisticsScreenshot = XCTAttachment(screenshot: app.screenshot())
+        statisticsScreenshot.name = "Statistics after relaunch"
+        statisticsScreenshot.lifetime = .keepAlways
+        add(statisticsScreenshot)
     }
 }

@@ -99,6 +99,25 @@ struct ChartViewModelTests {
     }
     
     // MARK: - 筛选测试
+
+    @Test("自定义日期包含首尾全天，并排除相邻日期", arguments: [0, 2])
+    func testCustomRangeIncludesWholeDays(daySpan: Int) throws {
+        let calendar = Calendar.current
+        let start = try #require(calendar.date(from: DateComponents(year: 2025, month: 3, day: 8)))
+        let end = try #require(calendar.date(byAdding: .day, value: daySpan, to: start))
+        let nextDay = try #require(calendar.date(byAdding: .day, value: 1, to: end))
+        let viewModel = ChartViewModel()
+        viewModel.selectedRange = .custom
+        viewModel.customStartDate = start.addingTimeInterval(12 * 3600)
+        viewModel.customEndDate = end.addingTimeInterval(12 * 3600)
+
+        let included = [start, start.addingTimeInterval(3600), nextDay.addingTimeInterval(-1)]
+        let records = ([start.addingTimeInterval(-1)] + included + [nextDay]).map {
+            TestDataFactory.createGlucoseRecord(timestamp: $0)
+        }
+        #expect(viewModel.filteredRecords(from: records).map(\.timestamp) == included)
+        #expect(viewModel.dataPoints(from: records).map(\.date) == included)
+    }
     
     @Test("筛选 - 时间范围")
     func testFilterByTimeRange() {

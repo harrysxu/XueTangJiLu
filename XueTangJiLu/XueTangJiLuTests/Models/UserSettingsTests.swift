@@ -9,6 +9,7 @@ import Testing
 import Foundation
 @testable import XueTangJiLu
 
+@MainActor
 struct UserSettingsTests {
     
     // MARK: - 初始化测试
@@ -62,9 +63,9 @@ struct UserSettingsTests {
     func testSceneTagForId() {
         let settings = UserSettings()
         
-        let tag = settings.sceneTag(for: "beforeBreakfast")
+        let tag = settings.sceneTag(for: MealContext.beforeBreakfast.rawValue)
         #expect(tag != nil)
-        #expect(tag?.id == "beforeBreakfast")
+        #expect(tag?.id == MealContext.beforeBreakfast.rawValue)
     }
     
     // MARK: - 阈值配置测试

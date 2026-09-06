@@ -59,8 +59,8 @@ struct MetricExplanationLibrary {
             title: "平均血糖",
             briefDescription: "所有记录的算术平均值",
             formula: "平均血糖 = 所有血糖记录之和 ÷ 记录总数",
-            clinicalSignificance: "反映选定时间段内的整体血糖控制水平，是计算估算糖化的基础指标。",
-            practicalUse: "帮助了解血糖总体趋势，配合达标率和波动系数可全面评估血糖管理效果。"
+            clinicalSignificance: "描述选定时间段内已记录数值的平均水平。记录时间和次数会影响结果，不能代表未测量时段的血糖。",
+            practicalUse: "帮助回顾记录趋势，可结合测量场景与医生沟通，不能单独用于判断治疗效果。"
         ),
         
         .estimatedA1C: MetricExplanation(
@@ -68,17 +68,17 @@ struct MetricExplanationLibrary {
             title: "估算糖化 (eA1C)",
             briefDescription: "根据平均血糖估算的糖化血红蛋白值，仅供参考",
             formula: "eA1C (%) = (平均血糖 × 18.0182 + 46.7) ÷ 28.7",
-            clinicalSignificance: "糖化血红蛋白反映近2-3个月的血糖控制情况，是糖尿病管理的金标准。估算值可作为日常参考，但不能替代医院检测。\n\n注：国际共识已推荐 GMI（Glucose Management Indicator）替代 eA1C，但 GMI 公式基于连续血糖监测（CGM）数据验证。本应用基于手动指尖血糖记录，因此采用经典 Nathan 2008 eA1C 公式更为合适。",
-            practicalUse: "帮助日常监测血糖控制趋势，及时调整饮食和用药方案。每次就医前可参考估算值与医生沟通。"
+            clinicalSignificance: "此数值由已记录血糖的平均值按公式换算，并非实验室检测结果。手动测量的次数、时段和覆盖范围可能造成明显偏差，不能替代糖化血红蛋白检测，也不等同于基于连续血糖监测的 GMI。",
+            practicalUse: "仅用于了解公式换算结果。就医时应提供原始记录，由医生结合实验室检查评估；不要据此自行调整药物或治疗方案。"
         ),
         
         .timeInRange: MetricExplanation(
             type: .timeInRange,
-            title: "达标率 (TIR)",
+            title: "记录达标率",
             briefDescription: "血糖值落在目标范围内的记录占比",
             formula: "达标率 (%) = (达标记录数 ÷ 总记录数) × 100%",
-            clinicalSignificance: "Time in Range (TIR) 是国际推荐的核心血糖控制指标，比糖化血红蛋白更能反映血糖波动情况。",
-            practicalUse: "综合评估血糖管理效果，比单纯看平均值更全面。可以发现血糖是否经常超出目标范围，指导调整治疗方案。"
+            clinicalSignificance: "本应用统计已记录数值中落在目标范围内的比例，未按时间加权，因此不等同于连续血糖监测的 Time in Range（TIR）。",
+            practicalUse: "帮助回顾已记录数值的分布。目标范围应与医生确认，不应据此自行调整治疗方案。"
         ),
         
         .coefficientOfVariation: MetricExplanation(
@@ -86,26 +86,26 @@ struct MetricExplanationLibrary {
             title: "波动系数 (CV%)",
             briefDescription: "数值越小，血糖越稳定",
             formula: "CV% = (标准差 ÷ 平均值) × 100%",
-            clinicalSignificance: "评估血糖稳定性的关键指标。血糖波动过大可能增加低血糖风险和并发症发生率，即使平均值正常也需要关注。",
-            practicalUse: "指导饮食规律性和用药时机。波动大提示需要调整饮食结构、规律进餐时间，或与医生讨论用药方案。"
+            clinicalSignificance: "描述已记录数值的相对离散程度。手动采样不连续，结果会受测量时段和次数影响，不能单独用于评估疾病或并发症风险。",
+            practicalUse: "帮助整理波动较明显的记录和相关场景，供与医生沟通时参考。"
         ),
         
         .timeAboveRange: MetricExplanation(
             type: .timeAboveRange,
-            title: "高于范围 (TAR)",
+            title: "高于范围的记录比例",
             briefDescription: "血糖值高于目标范围的记录占比",
-            formula: "TAR (%) = (高血糖记录数 ÷ 总记录数) × 100%",
-            clinicalSignificance: "反映高血糖发生频率。长期高血糖会增加糖尿病并发症风险，需要及时控制。",
-            practicalUse: "帮助识别高血糖发生的时段和场景，针对性调整饮食或用药。"
+            formula: "高于范围比例 (%) = (高于目标范围的记录数 ÷ 总记录数) × 100%",
+            clinicalSignificance: "表示已有记录中高于目标范围的占比，不能反映未测量时段或连续血糖监测的高于范围时间（TAR）。",
+            practicalUse: "帮助回顾高于范围的记录及测量场景，向医生提供更完整的记录信息。"
         ),
         
         .timeBelowRange: MetricExplanation(
             type: .timeBelowRange,
-            title: "低于范围 (TBR)",
+            title: "低于范围的记录比例",
             briefDescription: "血糖值低于目标范围的记录占比",
-            formula: "TBR (%) = (低血糖记录数 ÷ 总记录数) × 100%",
-            clinicalSignificance: "反映低血糖发生频率。低血糖有急性危险，需要特别重视和预防。",
-            practicalUse: "帮助识别低血糖风险时段，调整用药剂量或进餐时间，避免危险。"
+            formula: "低于范围比例 (%) = (低于目标范围的记录数 ÷ 总记录数) × 100%",
+            clinicalSignificance: "表示已有记录中低于目标范围的占比，不能反映未测量时段或连续血糖监测的低于范围时间（TBR）。",
+            practicalUse: "帮助整理低于范围的记录，供医生评估。不要据此自行调整用药；如有严重不适，应及时寻求医疗帮助。"
         ),
         
         .glucoseDistribution: MetricExplanation(
@@ -113,8 +113,8 @@ struct MetricExplanationLibrary {
             title: "血糖分布",
             briefDescription: "直观展示血糖在不同范围的分布情况",
             formula: nil,
-            clinicalSignificance: "三段式血糖分布图可以快速识别血糖管理的主要问题：是高血糖多还是低血糖多。",
-            practicalUse: "帮助制定个性化的血糖管理策略。如果高血糖占比大，需要控制饮食或调整用药；如果低血糖多，需要减少用药或增加进食。"
+            clinicalSignificance: "展示已记录数值低于、处于或高于目标范围的分布，不能代替连续监测或医疗评估。",
+            practicalUse: "帮助回顾记录构成，并与医生讨论需要关注的时段。请勿根据图表自行增减药物。"
         ),
         
         .perTagTIR: MetricExplanation(
@@ -123,7 +123,7 @@ struct MetricExplanationLibrary {
             briefDescription: "每个场景按其独立阈值计算达标率",
             formula: "各场景独立计算：(该场景达标记录数 ÷ 该场景总记录数) × 100%",
             clinicalSignificance: "不同场景（餐前、餐后等）有不同的血糖目标范围。分场景评估可以发现特定时段的管理问题。",
-            practicalUse: "帮助识别哪个场景的血糖控制较差，针对性调整该时段的饮食或用药。例如餐后达标率低，可能需要控制碳水化合物摄入。"
+            practicalUse: "帮助比较不同场景的已有记录，结合饮食、活动和测量时间整理就医沟通材料。目标范围应与医生确认。"
         ),
         
         .mealPair: MetricExplanation(
@@ -131,8 +131,8 @@ struct MetricExplanationLibrary {
             title: "餐前餐后配对",
             briefDescription: "基于时间自动配对的血糖升幅分析",
             formula: "升幅 = 餐后血糖 - 餐前血糖\n\n配对规则（完全基于时间）：\n• 同一天内\n• 餐后时间晚于餐前\n• 时间间隔 ≤ 4小时\n• 选择时间最接近的餐前记录\n\n注意：配对不考虑标签名称语义，仅依据阈值分组（餐前/餐后）和时间关系。例如「下午吃饭前」和「下午喝茶后」若符合上述规则也会配对。",
-            clinicalSignificance: "餐后血糖升幅反映饮食对血糖的影响。升幅过大说明进餐后血糖波动大，可能增加并发症风险。",
-            practicalUse: "帮助评估具体某餐的血糖影响，指导调整食物种类和分量。升幅大的餐次可以考虑减少碳水化合物或增加餐前用药。建议每餐的餐前餐后记录保持规律，以确保配对的准确性。"
+            clinicalSignificance: "展示按时间规则配对的两次记录之间的差值。差值可能受到测量间隔、饮食、活动和用药等多种因素影响，不能确定因果关系。",
+            practicalUse: "帮助整理餐前餐后记录。请核对自动配对是否对应同一餐，并由医生结合实际情况解读；不要据此自行调整用药。"
         ),
         
         .tagDistribution: MetricExplanation(
@@ -149,8 +149,8 @@ struct MetricExplanationLibrary {
             title: "周对比",
             briefDescription: "对比本周与上周的血糖变化趋势",
             formula: "分别计算本周和上周的平均血糖、达标率",
-            clinicalSignificance: "周对周比较可以及时发现血糖管理的改善或恶化，比月度或季度评估更敏感。",
-            practicalUse: "帮助评估近期饮食、运动、用药调整的效果。如果本周数据变好，说明调整有效；如果变差，需要找出原因并改进。"
+            clinicalSignificance: "比较两周已有记录的统计差异。两周测量次数或时段不同可能影响可比性，差异不直接代表治疗效果。",
+            practicalUse: "帮助回顾每周记录趋势和测量场景，为与医生沟通提供参考。"
         ),
         
         .hourlyDistribution: MetricExplanation(
@@ -158,8 +158,8 @@ struct MetricExplanationLibrary {
             title: "时段分布",
             briefDescription: "24小时热力图展示该场景在不同时段的血糖表现",
             formula: "按小时统计：每小时的平均血糖和记录次数",
-            clinicalSignificance: "发现一天中不同时段的血糖规律，识别高风险时段。",
-            practicalUse: "帮助找出容易出现高血糖或低血糖的具体时间段，针对性调整作息、饮食或用药时间。"
+            clinicalSignificance: "展示各小时已有记录的统计特征。没有记录的时段无法评估，也不能由此预测风险。",
+            practicalUse: "帮助整理不同时段的测量记录，结合实际情况与医生讨论。"
         ),
         
         .dailyTrend: MetricExplanation(
@@ -167,8 +167,8 @@ struct MetricExplanationLibrary {
             title: "日期趋势",
             briefDescription: "逐日统计该场景的血糖变化",
             formula: "每日统计：平均值、最高最低值、记录次数、达标率",
-            clinicalSignificance: "追踪该场景血糖的日间变化趋势，识别管理改善或恶化。",
-            practicalUse: "帮助回顾每天的血糖表现，结合饮食日记找出影响因素，持续优化管理策略。"
+            clinicalSignificance: "描述该场景已有记录随日期的变化。测量次数和时间不同会影响每日统计的可比性。",
+            practicalUse: "帮助回顾每日记录，结合饮食和活动备注整理信息，供个人回顾和就医沟通使用。"
         )
     ]
     

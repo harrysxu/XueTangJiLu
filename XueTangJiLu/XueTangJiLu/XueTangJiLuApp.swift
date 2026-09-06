@@ -8,11 +8,11 @@
 import SwiftUI
 import SwiftData
 import UserNotifications
-import CoreData
 
 @main
 struct XueTangJiLuApp: App {
     let modelContainer: ModelContainer
+    let isPersistentStoreAvailable: Bool
     let healthKitManager = HealthKitManager()
     let cloudKitSyncManager = CloudKitSyncManager()
     let deduplicationService = DataDeduplicationService()
@@ -22,7 +22,9 @@ struct XueTangJiLuApp: App {
 
     init() {
         // 1. 读取用户的同步设置
-        let syncEnabled = UserDefaults.standard.object(forKey: "cloudkit_sync_enabled") as? Bool ?? true
+        // iCloud is an opt-in premium feature. Preserve an explicit user choice,
+        // but keep new installs local-only until the user enables sync.
+        let syncEnabled = UserDefaults.standard.object(forKey: "cloudkit_sync_enabled") as? Bool ?? false
         
         #if DEBUG
         print("📱 应用启动 - iCloud 同步状态: \(syncEnabled ? "已启用" : "已禁用")")
@@ -38,61 +40,36 @@ struct XueTangJiLuApp: App {
             }
         }
         
-        // 3. 创建 ModelContainer
-        let modelConfiguration = ModelConfiguration(
-            schema: Schema([
-                UserSettings.self,
-                GlucoseRecord.self,
-                MedicationRecord.self,
-                MealRecord.self
-            ]),
-            isStoredInMemoryOnly: false,
-            groupContainer: .identifier(AppConstants.appGroupID),
-            cloudKitDatabase: syncEnabled ? .private(AppConstants.cloudKitContainerID) : .none
-        )
-
+        // 3. 创建 ModelContainer。升级或同步失败时绝不删除用户数据库。
         do {
-            modelContainer = try ModelContainer(
-                for: UserSettings.self,
-                GlucoseRecord.self,
-                MedicationRecord.self,
-                MealRecord.self,
-                configurations: modelConfiguration
-            )
+            modelContainer = try PersistenceController.makeContainer(syncEnabled: syncEnabled)
+            isPersistentStoreAvailable = true
+            UserDefaults.standard.set(false, forKey: "persistence_recovery_active")
         } catch {
-            // App Group 中残留了不兼容的旧数据库（卸载 app 不会清理 App Group），
-            // 删除旧数据库文件后重建
-            print("⚠️ 数据库加载失败: \(error)")
-            print("🔄 正在清理旧数据库并重建...")
-            
-            if let containerURL = FileManager.default.containerURL(
-                forSecurityApplicationGroupIdentifier: AppConstants.appGroupID
-            ) {
-                let supportDir = containerURL.appendingPathComponent("Library/Application Support")
-                if let contents = try? FileManager.default.contentsOfDirectory(
-                    at: supportDir, includingPropertiesForKeys: nil
-                ) {
-                    for url in contents where url.lastPathComponent.hasPrefix("default") {
-                        try? FileManager.default.removeItem(at: url)
-                    }
-                }
-            }
-            
+            print("⚠️ 带 CloudKit 的数据库加载失败: \(error.localizedDescription)")
+            print("🔄 保留原数据库，尝试使用本地持久化容器...")
             do {
-                modelContainer = try ModelContainer(
-                    for: UserSettings.self,
-                    GlucoseRecord.self,
-                    MedicationRecord.self,
-                    MealRecord.self,
-                    configurations: modelConfiguration
-                )
-                print("✅ 数据库已成功重建（旧数据已清除）")
+                modelContainer = try PersistenceController.makeContainer(syncEnabled: false)
+                isPersistentStoreAvailable = true
+                UserDefaults.standard.set(true, forKey: "persistence_recovery_active")
+                print("✅ 已切换到本地持久化，原数据库文件未修改")
             } catch {
-                fatalError("无法创建 ModelContainer: \(error)")
+                print("❌ 本地数据库加载也失败: \(error.localizedDescription)")
+                print("🔄 使用临时内存容器，保留磁盘文件供后续诊断和恢复")
+                do {
+                    modelContainer = try PersistenceController.makeInMemoryContainer()
+                    isPersistentStoreAvailable = false
+                    UserDefaults.standard.set(true, forKey: "persistence_recovery_active")
+                } catch {
+                    // This should only be reachable for a broken app binary/schema.
+                    fatalError("无法创建临时 ModelContainer: \(error)")
+                }
             }
         }
         
-        cloudKitSyncManager.modelContainer = modelContainer
+        if isPersistentStoreAvailable {
+            cloudKitSyncManager.modelContainer = modelContainer
+        }
         
         if syncEnabled {
             print("✅ ModelContainer 创建成功，CloudKit 同步已配置")
@@ -109,12 +86,13 @@ struct XueTangJiLuApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(isPersistentStoreAvailable: isPersistentStoreAvailable)
                 .environment(healthKitManager)
                 .environment(cloudKitSyncManager)
                 .environment(storeManager)
                 .environment(subscriptionManager)
                 .task {
+                    guard isPersistentStoreAvailable else { return }
                     try? await Task.sleep(for: .seconds(5))
                     let context = modelContainer.mainContext
                     _ = try? deduplicationService.deduplicateUserSettings(context: context)
@@ -127,6 +105,12 @@ struct XueTangJiLuApp: App {
                             subscriptionManager.updateSubscriptionStatus(from: storeManager)
                         }
                     }
+                }
+                .onChange(of: storeManager.purchasedProductIDs) { _, _ in
+                    subscriptionManager.updateSubscriptionStatus(from: storeManager)
+                }
+                .onChange(of: storeManager.latestExpirationDate) { _, _ in
+                    subscriptionManager.updateSubscriptionStatus(from: storeManager)
                 }
         }
         .modelContainer(modelContainer)

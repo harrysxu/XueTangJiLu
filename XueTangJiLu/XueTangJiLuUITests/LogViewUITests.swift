@@ -36,7 +36,7 @@ final class LogViewUITests: XCTestCase {
         switchToTab("记录", in: app)
         
         // 如果有记录，应该显示时间轴
-        let recordsList = app.scrollViews.firstMatch
+        let recordsList = app.cells.firstMatch
         XCTAssertTrue(recordsList.exists, "记录列表应该存在")
     }
     
@@ -51,6 +51,8 @@ final class LogViewUITests: XCTestCase {
         
         if waitForElement(addButton, timeout: 3) {
             addButton.tap()
+            let glucoseMenuItem = app.buttons.matching(NSPredicate(format: "label CONTAINS '血糖'")).firstMatch
+            if glucoseMenuItem.waitForExistence(timeout: 3) { glucoseMenuItem.tap() }
             
             // 应该打开录入页
             let preview = app.staticTexts["glucosePreview"]
@@ -85,8 +87,8 @@ final class LogViewUITests: XCTestCase {
         switchToTab("记录", in: app)
         
         // 验证日期分组标题存在
-        let todayText = app.staticTexts["今天"]
-        let yesterdayText = app.staticTexts["昨天"]
+        let todayText = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '今日记录' OR label CONTAINS '今天'")).firstMatch
+        let yesterdayText = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '昨日记录' OR label CONTAINS '昨天'")).firstMatch
         
         // 至少应该有一个日期标题
         XCTAssertTrue(todayText.exists || yesterdayText.exists, "应该有日期分组")

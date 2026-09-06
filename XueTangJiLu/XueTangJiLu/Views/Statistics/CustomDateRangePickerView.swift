@@ -34,6 +34,7 @@ struct CustomDateRangePickerView: View {
                         displayedComponents: [.date]
                     )
                     .datePickerStyle(.compact)
+                    .accessibilityIdentifier("statistics.startDate")
                     
                     DatePicker(
                         String(localized: "date_range.end_date"),
@@ -66,6 +67,7 @@ struct CustomDateRangePickerView: View {
                     }
                     .fontWeight(.semibold)
                     .disabled(!isValidRange)
+                    .accessibilityIdentifier("statistics.confirmDates")
                 }
             }
         }

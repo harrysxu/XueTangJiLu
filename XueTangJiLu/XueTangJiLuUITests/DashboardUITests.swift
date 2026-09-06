@@ -82,7 +82,7 @@ final class DashboardUITests: XCTestCase {
     @MainActor
     func testTodayTimelineDisplayed() {
         // 验证今日记录部分存在
-        let todaySection = app.staticTexts["今日记录"]
+        let todaySection = app.descendants(matching: .any)["todayTimeline"]
         
         if todaySection.exists {
             XCTAssertTrue(todaySection.isHittable, "今日记录标题应该可见")

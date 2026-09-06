@@ -225,9 +225,33 @@ struct ProfileView: View {
                 .font(.subheadline.weight(.semibold))
 
             VStack(spacing: 0) {
+                NavigationLink(destination: SettingsView()) {
+                    HStack(spacing: AppConstants.Spacing.md) {
+                        Image(systemName: "gearshape")
+                            .font(.body)
+                            .foregroundStyle(Color.brandPrimary)
+                            .frame(width: 28)
+                        Text(String(localized: "settings.title"))
+                            .font(.subheadline)
+                            .foregroundStyle(.primary)
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(.caption2)
+                            .foregroundStyle(.tertiary)
+                    }
+                    .padding(.horizontal, AppConstants.Spacing.lg)
+                    .padding(.vertical, AppConstants.Spacing.md)
+                    .contentShape(Rectangle())
+                }
+                .accessibilityIdentifier("profileSettings")
+                .buttonStyle(.plain)
+
+                Divider().padding(.leading, 52)
+
                 settingsRow(icon: "scalemass", title: String(localized: "profile.unit"), detail: settings.preferredUnit.rawValue) {
                     UnitPickerView()
                 }
+                .accessibilityIdentifier("profile.unit")
 
                 Divider().padding(.leading, 52)
 
@@ -274,6 +298,7 @@ struct ProfileView: View {
             }
             .padding(.horizontal, AppConstants.Spacing.lg)
             .padding(.vertical, AppConstants.Spacing.md)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }

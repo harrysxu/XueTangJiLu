@@ -131,6 +131,16 @@ final class MedicationViewModel {
             modelContext.insert(record)
         }
 
+        do {
+            try modelContext.save()
+        } catch {
+            #if DEBUG
+            print("用药记录保存失败: \(error.localizedDescription)")
+            #endif
+            isSaving = false
+            return
+        }
+
         HapticManager.success()
         saveSuccess = true
         isSaving = false
@@ -142,6 +152,7 @@ final class MedicationViewModel {
     func deleteRecord(_ record: MedicationRecord, modelContext: ModelContext) {
         HapticManager.warning()
         modelContext.delete(record)
+        try? modelContext.save()
     }
 
     /// 重置输入状态

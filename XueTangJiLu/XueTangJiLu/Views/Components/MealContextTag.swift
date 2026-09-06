@@ -47,6 +47,7 @@ struct MealContextTag: View {
         .buttonStyle(.plain)
         .accessibilityLabel("\(label)，\(isSelected ? String(localized: "common.selected") : String(localized: "common.not_selected"))")
         .accessibilityHint(String(localized: "common.double_tap_toggle"))
+        .accessibilityIdentifier("sceneTag.\(tagId)")
     }
 }
 

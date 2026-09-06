@@ -12,12 +12,6 @@ struct FeatureManager {
     
     // MARK: - Constants
     
-    /// 免费版每日记录上限
-    private static let freeDailyRecordLimit = 5
-    
-    /// 免费版历史数据查看天数限制
-    private static let freeHistoryDaysLimit = 7
-    
     // MARK: - Feature Access Control
     
     /// 检查是否可以访问某个功能
@@ -30,7 +24,9 @@ struct FeatureManager {
         // 免费用户的功能限制
         switch feature {
         case .unlimitedRecords:
-            return false
+            // Basic logging is always available. Premium features add depth,
+            // not a barrier to recording essential health data.
+            return true
         case .iCloudSync:
             return false
         case .pdfExport:
@@ -50,14 +46,14 @@ struct FeatureManager {
     /// - Parameter isPremium: 是否是付费用户
     /// - Returns: 记录上限，nil 表示无限制
     static func dailyRecordLimit(isPremium: Bool) -> Int? {
-        return isPremium ? nil : freeDailyRecordLimit
+        nil
     }
     
     /// 获取历史数据查看天数限制
     /// - Parameter isPremium: 是否是付费用户
     /// - Returns: 天数限制，nil 表示无限制
     static func historyDaysLimit(isPremium: Bool) -> Int? {
-        return isPremium ? nil : freeHistoryDaysLimit
+        nil
     }
     
     // MARK: - Feature Descriptions
@@ -85,11 +81,9 @@ struct FeatureManager {
     /// 获取所有高级功能列表
     static func premiumFeatures() -> [Feature] {
         return [
-            .unlimitedRecords,
             .iCloudSync,
             .pdfExport,
             .csvExport,
-            .appleWatch,
             .advancedCharts
         ]
     }

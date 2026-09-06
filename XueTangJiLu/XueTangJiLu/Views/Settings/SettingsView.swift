@@ -18,6 +18,7 @@ struct SettingsView: View {
     @Query(sort: \GlucoseRecord.timestamp, order: .reverse) private var allRecords: [GlucoseRecord]
     @State private var showExportPDF = false
     @State private var showExportCSV = false
+    @State private var showSaveError = false
 
     private var settings: UserSettings {
         if let existing = settingsArray.first {
@@ -29,7 +30,7 @@ struct SettingsView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        Group {
             Form {
                 // 订阅状态
                 subscriptionSection
@@ -49,7 +50,14 @@ struct SettingsView: View {
                 // 关于
                 aboutSection
             }
+            .buttonStyle(.automatic)
             .navigationTitle(String(localized: "settings.title"))
+            .toolbar(.visible, for: .navigationBar)
+            .alert(String(localized: "settings.save_error.title"), isPresented: $showSaveError) {
+                Button(String(localized: "common.ok"), role: .cancel) {}
+            } message: {
+                Text(String(localized: "settings.save_error.message"))
+            }
         }
     }
     
@@ -64,20 +72,37 @@ struct SettingsView: View {
     // MARK: - 显示偏好
     
     private var displayPreferencesSection: some View {
-        Section {
-            Picker(String(localized: "settings.display_mode"), selection: Binding(
-                get: { settings.displayMode },
-                set: { settings.displayMode = $0 }
-            )) {
-                ForEach(DisplayMode.allCases, id: \.self) { mode in
-                    Text(mode.localizedDisplayName).tag(mode)
+        let preferences = settings
+
+        return Section {
+            VStack(alignment: .leading, spacing: AppConstants.Spacing.md) {
+                Picker(String(localized: "settings.display_mode"), selection: Binding(
+                    get: { preferences.displayModeRawValue },
+                    set: { value in
+                        let previousMode = preferences.displayModeRawValue
+                        let previousDate = preferences.lastModified
+                        preferences.displayModeRawValue = value
+                        preferences.lastModified = .now
+                        do {
+                            try modelContext.save()
+                        } catch {
+                            preferences.displayModeRawValue = previousMode
+                            preferences.lastModified = previousDate
+                            showSaveError = true
+                        }
+                    }
+                )) {
+                    ForEach(DisplayMode.allCases, id: \.self) { mode in
+                        Text(mode.localizedDisplayName).tag(mode.rawValue)
+                    }
                 }
+                .pickerStyle(.segmented)
+                .accessibilityIdentifier("displayModePicker")
+
+                Text(settings.displayMode.localizedDescription)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
-            .pickerStyle(.segmented)
-            
-            Text(settings.displayMode.localizedDescription)
-                .font(.caption)
-                .foregroundStyle(.secondary)
         } header: {
             Text(String(localized: "settings.display_preferences"))
         } footer: {

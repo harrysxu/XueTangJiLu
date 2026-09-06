@@ -13,13 +13,11 @@ struct RecordInputView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Environment(HealthKitManager.self) private var healthKitManager
-    @Environment(SubscriptionManager.self) private var subscriptionManager
     @Query private var settingsArray: [UserSettings]
-    @Query(sort: \GlucoseRecord.timestamp, order: .reverse) private var allRecords: [GlucoseRecord]
     @Bindable var viewModel: GlucoseViewModel
     @State private var showDatePicker = false
     @State private var showAllScenes = false
-    @State private var showUpgradeAlert = false
+    @FocusState private var inputIsFocused: Bool
 
     private var settings: UserSettings {
         settingsArray.first ?? UserSettings()
@@ -29,19 +27,6 @@ struct RecordInputView: View {
         settings.preferredUnit
     }
     
-    /// 今日已有记录数
-    private var todayRecordsCount: Int {
-        allRecords.filter { $0.timestamp.isToday }.count
-    }
-    
-    /// 剩余可用记录数
-    private var remainingRecords: Int? {
-        FeatureManager.remainingRecordsToday(
-            todayRecordsCount: todayRecordsCount,
-            isPremium: subscriptionManager.isPremiumUser
-        )
-    }
-
     /// 当前输入值对应的颜色（场景感知）
     private var valueColor: Color {
         if let mmolL = viewModel.normalizedValue(unit: unit) {
@@ -54,15 +39,11 @@ struct RecordInputView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: AppConstants.Spacing.md) {
-                    // 限制提示横幅
-                    if !subscriptionManager.isPremiumUser, let remaining = remainingRecords {
-                        LimitationBanner(limitationType: .dailyRecords(remaining: remaining, total: 5))
-                            .padding(.horizontal, AppConstants.Spacing.lg)
-                    }
-
                     // 数值输入区域（带渐变背景）
                     valueInputSection
                         .padding(.top, AppConstants.Spacing.sm)
+
+                    keypadSection
 
                     // 场景标签选择器（网格）
                     mealContextSelector
@@ -78,6 +59,26 @@ struct RecordInputView: View {
                 }
                 .padding(.vertical, AppConstants.Spacing.lg)
             }
+            .safeAreaInset(edge: .bottom) {
+                Button {
+                    saveRecord()
+                } label: {
+                    HStack(spacing: AppConstants.Spacing.sm) {
+                        if viewModel.isSaving {
+                            ProgressView().tint(.white)
+                        }
+                        Text(String(localized: "save"))
+                            .font(.headline)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: AppConstants.Size.saveButtonHeight)
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(!viewModel.isSaveEnabled(unit: unit) || viewModel.isSaving)
+                .accessibilityIdentifier("saveRecordBottom")
+                .padding(.horizontal, AppConstants.Spacing.lg)
+                .padding(.vertical, AppConstants.Spacing.sm)
+                .background(.regularMaterial)
+            }
             .navigationBarTitleDisplayMode(.inline)
             .navigationTitle(viewModel.isEditMode ? String(localized: "record.edit") : "")
             .toolbar {
@@ -88,31 +89,28 @@ struct RecordInputView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "save")) {
-                        if FeatureManager.hasReachedDailyLimit(
-                            todayRecordsCount: todayRecordsCount,
-                            isPremium: subscriptionManager.isPremiumUser
-                        ) {
-                            showUpgradeAlert = true
-                            return
-                        }
-                        Task {
-                            await viewModel.saveRecord(
-                                modelContext: modelContext,
-                                unit: unit,
-                                healthKitManager: healthKitManager,
-                                healthKitEnabled: settings.healthKitSyncEnabled
-                            )
-                            dismiss()
-                        }
+                        saveRecord()
                     }
                     .disabled(!viewModel.isSaveEnabled(unit: unit) || viewModel.isSaving)
                     .fontWeight(.semibold)
+                    .accessibilityIdentifier("saveRecord")
                 }
             }
-            .featureLockAlert(isPresented: $showUpgradeAlert, feature: .unlimitedRecords)
             .sheet(isPresented: $showAllScenes) {
                 allScenesSheet
             }
+        }
+    }
+
+    private func saveRecord() {
+        Task {
+            await viewModel.saveRecord(
+                modelContext: modelContext,
+                unit: unit,
+                healthKitManager: healthKitManager,
+                healthKitEnabled: settings.healthKitSyncEnabled
+            )
+            dismiss()
         }
     }
 
@@ -125,7 +123,11 @@ struct RecordInputView: View {
                 .multilineTextAlignment(.center)
                 .font(.glucoseDisplay)
                 .foregroundStyle(viewModel.inputText.isEmpty ? Color(.tertiaryLabel) : valueColor)
-                .accessibilityIdentifier("glucosePreview")
+                .focused($inputIsFocused)
+                .accessibilityRepresentation {
+                    Text(viewModel.inputText.isEmpty ? "0.0" : viewModel.inputText)
+                        .accessibilityIdentifier("glucosePreview")
+                }
                 .onChange(of: viewModel.inputText) { _, newValue in
                     viewModel.validateInput(newValue, unit: unit)
                 }
@@ -161,6 +163,59 @@ struct RecordInputView: View {
         )
         .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.card))
         .padding(.horizontal, AppConstants.Spacing.lg)
+    }
+
+    // MARK: - 快速数字键盘
+
+    private var keypadSection: some View {
+        let columns = Array(repeating: GridItem(.flexible(), spacing: AppConstants.Spacing.sm), count: 3)
+        return LazyVGrid(columns: columns, spacing: AppConstants.Spacing.sm) {
+            ForEach(1...9, id: \.self) { digit in
+                keypadButton(label: "\(digit)", key: .digit(digit))
+            }
+            keypadButton(label: unit.maxDecimalPlaces > 0 ? "." : "", key: .decimal)
+                .opacity(unit.maxDecimalPlaces > 0 ? 1 : 0)
+                .accessibilityHidden(unit.maxDecimalPlaces == 0)
+            keypadButton(label: "0", key: .digit(0))
+            Button {
+                inputIsFocused = false
+                viewModel.handleKeyPress(.delete, unit: unit)
+                HapticManager.selection()
+            } label: {
+                Image(systemName: "delete.left")
+                    .frame(maxWidth: .infinity, minHeight: 48)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityLabel(String(localized: "record.keypad.delete", defaultValue: "Delete"))
+            .accessibilityIdentifier("keypad_delete")
+        }
+        .padding(.horizontal, AppConstants.Spacing.lg)
+    }
+
+    private func keypadButton(label: String, key: KeypadKey) -> some View {
+        Button {
+            inputIsFocused = false
+            viewModel.handleKeyPress(key, unit: unit)
+            HapticManager.selection()
+        } label: {
+            Text(label)
+                .font(.title3.weight(.medium))
+                .monospacedDigit()
+                .frame(maxWidth: .infinity, minHeight: 48)
+        }
+        .buttonStyle(.bordered)
+        .accessibilityLabel(label.isEmpty ? String(localized: "record.keypad.decimal", defaultValue: "Decimal") : label)
+        // Keep automation/accessibility stable when the visible decimal label is localized.
+        .accessibilityIdentifier(keypadAccessibilityIdentifier(for: key, label: label))
+    }
+
+    private func keypadAccessibilityIdentifier(for key: KeypadKey, label: String) -> String {
+        switch key {
+        case .decimal:
+            return label.isEmpty ? "keypad_decimal_disabled" : "keypad_dot"
+        default:
+            return "keypad_\(label)"
+        }
     }
 
     // MARK: - 场景标签选择器（按用户配置顺序和可见性）

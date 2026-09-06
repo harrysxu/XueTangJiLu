@@ -24,6 +24,23 @@ final class HealthKitManager {
         HKHealthStore.isHealthDataAvailable()
     }
 
+    init() {
+        refreshAuthorizationStatus()
+    }
+
+    /// Rehydrates the write permission after an app launch or upgrade.
+    /// HealthKit authorization belongs to the system and must not be kept only
+    /// in the manager's in-memory state.
+    func refreshAuthorizationStatus() {
+        guard isAvailable else {
+            isAuthorized = false
+            return
+        }
+
+        let bloodGlucoseType = HKQuantityType(.bloodGlucose)
+        isAuthorized = healthStore.authorizationStatus(for: bloodGlucoseType) == .sharingAuthorized
+    }
+
     // MARK: - 权限请求
 
     /// 请求血糖数据读写权限
@@ -39,7 +56,7 @@ final class HealthKitManager {
             toShare: typesToShare,
             read: typesToRead
         )
-        isAuthorized = true
+        refreshAuthorizationStatus()
     }
 
     // MARK: - 写入血糖数据
@@ -55,6 +72,13 @@ final class HealthKitManager {
         let bloodGlucoseType = HKQuantityType(.bloodGlucose)
         let unit = HKUnit.moleUnit(with: .milli, molarMass: HKUnitMolarMassBloodGlucose)
             .unitDivided(by: .liter())
+
+        // A repeated tap or a retry after a transient error must not create
+        // duplicate HealthKit samples.
+        if try await isDuplicate(value: value, date: date) {
+            return
+        }
+
         let quantity = HKQuantity(unit: unit, doubleValue: value)
 
         var metadata: [String: Any] = [
@@ -148,6 +172,32 @@ final class HealthKitManager {
 
         let results = try await descriptor.result(for: healthStore)
         return !results.isEmpty
+    }
+
+    /// 检查同一时间窗口内是否已有相同数值的血糖样本。
+    func isDuplicate(value: Double, date: Date) async throws -> Bool {
+        guard isAvailable, isAuthorized else { return false }
+
+        let bloodGlucoseType = HKQuantityType(.bloodGlucose)
+        let unit = HKUnit.moleUnit(with: .milli, molarMass: HKUnitMolarMassBloodGlucose)
+            .unitDivided(by: .liter())
+        let startDate = Calendar.current.date(byAdding: .second, value: -1, to: date)!
+        let endDate = Calendar.current.date(byAdding: .second, value: 1, to: date)!
+        let predicate = HKQuery.predicateForSamples(
+            withStart: startDate,
+            end: endDate,
+            options: .strictStartDate
+        )
+        let descriptor = HKSampleQueryDescriptor(
+            predicates: [.quantitySample(type: bloodGlucoseType, predicate: predicate)],
+            sortDescriptors: [],
+            limit: 20
+        )
+
+        let results = try await descriptor.result(for: healthStore)
+        return results.contains {
+            abs($0.quantity.doubleValue(for: unit) - value) < 0.01
+        }
     }
 
 }

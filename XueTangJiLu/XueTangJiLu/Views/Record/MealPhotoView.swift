@@ -338,6 +338,16 @@ struct MealPhotoView: View {
             modelContext.insert(record)
         }
 
+        do {
+            try modelContext.save()
+        } catch {
+            #if DEBUG
+            print("饮食记录保存失败: \(error.localizedDescription)")
+            #endif
+            isSaving = false
+            return
+        }
+
         HapticManager.success()
         isSaving = false
         dismiss()

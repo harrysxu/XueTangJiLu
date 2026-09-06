@@ -51,12 +51,16 @@ struct PaywallView: View {
                         Image(systemName: "xmark.circle.fill")
                             .foregroundStyle(.secondary)
                     }
+                    .accessibilityIdentifier("paywall.close")
                 }
             }
             .task {
                 if storeManager.products.isEmpty {
                     await storeManager.loadProducts()
                 }
+                autoSelectRecommended()
+            }
+            .onChange(of: storeManager.products) { _, _ in
                 autoSelectRecommended()
             }
             .alert(String(localized: "store.error.title"), isPresented: $showError) {
@@ -183,7 +187,9 @@ struct PaywallView: View {
                         ProgressView()
                             .tint(.white)
                     } else {
-                        Text(String(localized: "subscription.button.subscribe"))
+                        Text(selectedProduct?.type == .nonConsumable
+                             ? String(localized: "subscription.button.buy_once")
+                             : String(localized: "subscription.button.subscribe"))
                             .font(.headline)
                     }
                 }
@@ -201,9 +207,12 @@ struct PaywallView: View {
             }
             .disabled(selectedProduct == nil || storeManager.isPurchasing)
             .opacity(selectedProduct == nil ? 0.6 : 1.0)
+            .accessibilityIdentifier("paywall.purchase")
             
             if selectedProduct != nil {
-                Text(String(localized: "subscription.button.price_info"))
+                Text(selectedProduct?.type == .nonConsumable
+                     ? String(localized: "subscription.button.one_time_info")
+                     : String(localized: "subscription.button.price_info"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -247,13 +256,16 @@ struct PaywallView: View {
         guard let product = selectedProduct else { return }
         
         do {
-            try await storeManager.purchase(product)
+            let purchased = try await storeManager.purchase(product)
             
             // 更新订阅状态
             subscriptionManager.updateSubscriptionStatus(from: storeManager)
             
-            // 购买成功，关闭页面
-            dismiss()
+            if purchased {
+                dismiss()
+            } else if storeManager.errorMessage != nil {
+                showError = true
+            }
             
         } catch {
             showError = true
@@ -392,6 +404,8 @@ private struct ProductCard: View {
             )
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("paywall.product.\(product.id)")
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 

@@ -219,7 +219,7 @@
 /* About - Privacy & Disclaimer */
 "about.privacy.title" = "隐私政策";
 "about.disclaimer.title" = "免责声明";
-"about.privacy.content" = "控糖助手 隐私政策\n\n最后更新：2026年2月12日\n\n1. 数据收集\n本应用不收集任何个人信息到开发者服务器。所有血糖记录数据仅存储在您的设备本地和您的私人 iCloud 账户中。\n\n2. 数据存储\n• 本地存储：血糖记录保存在您设备的本地数据库中\n• iCloud 同步：如果您启用了 iCloud，数据将通过您的私人 iCloud 账户在您的设备之间同步\n• Apple Health：如果您授权，血糖数据将同步到 Apple Health 应用\n\n3. 数据安全\n• 所有本地数据受 iOS 系统级加密保护\n• iCloud 传输使用 TLS 加密\n• 开发者无法访问您的任何数据\n\n4. 第三方服务\n本应用不集成任何第三方分析、广告或追踪 SDK。\n\n5. 数据导出与删除\n• 您可以随时通过设置页面导出所有数据（PDF 或 CSV 格式）\n• 您可以随时删除任何记录\n• 删除应用将移除所有本地数据（iCloud 和 Health 中的数据需单独管理）\n\n6. 联系我们\n如有隐私相关问题，请通过 App Store 页面联系我们。";
+"about.privacy.content" = "控糖助手 隐私政策\n\n最后更新：2026年3月1日\n\n1. 数据收集\n本应用不向开发者运营的服务器收集个人信息。数据默认保存在您的设备本地；启用 iCloud 同步后，相关数据会存储在您 Apple 账户对应的 CloudKit 私有数据库中。\n\n2. 数据存储\n• 本地存储：记录保存在您设备的本地数据库中\n• iCloud 同步：仅在您启用后，通过 Apple CloudKit 私有数据库在设备之间同步\n• Apple Health：仅在您授权后读取或写入血糖数据\n\n3. 数据安全\n• 本地数据受 iOS 系统级保护\n• iCloud 数据使用 Apple 提供的传输和存储安全机制\n• 本应用没有用于查看或提取您健康记录的开发者服务器\n\n4. 第三方服务\n本应用不集成任何第三方分析、广告或追踪 SDK。\n\n5. 数据导出与删除\n• 高级功能可导出 PDF 或 CSV 报告\n• 您可以随时删除记录\n• 删除应用将移除本地数据；iCloud 和 Apple Health 中的数据需在各自设置中单独管理\n\n6. 联系我们\n如有隐私相关问题，请通过 App Store 页面联系我们。";
 "about.disclaimer.content" = "免责声明\n\n重要提示：请在使用本应用前仔细阅读以下内容。\n\n1. 非医疗设备\n控糖助手（XueTangJiLu）是一款个人健康数据记录工具，不是医疗器械，不具备医疗诊断功能。\n\n2. 不提供医疗建议\n本应用不提供任何形式的医疗诊断、治疗建议或用药指导。应用中显示的统计数据（如平均血糖、达标率等）仅供参考，不应作为医疗决策的依据。\n\n3. 咨询医生\n在做出任何医疗相关决定之前，请务必咨询您的医生或专业医疗人员。不要根据本应用中的数据自行调整药物剂量或治疗方案。\n\n4. 数据准确性\n本应用记录的数据基于用户手动输入，数据的准确性由用户自行负责。请确保您输入的血糖数值与血糖仪显示一致。\n\n5. 紧急情况\n如果您出现严重低血糖、高血糖或其他紧急医疗状况，请立即拨打急救电话或前往最近的医疗机构。\n\n6. 责任限制\n在法律允许的最大范围内，开发者不对因使用本应用而产生的任何直接或间接损失承担责任。";
 
 /* Onboarding */
@@ -271,7 +271,7 @@
 "factory_reset.navigation_title" = "清空历史记录";
 "factory_reset.cancel" = "取消";
 "factory_reset.danger_title" = "危险操作";
-"factory_reset.danger_description" = "此操作将永久删除所有数据并通过 iCloud 同步";
+"factory_reset.danger_description" = "此操作将永久删除应用中的所有数据；启用 iCloud 同步时也会同步删除云端数据";
 "factory_reset.data_to_delete" = "即将删除的数据";
 "factory_reset.glucose_records" = "血糖记录";
 "factory_reset.meal_records" = "饮食记录";
@@ -307,7 +307,7 @@
 "factory_reset.confirm_delete" = "确认删除";
 "factory_reset.think_again" = "我再想想";
 "factory_reset.complete_title" = "✅ 重置完成";
-"factory_reset.complete_message" = "所有数据已清空，设置已恢复默认。应用将自动同步到 iCloud。";
+"factory_reset.complete_message" = "所有本地数据已清空，设置已恢复默认。";
 "factory_reset.done_button" = "完成";
 "factory_reset.required_text" = "删除所有数据";
 
@@ -369,6 +369,11 @@
 "record.edit" = "编辑记录";
 "record.save_changes" = "保存更改";
 "record.more" = "更多";
+"record.keypad.delete" = "删除";
+"record.keypad.decimal" = "小数点";
+"persistence.recovery.notice" = "当前使用本地保存，云同步暂不可用。新记录仍会保留。";
+"persistence.unavailable.title" = "暂时无法打开记录";
+"persistence.unavailable.message" = "原有数据库文件已保留，但目前无法保存新数据，录入已暂停。请尝试重新启动应用；如仍无法恢复，请联系支持，勿卸载应用。";
 "record.select_scene" = "选择场景";
 "record.quick_select" = "快捷选择";
 "record.time.now" = "现在";
@@ -508,7 +513,8 @@
 "statistics.per_tag_tir" = "各场景达标率";
 "statistics.tag_distribution" = "各场景血糖分布";
 "statistics.meal_pair" = "餐前餐后配对";
-"statistics.spike_hint" = "升幅 > 3.0 标红";
+"statistics.spike_hint" = "升幅 > %@ 标红";
+"statistics.advanced_section" = "深入分析";
 "statistics.box_typical" = "典型值";
 "statistics.box_range" = "日常范围";
 "statistics.box_target" = "目标区域";
@@ -791,8 +797,12 @@
 "subscription.label.per_period" = "每期";
 "subscription.label.per_month" = "约 %@/月";
 "subscription.header.title" = "解锁完整功能";
-"subscription.header.subtitle" = "畅享无限记录、iCloud同步、专业报告等高级功能";
+"subscription.header.subtitle" = "解锁高级统计、iCloud同步、专业报告等功能";
 "subscription.button.subscribe" = "立即订阅";
+"settings.save_error.title" = "设置未保存";
+"settings.save_error.message" = "未能保存显示设置，请重试。";
+"subscription.button.buy_once" = "一次性购买";
+"subscription.button.one_time_info" = "一次付费，永久有效，不会自动续费";
 "subscription.button.price_info" = "价格已包含所有税费，订阅会自动续期";
 "subscription.button.restore" = "恢复购买";
 "subscription.button.manage" = "管理订阅";
@@ -806,18 +816,18 @@
 "subscription.summary.expires" = "到期时间";
 "subscription.summary.early_bird" = "早鸟用户";
 "subscription.upgrade.title" = "解锁高级功能";
-"subscription.upgrade.subtitle" = "无限记录 • iCloud同步 • PDF导出";
+"subscription.upgrade.subtitle" = "高级统计 • iCloud同步 • PDF导出";
 "subscription.badge.pro" = "Pro";
 
 /* Features - 功能介绍 */
-"feature.unlimited_records" = "无限血糖记录";
+"feature.unlimited_records" = "基础血糖记录（免费）";
 "feature.icloud_sync" = "iCloud 多设备同步";
 "feature.pdf_export" = "PDF 报告导出";
 "feature.csv_export" = "CSV 数据导出";
 "feature.apple_watch" = "Apple Watch 支持";
 "feature.advanced_charts" = "高级统计图表";
 "feature.medication_tracking" = "药物记录管理";
-"feature.description.unlimited_records" = "每日记录次数不受限制";
+"feature.description.unlimited_records" = "免费记录且不限制次数";
 "feature.description.icloud_sync" = "在所有设备间实时同步数据";
 "feature.description.pdf_export" = "生成专业的血糖报告用于就诊";
 "feature.description.csv_export" = "导出原始数据用于进一步分析";
@@ -828,7 +838,7 @@
 "feature.button.unlock_short" = "解锁";
 "feature.button.upgrade" = "升级";
 "feature.alert.title" = "需要升级";
-"feature.unlock.unlimited_records" = "升级后可无限记录血糖数据";
+"feature.unlock.unlimited_records" = "基础血糖记录永久免费，无需升级";
 "feature.unlock.icloud_sync" = "升级后可在多设备间同步数据";
 "feature.unlock.pdf_export" = "升级后可导出专业PDF报告";
 "feature.unlock.csv_export" = "升级后可导出CSV数据";
@@ -836,14 +846,14 @@
 "feature.unlock.advanced_charts" = "升级后可查看高级统计图表";
 
 /* Limitations - 限制提示 */
-"limit.daily_records" = "今日记录已达上限";
-"limit.upgrade_prompt" = "升级后可无限记录";
-"limit.history_restricted" = "免费版仅显示最近7天数据";
-"limit.banner.daily_records" = "剩余 %d/%d 次记录";
-"limit.banner.history_days" = "免费版仅显示最近 %d 天数据";
+"limit.daily_records" = "基础记录不设每日上限";
+"limit.upgrade_prompt" = "基础记录免费且不限次数";
+"limit.history_restricted" = "历史记录不设天数限制";
+"limit.banner.daily_records" = "记录不限次数";
+"limit.banner.history_days" = "历史记录不限天数";
 
 /* Store - 商店错误 */
-"store.error.title" = "购买失败";
+"store.error.title" = "购买提示";
 "store.error.load_failed" = "无法加载产品信息";
 "store.error.purchase_failed" = "购买失败，请稍后重试";
 "store.error.restore_failed" = "恢复购买失败";

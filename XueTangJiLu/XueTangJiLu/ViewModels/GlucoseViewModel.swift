@@ -211,6 +211,16 @@ final class GlucoseViewModel {
             }
         }
 
+        // Persist before dismissing the sheet so the record survives process termination.
+        do {
+            try modelContext.save()
+        } catch {
+            #if DEBUG
+            print("血糖记录保存失败: \(error.localizedDescription)")
+            #endif
+            return
+        }
+
         HapticManager.success()
         saveSuccess = true
 
@@ -221,6 +231,7 @@ final class GlucoseViewModel {
     func deleteRecord(_ record: GlucoseRecord, modelContext: ModelContext) {
         HapticManager.warning()
         modelContext.delete(record)
+        try? modelContext.save()
     }
 
     /// 重置输入状态

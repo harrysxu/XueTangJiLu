@@ -426,6 +426,7 @@ struct LogView: View {
                                 .foregroundStyle(.secondary)
                                 .textCase(nil)
                                 .padding(.bottom, AppConstants.Spacing.xs)
+                                .accessibilityIdentifier("log.section.\(sectionTitle)")
                         }
                         .listSectionSeparator(.hidden)
                     }
@@ -438,6 +439,7 @@ struct LogView: View {
                 .contentMargins(.bottom, 100, for: .scrollContent)
                 .contentMargins(.horizontal, AppConstants.Spacing.lg, for: .scrollContent)
                 .environment(\.defaultMinListRowHeight, 0)
+                .accessibilityIdentifier("log.timeline")
             }
         }
     }

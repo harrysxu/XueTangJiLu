@@ -103,16 +103,13 @@ struct DashboardView: View {
                         // 核心血糖卡片
                         latestGlucoseCard
 
-                        // 今日摘要卡片
-                        todaySummaryGrid
                     }
 
-                    // 快捷操作条
+                    // 高频操作优先于统计摘要
                     quickActionBar
 
-                    // 今日摘要卡片
                     if !records.isEmpty {
-                        insightCard
+                        todaySummaryGrid
                     }
 
                     // 最近记录
@@ -206,6 +203,8 @@ struct DashboardView: View {
             }
         }
         .padding(AppConstants.Spacing.lg)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("latestGlucoseCard")
         .background(
             RoundedRectangle(cornerRadius: AppConstants.CornerRadius.fullCard)
                 .fill(Color.cardBackground)
@@ -257,6 +256,8 @@ struct DashboardView: View {
                 subtitle: String(localized: "statistics.count")
             )
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("dailySummaryCard")
     }
 
     private var todayAverage: String {
@@ -293,7 +294,8 @@ struct DashboardView: View {
             quickActionButton(
                 icon: "drop.fill",
                 label: String(localized: "quick.glucose"),
-                color: Color.brandPrimary
+                color: Color.brandPrimary,
+                accessibilityID: "addRecord"
             ) {
                 glucoseViewModel.resetInput()
                 showRecordInput = true
@@ -302,7 +304,8 @@ struct DashboardView: View {
             quickActionButton(
                 icon: "syringe.fill",
                 label: String(localized: "quick.medication"),
-                color: Color("GlucoseHigh")
+                color: Color("GlucoseHigh"),
+                accessibilityID: "addMedication"
             ) {
                 medicationViewModel.resetInput()
                 showMedicationInput = true
@@ -311,7 +314,8 @@ struct DashboardView: View {
             quickActionButton(
                 icon: "fork.knife",
                 label: String(localized: "quick.meal"),
-                color: Color("GlucoseNormal")
+                color: Color("GlucoseNormal"),
+                accessibilityID: "addMeal"
             ) {
                 showMealInput = true
             }
@@ -319,7 +323,7 @@ struct DashboardView: View {
         .padding(.vertical, AppConstants.Spacing.md)
     }
 
-    private func quickActionButton(icon: String, label: String, color: Color, action: @escaping () -> Void) -> some View {
+    private func quickActionButton(icon: String, label: String, color: Color, accessibilityID: String, action: @escaping () -> Void) -> some View {
         Button(action: {
             HapticManager.light()
             action()
@@ -339,6 +343,8 @@ struct DashboardView: View {
             }
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier(accessibilityID)
+        .accessibilityLabel(label)
     }
 
     // MARK: - 今日摘要卡片
@@ -396,6 +402,7 @@ struct DashboardView: View {
             HStack {
                 Text(String(localized: "today.records"))
                     .font(.subheadline.weight(.semibold))
+                    .accessibilityIdentifier("todayTimeline")
                 Spacer()
             }
             

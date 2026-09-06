@@ -7,6 +7,7 @@
 
 import Testing
 import Foundation
+import SwiftData
 @testable import XueTangJiLu
 
 // MARK: - TagEngine 测试
@@ -101,6 +102,94 @@ struct TagEngineTests {
         components.minute = minute
         components.second = 0
         return Calendar.current.date(from: components)!
+    }
+}
+
+// MARK: - v3 权限策略测试
+
+struct FeatureManagerV3Tests {
+    @Test("基础血糖记录对免费用户不限次数")
+    func basicLoggingIsAlwaysAvailable() {
+        #expect(FeatureManager.canAccessFeature(.unlimitedRecords, isPremium: false))
+        #expect(FeatureManager.dailyRecordLimit(isPremium: false) == nil)
+        #expect(FeatureManager.hasReachedDailyLimit(todayRecordsCount: 10_000, isPremium: false) == false)
+    }
+
+    @Test("历史记录不因免费状态截断")
+    func historyIsPreserved() {
+        #expect(FeatureManager.historyDaysLimit(isPremium: false) == nil)
+    }
+
+    @Test("订阅高级功能列表不再包含基础记录")
+    func premiumListFocusesOnAdvancedFeatures() {
+        #expect(!FeatureManager.premiumFeatures().contains(.unlimitedRecords))
+        #expect(FeatureManager.premiumFeatures().contains(.advancedCharts))
+        #expect(FeatureManager.premiumFeatures().contains(.pdfExport))
+    }
+
+    @Test("v3 持久化 schema 可在内存容器中初始化")
+    @MainActor
+    func persistenceSchemaCanInitialize() throws {
+        let container = try PersistenceController.makeInMemoryContainer()
+        let context = container.mainContext
+        context.insert(GlucoseRecord(value: 5.6))
+        try context.save()
+        #expect(try context.fetchCount(FetchDescriptor<GlucoseRecord>()) == 1)
+    }
+
+    @Test("迁移计划保留 V3 到 V4 的版本链")
+    func migrationPlanRetainsLegacyVersion() {
+        #expect(XueTangJiLuMigrationPlan.schemas.count == 2)
+        #expect(SchemaVersionsV3.versionIdentifier == .init(3, 0, 0))
+        #expect(SchemaVersionsV4.versionIdentifier == .init(4, 0, 0))
+        #expect(XueTangJiLuMigrationPlan.stages.count == 1)
+    }
+
+    @Test("V3 饮食记录升级到 V4 后仍可读取")
+    @MainActor
+    func v3StoreMigratesWithoutLosingMealRecord() throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("xuetang-v3-migration-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+
+        let storeURL = directory.appendingPathComponent("legacy.store")
+        let legacySchema = Schema(versionedSchema: SchemaVersionsV3.self)
+        let legacyConfiguration = ModelConfiguration(
+            "XueTangJiLuLegacyV3",
+            schema: legacySchema,
+            url: storeURL,
+            cloudKitDatabase: .none
+        )
+        let legacyContainer = try ModelContainer(
+            for: legacySchema,
+            configurations: legacyConfiguration
+        )
+        let legacyContext = legacyContainer.mainContext
+        let legacyMeal = SchemaVersionsV3.MealRecord()
+        legacyMeal.carbLevelRawValue = CarbLevel.high.rawValue
+        legacyMeal.mealDescription = "迁移测试午餐"
+        legacyContext.insert(legacyMeal)
+        try legacyContext.save()
+
+        let currentSchema = Schema(versionedSchema: SchemaVersionsV4.self)
+        let currentConfiguration = ModelConfiguration(
+            "XueTangJiLuCurrentV4",
+            schema: currentSchema,
+            url: storeURL,
+            cloudKitDatabase: .none
+        )
+        let migratedContainer = try ModelContainer(
+            for: currentSchema,
+            migrationPlan: XueTangJiLuMigrationPlan.self,
+            configurations: currentConfiguration
+        )
+        let meals = try migratedContainer.mainContext.fetch(FetchDescriptor<MealRecord>())
+
+        #expect(meals.count == 1)
+        #expect(meals.first?.mealDescription == "迁移测试午餐")
+        #expect(meals.first?.carbLevel == .high)
+        #expect(meals.first?.photoData == nil)
     }
 }
 

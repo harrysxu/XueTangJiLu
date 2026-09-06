@@ -9,6 +9,7 @@ import Testing
 import Foundation
 @testable import XueTangJiLu
 
+@MainActor
 struct GlucoseRecordTests {
     
     // MARK: - 初始化测试

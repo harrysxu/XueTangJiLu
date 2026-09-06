@@ -41,11 +41,12 @@ struct GlucoseUnitConverter: Sendable {
 
     /// 格式化显示值
     nonisolated static func displayString(mmolLValue: Double, in unit: GlucoseUnit) -> String {
+        let locale = Locale(identifier: "en_US_POSIX")
         switch unit {
         case .mmolL:
-            return String(format: "%.1f", mmolLValue)
+            return String(format: "%.1f", locale: locale, mmolLValue)
         case .mgdL:
-            return String(format: "%.0f", toMgDL(mmolLValue))
+            return String(format: "%.0f", locale: locale, toMgDL(mmolLValue))
         }
     }
 }
