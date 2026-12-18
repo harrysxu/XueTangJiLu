@@ -76,6 +76,19 @@ struct GlucoseWidgetEntry: TimelineEntry {
         return GlucoseUnitConverter.displayString(mmolLValue: value, in: unit)
     }
 
+    // Keep storage, classification and targets in mmol/L. Charts must use the
+    // same unit for samples, axes, scale padding and the reference band.
+    func chartValue(_ mmolL: Double) -> Double {
+        GlucoseUnitConverter.displayValue(mmolLValue: mmolL, in: unit)
+    }
+
+    var trendDomain: ClosedRange<Double> {
+        let values = weekTrend.map(\.1)
+        let low = max((values.min() ?? 2.0) - 1.0, 0)
+        let high = (values.max() ?? 14.0) + 1.0
+        return chartValue(low)...chartValue(high)
+    }
+
     // MARK: - 占位数据
 
     static var placeholder: GlucoseWidgetEntry {
@@ -85,7 +98,7 @@ struct GlucoseWidgetEntry: TimelineEntry {
             latestTime: .now,
             sceneTagLabel: String(localized: "meal.before_breakfast"),
             sceneTagIcon: "sunrise",
-            unitRawValue: GlucoseUnit.mmolL.rawValue,
+            unitRawValue: GlucoseUnit.systemDefault.rawValue,
             tirValue: 78.0,
             weekTrend: [],
             recentRecords: [],

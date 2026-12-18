@@ -62,11 +62,12 @@ enum MedicationType: String, Codable, CaseIterable {
         }
     }
     
-    /// 本地化的单位标签
-    var localizedUnitLabel: String {
+    var localizedUnitLabel: String { unitLabel(for: nil) }
+
+    func unitLabel(for dose: Double?) -> String {
         switch self {
         case .rapidInsulin, .longInsulin, .mixedInsulin:
-            return String(localized: "med.unit_insulin")
+            return dose == 1 ? String(localized: "med.unit_insulin_one") : String(localized: "med.unit_insulin")
         case .oralMedicine, .other:
             return String(localized: "med.unit_mg")
         }
@@ -110,9 +111,9 @@ final class MedicationRecord {
     /// 格式化显示剂量
     var displayDosage: String {
         if dosage == Double(Int(dosage)) {
-            return "\(Int(dosage)) \(medicationType.localizedUnitLabel)"
+            return "\(Int(dosage)) \(medicationType.unitLabel(for: dosage))"
         }
-        return String(format: "%.1f %@", dosage, medicationType.localizedUnitLabel)
+        return String(format: "%.1f %@", locale: .current, dosage, medicationType.unitLabel(for: dosage))
     }
 
     // MARK: - 初始化

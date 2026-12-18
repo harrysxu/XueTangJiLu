@@ -186,7 +186,7 @@ class SubscriptionManager {
         if let type = subscriptionType {
             switch type {
             case .lifetime:
-                summary += " • " + String(localized: "subscription.summary.lifetime")
+                summary = String(localized: "subscription.summary.lifetime")
             case .yearly, .quarterly, .monthly:
                 if let expiry = expiryDate {
                     let formatter = DateFormatter()

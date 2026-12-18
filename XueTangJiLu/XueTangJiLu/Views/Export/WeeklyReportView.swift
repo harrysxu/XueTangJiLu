@@ -1,188 +1,161 @@
-//
-//  WeeklyReportView.swift
-//  XueTangJiLu
-//
-//  Created by AI Assistant on 2026/2/21.
-//
-
 import SwiftUI
 import SwiftData
-import PDFKit
+import CoreTransferable
+import UniformTypeIdentifiers
 
-/// 周报告视图
 struct WeeklyReportView: View {
     @Environment(SubscriptionManager.self) private var subscriptionManager
-    @Query(sort: \GlucoseRecord.timestamp, order: .reverse) private var allRecords: [GlucoseRecord]
-    @Query(sort: \MedicationRecord.timestamp, order: .reverse) private var allMedications: [MedicationRecord]
-    @Query(sort: \MealRecord.timestamp, order: .reverse) private var allMeals: [MealRecord]
-    @Query private var settingsArray: [UserSettings]
-    
-    @State private var selectedWeek: Date = Date.now
-    @State private var pdfData: Data?
-    @State private var showShareSheet = false
-    @State private var showPaywall = false
-    
-    private var settings: UserSettings {
-        settingsArray.first ?? UserSettings()
-    }
-    
-    private var unit: GlucoseUnit {
-        settings.preferredUnit
-    }
-    
-    /// 最近 12 周的选项
-    private var recentWeeks: [Date] {
-        (0..<12).compactMap { weekOffset in
-            Calendar.current.date(byAdding: .weekOfYear, value: -weekOffset, to: Date.now)
-        }
-    }
-    
-    /// 格式化周描述
-    private func weekString(for date: Date) -> String {
-        let calendar = Calendar.current
-        let weekStart = calendar.date(from: calendar.dateComponents([.yearForWeekOfYear, .weekOfYear], from: date))!
-        let weekEnd = calendar.date(byAdding: .day, value: 6, to: weekStart)!
-        
-        let formatter = DateFormatter()
-        formatter.dateFormat = String(localized: "weekly.date_format")
-        
-        let year = calendar.component(.year, from: weekStart)
-        let weekFormatString = String(localized: "weekly.week_format")
-        return String(format: weekFormatString, year, formatter.string(from: weekStart), formatter.string(from: weekEnd))
-    }
-    
+
     var body: some View {
         Group {
-            if !FeatureManager.canAccessFeature(.pdfExport, isPremium: subscriptionManager.isPremiumUser) {
-                // 显示功能锁定视图
-                ScrollView {
-                    VStack {
-                        Spacer()
-                        FeatureLockView(feature: .pdfExport)
-                        Spacer()
-                    }
-                }
-                .navigationTitle(String(localized: "weekly.title"))
-                .navigationBarTitleDisplayMode(.inline)
-                .background(Color.pageBackground)
+            if FeatureManager.canAccessFeature(.pdfExport, isPremium: subscriptionManager.isPremiumUser) {
+                PersonalWeeklyReportView()
             } else {
-                // 原有的PDF视图
-                pdfContentView
+                WeeklyReportLockView()
             }
         }
-    }
-    
-    private var pdfContentView: some View {
-        VStack(spacing: AppConstants.Spacing.lg) {
-            // 周选择
-            weekSelectionSection
-                .padding(.horizontal, AppConstants.Spacing.lg)
-            
-            // PDF 预览
-            if let pdfData {
-                PDFKitView(data: pdfData)
-                    .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.card))
-                    .padding(.horizontal, AppConstants.Spacing.lg)
-            } else {
-                VStack {
-                    Spacer()
-                    ProgressView(String(localized: "weekly.generating"))
-                    Spacer()
-                }
-            }
-            
-            // 分享按钮
-            if pdfData != nil {
-                Button(action: sharePDF) {
-                    Label(String(localized: "weekly.share_button"), systemImage: "square.and.arrow.up")
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: AppConstants.Size.saveButtonHeight)
-                        .background(Color.brandPrimary)
-                        .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.buttonLarge))
-                }
-                .padding(.horizontal, AppConstants.Spacing.lg)
-                .padding(.bottom, AppConstants.Spacing.sm)
-            }
-        }
-        .navigationTitle(String(localized: "weekly.title"))
+        .navigationTitle("weekly.title")
         .navigationBarTitleDisplayMode(.inline)
         .background(Color.pageBackground)
-        .onAppear {
-            generatePDF()
-        }
-        .onChange(of: selectedWeek) {
-            generatePDF()
-        }
-    }
-    
-    // MARK: - 周选择
-    
-    private var weekSelectionSection: some View {
-        VStack(spacing: AppConstants.Spacing.sm) {
-            HStack {
-                Text(String(localized: "weekly.select_week"))
-                    .font(.subheadline.weight(.semibold))
-                Spacer()
-            }
-            
-            Picker(String(localized: "weekly.week_label"), selection: $selectedWeek) {
-                ForEach(recentWeeks, id: \.self) { week in
-                    Text(weekString(for: week)).tag(week)
-                }
-            }
-            .pickerStyle(.menu)
-        }
-        .padding(AppConstants.Spacing.lg)
-        .background(Color.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.card))
-    }
-    
-    // MARK: - 方法
-    
-    private func generatePDF() {
-        let calendar = Calendar.current
-        let weekStart = calendar.date(from: calendar.dateComponents([.yearForWeekOfYear, .weekOfYear], from: selectedWeek))!
-        let weekEnd = calendar.date(byAdding: .day, value: 7, to: weekStart)!
-        
-        let weekRecords = allRecords.filter { $0.timestamp >= weekStart && $0.timestamp < weekEnd }
-        let weekMedications = allMedications.filter { $0.timestamp >= weekStart && $0.timestamp < weekEnd }
-        let weekMeals = allMeals.filter { $0.timestamp >= weekStart && $0.timestamp < weekEnd }
-        
-        pdfData = PDFExportService.generateWeeklyReport(
-            records: weekRecords,
-            medications: weekMedications,
-            meals: weekMeals,
-            settings: settings,
-            weekStart: weekStart,
-            unit: unit
-        )
-    }
-    
-    private func sharePDF() {
-        guard let pdfData else { return }
-        
-        let filenamePrefix = String(localized: "weekly.filename_prefix")
-        let tempURL = FileManager.default.temporaryDirectory
-            .appendingPathComponent("\(filenamePrefix)_\(weekString(for: selectedWeek)).pdf")
-        try? pdfData.write(to: tempURL)
-        
-        let activityVC = UIActivityViewController(
-            activityItems: [tempURL],
-            applicationActivities: nil
-        )
-        
-        if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-           let rootVC = windowScene.windows.first?.rootViewController {
-            rootVC.present(activityVC, animated: true)
-        }
     }
 }
 
-#Preview {
-    NavigationStack {
-        WeeklyReportView()
+private struct WeeklyReportLockView: View {
+    @State private var showingPaywall = false
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: AppConstants.Spacing.md) {
+                Label("weekly.personal.title", systemImage: "lock")
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+                Text("weekly.personal.locked")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                NavigationLink {
+                    SampleWeeklyReportView()
+                } label: {
+                    Label("weekly.sample.open", systemImage: "doc.text.magnifyingglass")
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("weekly.sample.open")
+
+                Button {
+                    showingPaywall = true
+                } label: {
+                    Label("feature.button.unlock", systemImage: "crown")
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.bordered)
+                .accessibilityIdentifier("weekly.upgrade")
+            }
+            .padding(AppConstants.Spacing.lg)
+            .background(Color.cardBackground, in: RoundedRectangle(cornerRadius: AppConstants.CornerRadius.card))
+            .padding(AppConstants.Spacing.lg)
+        }
+        .sheet(isPresented: $showingPaywall) { PaywallView() }
     }
-    .modelContainer(for: [GlucoseRecord.self, UserSettings.self, MedicationRecord.self, MealRecord.self], inMemory: true)
+}
+
+private struct PersonalWeeklyReportView: View {
+    @Query(sort: \GlucoseRecord.timestamp, order: .reverse) private var records: [GlucoseRecord]
+    @Query(sort: \MedicationRecord.timestamp, order: .reverse) private var medications: [MedicationRecord]
+    @Query(sort: \MealRecord.timestamp, order: .reverse) private var meals: [MealRecord]
+    @Query private var settingsArray: [UserSettings]
+
+    @State private var referenceDate = Date.now
+    @State private var selectedWeekIndex = 0
+    @State private var pdfData: Data?
+
+    private var settings: UserSettings { settingsArray.first ?? UserSettings() }
+    private var weeks: [ReportWeek] { ReportWeek.recent(relativeTo: referenceDate) }
+    private var selectedWeek: ReportWeek? { weeks.indices.contains(selectedWeekIndex) ? weeks[selectedWeekIndex] : nil }
+
+    var body: some View {
+        VStack(spacing: AppConstants.Spacing.lg) {
+            if let week = selectedWeek {
+                VStack(alignment: .leading, spacing: AppConstants.Spacing.sm) {
+                    Text("weekly.select_week")
+                        .font(.subheadline.weight(.semibold))
+                        .accessibilityAddTraits(.isHeader)
+                    Picker(selection: $selectedWeekIndex) {
+                        ForEach(Array(weeks.enumerated()), id: \.offset) { index, option in
+                            Text(option.dateLabel()).tag(index)
+                        }
+                    } label: {
+                        Text("weekly.week_label")
+                    }
+                    .pickerStyle(.menu)
+                    .accessibilityIdentifier("weekly.picker")
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(AppConstants.Spacing.lg)
+                .background(Color.cardBackground, in: RoundedRectangle(cornerRadius: AppConstants.CornerRadius.card))
+
+                if let pdfData {
+                    PDFKitView(data: pdfData)
+                        .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.card))
+                        .accessibilityIdentifier("weekly.personal.preview")
+
+                    let pdf = PersonalWeeklyPDF(data: pdfData, basename: "\(String(localized: "weekly.filename_prefix"))_\(week.filenameDate)")
+                    ShareLink(item: pdf, preview: SharePreview(pdf.basename, image: Image(systemName: "doc.text"))) {
+                        Label("weekly.share_button", systemImage: "square.and.arrow.up")
+                            .font(.body.weight(.semibold))
+                            .multilineTextAlignment(.center)
+                            .frame(maxWidth: .infinity, minHeight: AppConstants.Size.saveButtonHeight)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("weekly.personal.share")
+                } else {
+                    ProgressView("weekly.generating")
+                        .frame(maxHeight: .infinity)
+                }
+            } else {
+                ContentUnavailableView("weekly.unavailable", systemImage: "calendar.badge.exclamationmark")
+            }
+        }
+        .padding(.horizontal, AppConstants.Spacing.lg)
+        .padding(.bottom, AppConstants.Spacing.sm)
+        .onAppear(perform: generatePDF)
+        .onChange(of: selectedWeekIndex) { generatePDF() }
+        .onChange(of: settings.preferredUnit) { generatePDF() }
+    }
+
+    private func generatePDF() {
+        guard let selectedWeek else {
+            pdfData = nil
+            return
+        }
+        let settings = settings
+        pdfData = PDFExportService.generateWeeklyReport(
+            records: records,
+            medications: medications,
+            meals: meals,
+            settings: settings,
+            week: selectedWeek,
+            unit: settings.preferredUnit
+        )
+    }
+}
+
+private struct PersonalWeeklyPDF: Transferable, Sendable {
+    let data: Data
+    let basename: String
+
+    static var transferRepresentation: some TransferRepresentation {
+        DataRepresentation(exportedContentType: .pdf) { $0.data }
+            .suggestedFileName { "\($0.basename).pdf" }
+    }
+}
+
+#Preview("Weekly report lock") {
+    NavigationStack {
+        WeeklyReportLockView()
+            .navigationTitle("weekly.title")
+    }
 }

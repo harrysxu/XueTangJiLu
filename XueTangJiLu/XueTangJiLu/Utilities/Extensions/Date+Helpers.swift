@@ -20,7 +20,7 @@ extension Date {
     /// 格式化为 "HH:mm"
     var timeString: String {
         let formatter = DateFormatter()
-        formatter.dateFormat = "HH:mm"
+        formatter.timeStyle = .short
         return formatter.string(from: self)
     }
 
@@ -37,7 +37,7 @@ extension Date {
     var shortDateString: String {
         let formatter = DateFormatter()
         formatter.locale = Locale.current
-        formatter.dateFormat = "MMM d"
+        formatter.setLocalizedDateFormatFromTemplate("MMMd")
         return formatter.string(from: self)
     }
     

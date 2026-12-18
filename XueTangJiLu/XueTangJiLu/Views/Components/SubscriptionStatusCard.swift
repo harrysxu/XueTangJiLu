@@ -10,22 +10,29 @@ import SwiftUI
 /// 订阅状态卡片
 struct SubscriptionStatusCard: View {
     @Environment(SubscriptionManager.self) private var subscriptionManager
+    @Environment(StoreManager.self) private var storeManager
     @State private var showPaywall = false
     
     var body: some View {
-        if subscriptionManager.isPremiumUser {
-            // 付费用户状态卡片
-            premiumStatusCard
-        } else {
-            // 免费用户升级卡片
-            upgradePromptCard
+        Group {
+            if subscriptionManager.isPremiumUser {
+                premiumStatusCard
+            } else {
+                upgradePromptCard
+            }
+        }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView()
         }
     }
     
     // MARK: - Premium Status Card
     
     private var premiumStatusCard: some View {
-        VStack(alignment: .leading, spacing: AppConstants.Spacing.md) {
+        let lifetime = subscriptionManager.subscriptionType == .lifetime
+        // A non-consumable can coexist with an active subscription in StoreKit.
+        let hasSubscription = storeManager.purchasedProductIDs.contains { IAPProduct(rawValue: $0)?.isSubscription == true }
+        return VStack(alignment: .leading, spacing: AppConstants.Spacing.md) {
             HStack {
                 Image(systemName: "crown.fill")
                     .font(.title2)
@@ -42,7 +49,8 @@ struct SubscriptionStatusCard: View {
                         .font(.headline)
                         .accessibilityIdentifier("subscription.premium")
                     
-                    Text(subscriptionManager.statusDescription)
+                    Text(subscriptionManager.getSubscriptionSummary())
+                        .accessibilityIdentifier("subscription.summary")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -50,18 +58,25 @@ struct SubscriptionStatusCard: View {
                 Spacer()
             }
             
-            // 订阅信息摘要
-            Text(subscriptionManager.getSubscriptionSummary())
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            
-            // 管理订阅按钮
-            Button {
-                openSubscriptionManagement()
-            } label: {
-                Text(String(localized: "subscription.button.manage"))
-                    .font(.subheadline)
-                    .foregroundStyle(.brandPrimary)
+            if lifetime {
+                Text(hasSubscription
+                     ? String(localized: "subscription.summary.separate_subscription")
+                     : String(localized: "subscription.button.one_time_info"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("subscription.lifetime.info")
+            }
+
+            if !lifetime || hasSubscription {
+                Button {
+                    openSubscriptionManagement()
+                } label: {
+                    Text(String(localized: "subscription.button.manage"))
+                        .font(.subheadline)
+                        .foregroundStyle(.brandPrimary)
+                }
+                .accessibilityIdentifier("subscription.manage")
             }
         }
         .padding(AppConstants.Spacing.lg)
@@ -144,9 +159,6 @@ struct SubscriptionStatusCard: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("subscription.upgrade")
-        .sheet(isPresented: $showPaywall) {
-            PaywallView()
-        }
     }
     
     // MARK: - Actions
@@ -252,6 +264,7 @@ struct LimitationBanner: View {
 #Preview("Status Card - Premium") {
     VStack(spacing: 20) {
         SubscriptionStatusCard()
+            .environment(StoreManager())
             .environment(SubscriptionManager())
         
         SubscriptionBadge()
@@ -266,6 +279,7 @@ struct LimitationBanner: View {
     
     VStack(spacing: 20) {
         SubscriptionStatusCard()
+            .environment(StoreManager())
             .environment(manager)
         
         LimitationBanner(limitationType: .dailyRecords(remaining: 2, total: 5))

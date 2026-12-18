@@ -456,7 +456,7 @@ struct DashboardView: View {
         }
         
         let tempURL = FileManager.default.temporaryDirectory
-            .appendingPathComponent("今日血糖摘要_\(Date.now.shortDateString).png")
+            .appendingPathComponent("\(String(localized: "daily.today_glucose"))_\(Date.now.formatted(.iso8601.year().month().day())).png")
         
         if let pngData = image.pngData() {
             try? pngData.write(to: tempURL)

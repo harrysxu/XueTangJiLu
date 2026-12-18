@@ -10,6 +10,12 @@ import Foundation
 /// 血糖关键指标计算器
 struct GlucoseCalculator {
 
+    /// Keep the strict threshold in mmol/L. Subtracting two decimal readings
+    /// can produce 3.000000000000001 for a change of exactly 3.0.
+    static func exceedsMealRiseThreshold(_ change: Double) -> Bool {
+        change > 3.0 + 1e-9
+    }
+
     /// 计算预估平均血糖 (eAG)
     /// 公式：eAG (mmol/L) = 所有记录的算术平均值
     static func estimatedAverageGlucose(records: [GlucoseRecord]) -> Double? {
@@ -26,7 +32,7 @@ struct GlucoseCalculator {
         return (eAGmgdL + 46.7) / 28.7
     }
 
-    /// 计算达标时间比率 (Time in Range, TIR)
+    /// 按记录条数计算达标百分比，未按测量间隔加权。
     /// 达标范围默认 3.9 - 10.0 mmol/L（可自定义）
     static func timeInRange(
         records: [GlucoseRecord],
@@ -59,9 +65,9 @@ struct GlucoseCalculator {
         return (sd / avg) * 100.0
     }
 
-    // MARK: - TAR / TBR（Time Above/Below Range）
+    // MARK: - 高于和低于目标范围的记录占比
 
-    /// 计算高于目标范围的时间占比 (TAR%)
+    /// 计算高于目标范围的记录占比
     static func timeAboveRange(
         records: [GlucoseRecord],
         high: Double = 10.0
@@ -71,7 +77,7 @@ struct GlucoseCalculator {
         return Double(above.count) / Double(records.count) * 100.0
     }
 
-    /// 计算低于目标范围的时间占比 (TBR%)
+    /// 计算低于目标范围的记录占比
     static func timeBelowRange(
         records: [GlucoseRecord],
         low: Double = 3.9
@@ -83,7 +89,7 @@ struct GlucoseCalculator {
 
     // MARK: - 上下文感知达标率（逐条按场景阈值评判）
 
-    /// 逐条按场景阈值计算达标率 (Contextual TIR)
+    /// 逐条按场景阈值计算记录达标率
     /// 每条记录根据其 sceneTagId 查找对应的阈值范围独立判断
     static func contextualTimeInRange(
         records: [GlucoseRecord],
@@ -97,7 +103,7 @@ struct GlucoseCalculator {
         return Double(inRange.count) / Double(records.count) * 100.0
     }
 
-    /// 逐条按场景阈值计算高于目标占比 (Contextual TAR)
+    /// 逐条按场景阈值计算高于目标范围的记录占比
     static func contextualTimeAboveRange(
         records: [GlucoseRecord],
         settings: UserSettings
@@ -110,7 +116,7 @@ struct GlucoseCalculator {
         return Double(above.count) / Double(records.count) * 100.0
     }
 
-    /// 逐条按场景阈值计算低于目标占比 (Contextual TBR)
+    /// 逐条按场景阈值计算低于目标范围的记录占比
     static func contextualTimeBelowRange(
         records: [GlucoseRecord],
         settings: UserSettings
@@ -125,36 +131,25 @@ struct GlucoseCalculator {
     
     // MARK: - 连续记录天数计算
     
-    /// 计算连续记录天数（用于激励功能）
-    /// 从今天开始往前计算连续有记录的天数
-    /// - Parameter records: 所有血糖记录
-    /// - Returns: 连续记录天数，0 表示今天还没有记录
-    static func consecutiveDays(records: [GlucoseRecord]) -> Int {
-        guard !records.isEmpty else { return 0 }
-        
-        let calendar = Calendar.current
-        
-        // 获取所有有记录的日期（去重）
-        let recordDates = records
-            .map { calendar.startOfDay(for: $0.timestamp) }
-            .reduce(into: Set<Date>()) { $0.insert($1) }
-        
-        // 从今天开始往前检查
+    /// Count local calendar days with readings, including today when present.
+    static func recordingDays(
+        records: [GlucoseRecord], asOf now: Date = .now, calendar: Calendar = .current
+    ) -> (total: Int, streak: Int) {
+        let dates = Set(records.lazy.map { calendar.startOfDay(for: $0.timestamp) })
+        var day = calendar.startOfDay(for: now)
         var streak = 0
-        var checkDate = calendar.startOfDay(for: Date())
-        
-        while recordDates.contains(checkDate) {
+        while dates.contains(day) {
             streak += 1
-            // 检查前一天
-            guard let previousDay = calendar.date(byAdding: .day, value: -1, to: checkDate) else {
-                break
-            }
-            checkDate = previousDay
+            guard let previous = calendar.date(byAdding: .day, value: -1, to: day) else { break }
+            day = calendar.startOfDay(for: previous)
         }
-        
-        return streak
+        return (dates.count, streak)
     }
-    
+
+    static func consecutiveDays(records: [GlucoseRecord]) -> Int {
+        recordingDays(records: records).streak
+    }
+
     /// 获取连续天数的激励文字
     /// - Parameter days: 连续天数
     /// - Returns: 激励文字，nil 表示无需显示

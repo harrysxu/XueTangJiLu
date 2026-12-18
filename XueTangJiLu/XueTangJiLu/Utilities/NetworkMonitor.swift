@@ -29,13 +29,13 @@ final class NetworkMonitor {
     /// 网络类型描述
     var connectionType: String {
         if !isConnected {
-            return "离线"
+            return String(localized: "sync.offline")
         } else if isUsingWiFi {
             return "WiFi"
         } else if isUsingCellular {
-            return "蜂窝网络"
+            return String(localized: "network.cellular")
         } else {
-            return "其他"
+            return String(localized: "meal.other")
         }
     }
     

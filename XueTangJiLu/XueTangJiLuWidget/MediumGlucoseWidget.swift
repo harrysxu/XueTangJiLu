@@ -82,7 +82,7 @@ struct MediumGlucoseWidgetView: View {
                 ForEach(entry.weekTrend, id: \.0) { dataPoint in
                     LineMark(
                         x: .value(String(localized: "widget.chart_date_label"), dataPoint.0),
-                        y: .value(String(localized: "widget.chart_glucose_label"), dataPoint.1)
+                        y: .value(String(localized: "widget.chart_glucose_label"), entry.chartValue(dataPoint.1))
                     )
                     .interpolationMethod(.catmullRom)
                     .foregroundStyle(Color.accentColor)
@@ -91,15 +91,8 @@ struct MediumGlucoseWidgetView: View {
             }
             .chartXAxis(.hidden)
             .chartYAxis(.hidden)
-            .chartYScale(domain: yDomain)
+            .chartYScale(domain: entry.trendDomain)
         }
-    }
-
-    private var yDomain: ClosedRange<Double> {
-        let values = entry.weekTrend.map(\.1)
-        let minVal = max((values.min() ?? 2.0) - 1.0, 0)
-        let maxVal = (values.max() ?? 14.0) + 1.0
-        return minVal...maxVal
     }
 
     private var valueColor: Color {

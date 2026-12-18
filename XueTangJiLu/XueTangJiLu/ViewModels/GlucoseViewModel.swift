@@ -48,7 +48,7 @@ final class GlucoseViewModel {
 
     /// 当前输入的数值
     var inputValue: Double? {
-        Double(inputText)
+        DecimalEntry.value(inputText)
     }
 
     /// 当前输入值的血糖等级（通用固定阈值）
@@ -65,41 +65,21 @@ final class GlucoseViewModel {
 
     /// 保存按钮是否可用
     func isSaveEnabled(unit: GlucoseUnit) -> Bool {
-        guard let value = inputValue else { return false }
+        guard let value = DecimalEntry.value(inputText, places: unit.maxDecimalPlaces) else { return false }
         return value >= unit.minValue && value <= unit.maxValue
     }
 
     /// 获取内部存储的 mmol/L 值
     func normalizedValue(unit: GlucoseUnit) -> Double? {
-        guard let value = inputValue else { return nil }
+        guard let value = DecimalEntry.value(inputText, places: unit.maxDecimalPlaces) else { return nil }
         return GlucoseUnitConverter.normalize(value: value, preferredUnit: unit)
     }
 
     // MARK: - 系统键盘输入校验
 
     func validateInput(_ newValue: String, unit: GlucoseUnit) {
-        var cleaned = newValue.filter { $0.isNumber || $0 == "." }
-
-        if unit.maxDecimalPlaces == 0 {
-            cleaned = cleaned.filter { $0 != "." }
-        }
-
-        let dots = cleaned.filter { $0 == "." }
-        if dots.count > 1, let firstDot = cleaned.firstIndex(of: ".") {
-            let afterDot = cleaned[cleaned.index(after: firstDot)...].filter { $0 != "." }
-            cleaned = String(cleaned[...firstDot]) + afterDot
-        }
-
-        if let dotIndex = cleaned.firstIndex(of: ".") {
-            let decimalPart = cleaned[cleaned.index(after: dotIndex)...]
-            if decimalPart.count > unit.maxDecimalPlaces {
-                cleaned = String(cleaned[...dotIndex]) + String(decimalPart.prefix(unit.maxDecimalPlaces))
-            }
-        }
-
-        if cleaned != inputText {
-            inputText = cleaned
-        }
+        let localized = DecimalEntry.localized(newValue)
+        if localized != inputText { inputText = localized }
     }
 
     // MARK: - 键盘输入处理（保留供测试使用）
@@ -118,7 +98,7 @@ final class GlucoseViewModel {
     private func handleDigit(_ num: Int, unit: GlucoseUnit) {
         let newText = inputText + "\(num)"
 
-        if let dotIndex = newText.firstIndex(of: ".") {
+        if let dotIndex = newText.firstIndex(where: { $0 == "." || $0 == "," }) {
             let decimalPlaces = newText.distance(from: newText.index(after: dotIndex), to: newText.endIndex)
             if decimalPlaces > unit.maxDecimalPlaces {
                 return
@@ -134,12 +114,12 @@ final class GlucoseViewModel {
 
     private func handleDecimal(unit: GlucoseUnit) {
         guard unit.maxDecimalPlaces > 0 else { return }
-        guard !inputText.contains(".") else { return }
+        guard !inputText.contains(DecimalEntry.separator) else { return }
 
         if inputText.isEmpty {
-            inputText = "0."
+            inputText = "0" + DecimalEntry.separator
         } else {
-            inputText += "."
+            inputText += DecimalEntry.separator
         }
     }
 
@@ -156,7 +136,7 @@ final class GlucoseViewModel {
         healthKitManager: HealthKitManager?,
         healthKitEnabled: Bool
     ) async {
-        guard let mmolLValue = normalizedValue(unit: unit) else { return }
+        guard isSaveEnabled(unit: unit), let mmolLValue = normalizedValue(unit: unit) else { return }
 
         isSaving = true
         defer { isSaving = false }

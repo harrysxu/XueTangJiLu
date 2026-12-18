@@ -104,6 +104,20 @@ class StoreManager {
         isLoading = false
     }
     
+    // Normalize only documented cancellation signals. Other errors must still
+    // reach the purchase UI so an actual failure is visible to the customer.
+    static func purchaseResult(
+        _ operation: () async throws -> Product.PurchaseResult
+    ) async throws -> Product.PurchaseResult {
+        do {
+            return try await operation()
+        } catch StoreKitError.userCancelled {
+            return .userCancelled
+        } catch let error as SKError where error.code == .paymentCancelled {
+            return .userCancelled
+        }
+    }
+
     /// 购买产品
     func purchase(_ product: Product) async throws -> Bool {
         isPurchasing = true
@@ -114,7 +128,7 @@ class StoreManager {
         }
         
         do {
-            let result = try await product.purchase()
+            let result = try await Self.purchaseResult { try await product.purchase() }
             
             switch result {
             case .success(let verification):

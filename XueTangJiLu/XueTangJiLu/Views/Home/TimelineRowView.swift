@@ -24,7 +24,7 @@ struct TimelineRowView: View {
         if let settings {
             return settings.displayName(for: record.sceneTagId)
         }
-        return MealContext(rawValue: record.sceneTagId)?.defaultDisplayName ?? "其他"
+        return MealContext(rawValue: record.sceneTagId)?.localizedDisplayName ?? String(localized: "meal.other")
     }
 
     private var contextIconName: String {
@@ -72,9 +72,9 @@ struct TimelineRowView: View {
         .padding(.horizontal, AppConstants.Spacing.lg)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(
-            "\(record.timestamp.timeString) \(contextDisplayName) 血糖 \(record.displayValue(in: unit)) \(unit.rawValue) \(level.description)"
+            "\(record.timestamp.timeString) \(contextDisplayName) \(String(localized: "common.glucose")) \(record.displayValue(in: unit)) \(unit.rawValue) \(level.localizedDescription)"
         )
-        .accessibilityHint("轻点可编辑，右划可删除")
+        .accessibilityHint("record.edit_hint")
     }
 }
 

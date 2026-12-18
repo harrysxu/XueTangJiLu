@@ -73,8 +73,8 @@ struct TrendLineChart: View {
                 Chart {
                     // 目标范围背景带
                     RectangleMark(
-                        yStart: .value("Low", displayedTargetLow),
-                        yEnd: .value("High", displayedTargetHigh)
+                        yStart: .value(String(localized: "level.low"), displayedTargetLow),
+                        yEnd: .value(String(localized: "level.high"), displayedTargetHigh)
                     )
                     .foregroundStyle(Color.glucoseNormal.opacity(0.1))
 
@@ -158,10 +158,7 @@ struct TrendLineChart: View {
     // MARK: - 辅助方法
 
     private func displayValue(_ mmolL: Double) -> Double {
-        switch unit {
-        case .mmolL: return mmolL
-        case .mgdL:  return GlucoseUnitConverter.toMgDL(mmolL)
-        }
+        GlucoseUnitConverter.displayValue(mmolLValue: mmolL, in: unit)
     }
 
     private func findClosestPoint(to date: Date) -> ChartDataPoint? {
@@ -191,7 +188,7 @@ struct TrendLineChart: View {
         let maxVal = GlucoseUnitConverter.displayString(mmolLValue: values.max() ?? 0, in: unit)
         let minVal = GlucoseUnitConverter.displayString(mmolLValue: values.min() ?? 0, in: unit)
         let avgVal = GlucoseUnitConverter.displayString(mmolLValue: values.reduce(0, +) / Double(values.count), in: unit)
-        return String(localized: "chart.trend_summary", defaultValue: "血糖趋势图，共\(dataPoints.count)个数据点，最高\(maxVal)，最低\(minVal)，平均\(avgVal)（\(unit.rawValue)）")
+        return String(format: String(localized: "chart.trend_summary"), dataPoints.count, maxVal, minVal, avgVal, unit.rawValue)
     }
 }
 

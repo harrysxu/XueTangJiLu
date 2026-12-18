@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "血糖記録";
+"NSCameraUsageDescription" = "食事の記録に写真を添付するためにカメラを使用します。";
+"NSHealthShareUsageDescription" = "許可すると、ヘルスケアの血糖値を読み取り、保存前に重複がないか確認します。";
+"NSHealthUpdateUsageDescription" = "許可すると、新しく手入力した血糖値をヘルスケアに保存し、他の健康データと一緒に確認できます。";

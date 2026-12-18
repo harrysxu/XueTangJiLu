@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Blutzucker";
+"NSCameraUsageDescription" = "Die Kamera wird für Fotos deiner Mahlzeiten im Tagebuch verwendet.";
+"NSHealthShareUsageDescription" = "Mit deiner Erlaubnis liest die App Blutzuckerwerte aus Apple Health, um vor dem Speichern doppelte Einträge zu erkennen.";
+"NSHealthUpdateUsageDescription" = "Mit deiner Erlaubnis speichert die App neu eingetragene Blutzuckerwerte in Apple Health. Dort kannst du sie zusammen mit deinen anderen Gesundheitsdaten ansehen.";

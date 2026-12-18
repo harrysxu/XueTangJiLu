@@ -5,25 +5,26 @@
 "widget.no_data" = "No Data";
 "widget.7day_trend" = "7-Day Trend";
 "widget.data_insufficient" = "Insufficient Data";
-"widget.tir_label" = "Time in Range";
+"widget.tir_label" = "Readings in Range";
 "recent.records" = "Recent Records";
 "meal.other" = "Other";
-"today.tir" = "Time in Range";
+"today.tir" = "Readings in Range";
 "statistics.average" = "Average Glucose";
 "statistics.minmax" = "High / Low";
 "level.low" = "Low";
 "level.high" = "High";
 
+"widget.in_range.short" = "In Range";
+
 /* Widget Configuration */
 "widget.glucose_home.name" = "Blood Glucose";
 "widget.glucose_home.description" = "Display latest glucose reading, trend, and records";
-"widget.lockscreen.name" = "TIR";
-"widget.lockscreen.description" = "Display Time in Range on lock screen";
+"widget.lockscreen.name" = "Readings in Range";
+"widget.lockscreen.description" = "Show the percentage of readings in range over the past 7 days.";
 
 /* Extra Large Widget */
 "widget.latest_glucose_title" = "Latest Glucose";
-"widget.tir_title" = "TIR";
-"widget.glucose_range" = "3.9 ~ 10.0 mmol/L";
+"widget.tir_title" = "Readings in Range";
 "widget.7day_measurement" = "%d measurements in 7 days";
 "widget.7day_stats" = "7-Day Stats";
 "widget.average_label" = "Average";
@@ -38,3 +39,19 @@
 "widget.chart_date_label" = "Date";
 "widget.chart_glucose_label" = "Glucose";
 "widget.placeholder_dash" = "--";
+
+"note.exercise" = "After Exercise";
+"note.stress" = "Stressed";
+"note.sick" = "Sick";
+"note.travel" = "Traveling";
+"note.snack" = "Snack";
+"note.alcohol" = "Alcohol";
+
+"meal.before_breakfast" = "Before Breakfast";
+"meal.after_breakfast" = "After Breakfast";
+"meal.before_lunch" = "Before Lunch";
+"meal.after_lunch" = "After Lunch";
+"meal.before_dinner" = "Before Dinner";
+"meal.after_dinner" = "After Dinner";
+"meal.fasting" = "Fasting";
+"meal.bedtime" = "Bedtime";

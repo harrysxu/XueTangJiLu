@@ -224,7 +224,10 @@ struct HomeView: View {
 
     private var latestAccessibilityLabel: String {
         guard let latest = latestRecord else { return String(localized: "home.no_records_a11y") }
-        return String(localized: "home.latest_a11y \(latest.displayValue(in: unit)) \(unit.rawValue) \(latest.glucoseLevel(with: settings).description) \(settings.displayName(for: latest.sceneTagId))")
+        return String(format: String(localized: "home.latest_a11y"),
+                      latest.displayValue(in: unit), unit.rawValue,
+                      latest.glucoseLevel(with: settings).localizedDescription,
+                      settings.displayName(for: latest.sceneTagId))
     }
 
     // MARK: - 今日概要
@@ -253,7 +256,7 @@ struct HomeView: View {
                 StatCardView(
                     title: String(localized: "home.stat.tir"),
                     value: todayTIR,
-                    subtitle: "TIR"
+                    subtitle: String(localized: "statistics.record_basis")
                 )
             }
             .padding(.horizontal, AppConstants.Spacing.lg)

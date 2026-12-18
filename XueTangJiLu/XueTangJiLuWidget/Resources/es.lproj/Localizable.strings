@@ -1,0 +1,60 @@
+"app.name" = "Asistente de glucosa";
+
+"latest.glucose" = "Última medición";
+
+"empty.no_records" = "Aún no hay registros";
+
+"widget.no_data" = "Sin datos";
+"widget.7day_trend" = "Tendencia de 7 días";
+"widget.data_insufficient" = "Faltan datos";
+"widget.tir_label" = "En rango";
+
+"recent.records" = "Registros recientes";
+
+"meal.other" = "Otro";
+
+"today.tir" = "En rango";
+
+"statistics.average" = "Glucosa media";
+"statistics.minmax" = "Máx. / Mín.";
+
+"level.low" = "Baja";
+"level.high" = "Alta";
+
+"widget.in_range.short" = "En rango";
+"widget.glucose_home.name" = "Glucosa";
+"widget.glucose_home.description" = "Muestra la última medición, la tendencia y los registros";
+"widget.lockscreen.name" = "Mediciones en rango";
+"widget.lockscreen.description" = "Porcentaje de las mediciones de los últimos 7 días que están dentro del rango objetivo.";
+"widget.latest_glucose_title" = "Última medición";
+"widget.tir_title" = "En rango";
+"widget.7day_measurement" = "Mediciones en 7 días: %d";
+"widget.7day_stats" = "Estadísticas de 7 días";
+"widget.average_label" = "Media";
+"widget.min_label" = "Mín.";
+"widget.max_label" = "Máx.";
+"widget.7day_trend_title" = "Tendencia de 7 días";
+"widget.insufficient_trend" = "Faltan datos";
+"widget.recent_records_title" = "Registros recientes";
+"widget.no_records_widget" = "Sin registros";
+"widget.chart_low_label" = "Baja";
+"widget.chart_high_label" = "Alta";
+"widget.chart_date_label" = "Fecha";
+"widget.chart_glucose_label" = "Glucosa";
+"widget.placeholder_dash" = "--";
+
+"note.exercise" = "Tras el ejercicio";
+"note.stress" = "Estrés";
+"note.sick" = "Enfermedad";
+"note.travel" = "Viaje";
+"note.snack" = "Tentempié";
+"note.alcohol" = "Alcohol";
+
+"meal.before_breakfast" = "Antes del desayuno";
+"meal.after_breakfast" = "Después del desayuno";
+"meal.before_lunch" = "Antes del almuerzo";
+"meal.after_lunch" = "Después del almuerzo";
+"meal.before_dinner" = "Antes de cenar";
+"meal.after_dinner" = "Después de cenar";
+"meal.fasting" = "En ayunas";
+"meal.bedtime" = "Antes de dormir";

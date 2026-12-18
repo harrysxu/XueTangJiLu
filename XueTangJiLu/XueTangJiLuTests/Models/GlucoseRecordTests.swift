@@ -56,7 +56,7 @@ struct GlucoseRecordTests {
         let record = GlucoseRecord(value: 5.567)
         
         let display = record.displayValue(in: .mmolL)
-        #expect(display == "5.6")
+        #expect(display == TestDataFactory.expectedDecimal("5.6"))
     }
     
     @Test("显示值格式化 - mg/dL")
@@ -136,10 +136,10 @@ struct GlucoseRecordTests {
         let earlier = Date.now.addingTimeInterval(-100)
         let later = Date.now
         
-        var record1 = GlucoseRecord(value: 5.6)
+        let record1 = GlucoseRecord(value: 5.6)
         record1.createdAt = earlier
         
-        var record2 = GlucoseRecord(value: 5.6)
+        let record2 = GlucoseRecord(value: 5.6)
         record2.createdAt = later
         
         let resolved = GlucoseRecord.resolveConflict(between: record1, and: record2)

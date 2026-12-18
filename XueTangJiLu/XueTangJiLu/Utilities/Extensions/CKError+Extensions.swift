@@ -14,43 +14,43 @@ extension CKError {
     var userFriendlyMessage: String {
         switch self.code {
         case .notAuthenticated:
-            return "请在系统设置中登录 iCloud"
+            return String(localized: "sync.error.not_signed_in")
             
         case .networkUnavailable, .networkFailure:
-            return "网络连接失败，请检查网络设置"
+            return String(localized: "sync.error.network")
             
         case .quotaExceeded:
-            return "iCloud 存储空间不足，请清理空间或升级容量"
+            return String(localized: "sync.error.quota_exceeded")
             
         case .limitExceeded:
-            return "操作超出限制，请稍后重试"
+            return String(localized: "sync.error.default.step1")
             
         case .serverResponseLost, .serviceUnavailable:
-            return "iCloud 服务暂时不可用，请稍后重试"
+            return String(localized: "sync.temporarily_unavailable")
             
         case .requestRateLimited:
-            return "操作过于频繁，请稍后重试"
+            return String(localized: "sync.error.default.step1")
             
         case .partialFailure:
-            return "部分数据同步失败"
+            return String(localized: "sync.error.partial")
             
         case .incompatibleVersion:
-            return "数据版本不兼容，请更新应用"
+            return String(localized: "sync.error.version")
             
         case .constraintViolation:
-            return "数据冲突，已自动处理"
+            return String(localized: "sync.error.conflict")
             
         case .permissionFailure:
-            return "缺少必要的 iCloud 权限"
+            return String(localized: "sync.error.permission")
             
         case .zoneNotFound:
-            return "同步区域未找到，正在重新初始化"
+            return String(localized: "sync.error.zone")
             
         case .serverRecordChanged:
-            return "数据已在其他设备更新"
+            return String(localized: "sync.error.changed")
             
         default:
-            return "同步时发生错误: \(self.localizedDescription)"
+            return String(format: String(localized: "sync.status.failed_detail"), self.localizedDescription)
         }
     }
     

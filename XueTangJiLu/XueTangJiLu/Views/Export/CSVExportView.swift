@@ -58,6 +58,7 @@ struct CSVExportView: View {
                     VStack {
                         Spacer()
                         FeatureLockView(feature: .csvExport)
+                            .accessibilityIdentifier("csv.locked")
                         Spacer()
                     }
                 }
@@ -128,12 +129,7 @@ struct CSVExportView: View {
                 Spacer()
             }
             
-            Picker(String(localized: "csv.record_type_label"), selection: $settingsVM.exportRecordType) {
-                ForEach(ExportRecordType.allCases) { type in
-                    Text(type.localizedName).tag(type)
-                }
-            }
-            .pickerStyle(.segmented)
+            ExportRecordTypePicker(title: String(localized: "csv.record_type_label"), selection: $settingsVM.exportRecordType)
         }
         .padding(AppConstants.Spacing.lg)
         .background(Color.cardBackground)
@@ -187,11 +183,14 @@ struct CSVExportView: View {
                 .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.buttonLarge))
         }
         .disabled(filteredCount == 0)
+        .accessibilityIdentifier("csv.personal.export")
     }
     
     // MARK: - 方法
     
     private func exportCSV() {
+        guard FeatureManager.canAccessFeature(.csvExport, isPremium: subscriptionManager.isPremiumUser),
+              filteredCount > 0 else { return }
         let csv = settingsVM.generateCSV(
             records: allRecords, 
             unit: unit, 
@@ -203,7 +202,7 @@ struct CSVExportView: View {
         
         let filenamePrefix = String(localized: "csv.filename_prefix")
         let tempURL = FileManager.default.temporaryDirectory
-            .appendingPathComponent("\(filenamePrefix)_\(settingsVM.exportDateRange).csv")
+            .appendingPathComponent("\(filenamePrefix)_\(settingsVM.exportDateRange.replacingOccurrences(of: "/", with: "-")).csv")
         try? data.write(to: tempURL)
         
         let activityVC = UIActivityViewController(

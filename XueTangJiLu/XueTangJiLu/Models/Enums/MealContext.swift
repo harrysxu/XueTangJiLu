@@ -92,18 +92,22 @@ enum MealContext: String, Codable, CaseIterable, Identifiable {
     }
     
     /// 本地化的显示名称
-    nonisolated var localizedDisplayName: String {
+    nonisolated var localizationKey: String {
         switch self {
-        case .beforeBreakfast: return String(localized: "meal.before_breakfast")
-        case .afterBreakfast:  return String(localized: "meal.after_breakfast")
-        case .beforeLunch:     return String(localized: "meal.before_lunch")
-        case .afterLunch:      return String(localized: "meal.after_lunch")
-        case .beforeDinner:    return String(localized: "meal.before_dinner")
-        case .afterDinner:     return String(localized: "meal.after_dinner")
-        case .fasting:         return String(localized: "meal.fasting")
-        case .bedtime:         return String(localized: "meal.bedtime")
-        case .other:           return String(localized: "meal.other")
+        case .beforeBreakfast: return "meal.before_breakfast"
+        case .afterBreakfast:  return "meal.after_breakfast"
+        case .beforeLunch:     return "meal.before_lunch"
+        case .afterLunch:      return "meal.after_lunch"
+        case .beforeDinner:    return "meal.before_dinner"
+        case .afterDinner:     return "meal.after_dinner"
+        case .fasting:         return "meal.fasting"
+        case .bedtime:         return "meal.bedtime"
+        case .other:           return "meal.other"
         }
+    }
+
+    nonisolated var localizedDisplayName: String {
+        NSLocalizedString(localizationKey, comment: "")
     }
 
     /// SF Symbol 图标名

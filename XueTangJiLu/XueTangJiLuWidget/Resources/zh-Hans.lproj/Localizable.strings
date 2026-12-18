@@ -5,25 +5,26 @@
 "widget.no_data" = "暂无数据";
 "widget.7day_trend" = "7日趋势";
 "widget.data_insufficient" = "数据不足";
-"widget.tir_label" = "达标率";
+"widget.tir_label" = "记录达标率";
 "recent.records" = "最近记录";
 "meal.other" = "其他";
-"today.tir" = "达标率";
+"today.tir" = "记录达标率";
 "statistics.average" = "平均血糖";
 "statistics.minmax" = "最高 / 最低";
 "level.low" = "偏低";
 "level.high" = "偏高";
 
+"widget.in_range.short" = "达标";
+
 /* Widget Configuration */
 "widget.glucose_home.name" = "控糖助手";
 "widget.glucose_home.description" = "显示最新血糖读数、趋势和记录";
-"widget.lockscreen.name" = "达标率";
-"widget.lockscreen.description" = "在锁屏显示血糖达标率 (TIR)";
+"widget.lockscreen.name" = "记录达标率";
+"widget.lockscreen.description" = "在锁屏显示近 7 天记录中落在设定范围内的比例";
 
 /* Extra Large Widget */
 "widget.latest_glucose_title" = "最新血糖";
-"widget.tir_title" = "达标率 (TIR)";
-"widget.glucose_range" = "3.9 ~ 10.0 mmol/L";
+"widget.tir_title" = "记录达标率";
 "widget.7day_measurement" = "7 日内 %d 次测量";
 "widget.7day_stats" = "7 日统计";
 "widget.average_label" = "平均";
@@ -38,3 +39,19 @@
 "widget.chart_date_label" = "日期";
 "widget.chart_glucose_label" = "血糖";
 "widget.placeholder_dash" = "--";
+
+"note.exercise" = "运动后";
+"note.stress" = "压力大";
+"note.sick" = "生病";
+"note.travel" = "旅行";
+"note.snack" = "加餐";
+"note.alcohol" = "饮酒";
+
+"meal.before_breakfast" = "早餐前";
+"meal.after_breakfast" = "早餐后";
+"meal.before_lunch" = "午餐前";
+"meal.after_lunch" = "午餐后";
+"meal.before_dinner" = "晚餐前";
+"meal.after_dinner" = "晚餐后";
+"meal.fasting" = "空腹";
+"meal.bedtime" = "睡前";

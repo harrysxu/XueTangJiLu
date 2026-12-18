@@ -36,15 +36,25 @@ struct OnboardingView: View {
 
             // 步骤内容
             TabView(selection: $viewModel.currentStep) {
-                welcomeStep.tag(0)
-                unitSelectionStep.tag(1)
-                educationStep.tag(2)
-                healthKitStep.tag(3)
+                page(welcomeStep).tag(0)
+                page(unitSelectionStep).tag(1)
+                page(educationStep).tag(2)
+                page(healthKitStep).tag(3)
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
             .animation(.smooth, value: viewModel.currentStep)
 
             Spacer()
+        }
+    }
+
+    // Smaller screens and longer translations can exceed a single page.
+    private func page<Content: View>(_ content: Content) -> some View {
+        GeometryReader { geometry in
+            ScrollView {
+                content.frame(maxWidth: .infinity, minHeight: geometry.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
         }
     }
 
@@ -67,6 +77,8 @@ struct OnboardingView: View {
                     .font(.body)
                     .foregroundStyle(.secondary)
             }
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, AppConstants.Spacing.lg)
 
             Text(String(localized: "onboarding.disclaimer"))
                 .font(.caption)
@@ -97,6 +109,8 @@ struct OnboardingView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, AppConstants.Spacing.lg)
 
             VStack(spacing: AppConstants.Spacing.md) {
                 unitCard(unit: .mmolL, subtitle: String(localized: "onboarding.unit.mmol_region"))
@@ -131,6 +145,8 @@ struct OnboardingView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, AppConstants.Spacing.lg)
 
             VStack(alignment: .leading, spacing: AppConstants.Spacing.lg) {
                 educationItem(
@@ -195,6 +211,8 @@ struct OnboardingView: View {
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, AppConstants.Spacing.lg)
 
             VStack(alignment: .leading, spacing: AppConstants.Spacing.md) {
                 benefitRow(icon: "checkmark.shield", text: String(localized: "onboarding.health.benefit1"))
@@ -239,12 +257,12 @@ struct OnboardingView: View {
                 .font(.body.weight(.semibold))
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
-                .frame(height: AppConstants.Size.saveButtonHeight)
+                .frame(minHeight: AppConstants.Size.saveButtonHeight)
                 .background(Color.brandPrimary)
                 .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.buttonLarge))
         }
         .padding(.horizontal, AppConstants.Spacing.xxl)
-        .padding(.bottom, title == "连接 Health" ? 0 : AppConstants.Spacing.section)
+        .padding(.bottom, title == String(localized: "onboarding.health.connect") ? 0 : AppConstants.Spacing.section)
     }
 
     private func unitCard(unit: GlucoseUnit, subtitle: String) -> some View {
@@ -273,6 +291,8 @@ struct OnboardingView: View {
             )
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("onboarding.unit.\(unit.rawValue)")
+        .accessibilityAddTraits(viewModel.selectedUnit == unit ? .isSelected : [])
     }
 
     private func benefitRow(icon: String, text: String) -> some View {

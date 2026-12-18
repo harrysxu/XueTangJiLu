@@ -114,10 +114,10 @@ struct ExtraLargeGlucoseWidgetView: View {
                 .frame(width: 50, height: 50)
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(String(localized: "widget.glucose_range"))
+                    Text(String(localized: "widget.7day_stats"))
                         .font(.system(size: 10))
                         .foregroundStyle(.secondary)
-                    Text(String(localized: "widget.7day_measurement", defaultValue: "7 日内 \(entry.weekCount) 次测量"))
+                    Text(String(format: String(localized: "widget.7day_measurement"), entry.weekCount))
                         .font(.system(size: 10))
                         .foregroundStyle(.tertiary)
                 }
@@ -173,15 +173,15 @@ struct ExtraLargeGlucoseWidgetView: View {
                 Chart {
                     // 正常范围区域
                     RectangleMark(
-                        yStart: .value(String(localized: "widget.chart_low_label"), 3.9),
-                        yEnd: .value(String(localized: "widget.chart_high_label"), 10.0)
+                        yStart: .value(String(localized: "widget.chart_low_label"), entry.chartValue(3.9)),
+                        yEnd: .value(String(localized: "widget.chart_high_label"), entry.chartValue(10.0))
                     )
                     .foregroundStyle(Color.green.opacity(0.08))
 
                     ForEach(entry.weekTrend, id: \.0) { dataPoint in
                         LineMark(
                             x: .value(String(localized: "widget.chart_date_label"), dataPoint.0),
-                            y: .value(String(localized: "widget.chart_glucose_label"), dataPoint.1)
+                            y: .value(String(localized: "widget.chart_glucose_label"), entry.chartValue(dataPoint.1))
                         )
                         .interpolationMethod(.catmullRom)
                         .foregroundStyle(Color.accentColor)
@@ -189,7 +189,7 @@ struct ExtraLargeGlucoseWidgetView: View {
 
                         PointMark(
                             x: .value(String(localized: "widget.chart_date_label"), dataPoint.0),
-                            y: .value(String(localized: "widget.chart_glucose_label"), dataPoint.1)
+                            y: .value(String(localized: "widget.chart_glucose_label"), entry.chartValue(dataPoint.1))
                         )
                         .symbolSize(16)
                         .foregroundStyle(Color.accentColor)
@@ -209,7 +209,7 @@ struct ExtraLargeGlucoseWidgetView: View {
                             .font(.system(size: 9))
                     }
                 }
-                .chartYScale(domain: yDomain)
+                .chartYScale(domain: entry.trendDomain)
                 .frame(height: 120)
             } else {
                 HStack {
@@ -285,13 +285,6 @@ struct ExtraLargeGlucoseWidgetView: View {
     }
 
     // MARK: - 辅助计算
-
-    private var yDomain: ClosedRange<Double> {
-        let values = entry.weekTrend.map(\.1)
-        let minVal = max((values.min() ?? 2.0) - 1.0, 0)
-        let maxVal = (values.max() ?? 14.0) + 1.0
-        return minVal...maxVal
-    }
 
     private var valueColor: Color {
         guard let level = entry.glucoseLevel else { return .secondary }

@@ -26,8 +26,10 @@ struct MetricExplanationView: View {
                     .foregroundStyle(.tertiary)
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(Text(explanation.title))
+            .accessibilityIdentifier("metric.help.\(metricType.rawValue)")
             .sheet(isPresented: $showingDetail) {
-                MetricExplanationDetailView(explanation: explanation)
+                MetricExplanationDetailView(explanation: explanation, isPresented: $showingDetail)
             }
         }
     }
@@ -130,6 +132,7 @@ struct MetricTheme {
 /// 指标详细解释视图
 struct MetricExplanationDetailView: View {
     let explanation: MetricExplanation
+    var isPresented: Binding<Bool>? = nil
     @Environment(\.dismiss) private var dismiss
     @State private var isAnimated = false
     @State private var showingReferences = false
@@ -402,7 +405,11 @@ struct MetricExplanationDetailView: View {
     
     private var closeButton: some View {
         Button {
-            dismiss()
+            if let isPresented {
+                isPresented.wrappedValue = false
+            } else {
+                dismiss()
+            }
         } label: {
             Image(systemName: "xmark")
                 .font(.system(size: 16, weight: .semibold))
@@ -416,8 +423,12 @@ struct MetricExplanationDetailView: View {
                                 .fill(Color.black.opacity(0.2))
                         )
                 )
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(Text("common.close"))
+        .accessibilityIdentifier("metric.close")
     }
 }
 

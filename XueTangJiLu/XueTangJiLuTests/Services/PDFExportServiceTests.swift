@@ -7,13 +7,49 @@
 
 import Testing
 import Foundation
+import PDFKit
 @testable import XueTangJiLu
 
 @MainActor
 struct PDFExportServiceTests {
     
     // MARK: - PDF生成基本测试
+
+    @Test("短个人报告首页同时保留概况和统计图")
+    func shortReportKeepsSummaryAndChartsOnFirstPage() throws {
+        let records = TestDataFactory.createGlucoseRecords(count: 11)
+        let data = PDFExportService.generateReport(records: records, dateRange: "2026-01-01 to 2026-01-04",
+                                                   unit: .mmolL, settings: TestDataFactory.createUserSettings())
+        let firstPage = try #require(PDFDocument(data: data)?.page(at: 0)?.string)
+        #expect(firstPage.contains(String(localized: "pdf.trend_chart")))
+        #expect(firstPage.contains("mmol/L"))
+    }
     
+    @Test("导出类型同时限制个人 PDF 的摘要、图表与明细")
+    func recordFilterCoversPersonalSummaryAndCharts() throws {
+        let records = TestDataFactory.createGlucoseRecords(count: 11)
+        records[0].note = "DemoGlucose"
+        let medicine = MedicationRecord(name: "DemoTablet", dosage: 1.5)
+        let meal = MealRecord(mealDescription: "DemoMeal")
+        for filter in ExportRecordType.allCases {
+            let data = PDFExportService.generateReport(records: records, dateRange: "2026-01", unit: .mgdL,
+                                                       settings: UserSettings(), medications: [medicine], meals: [meal],
+                                                       recordType: filter)
+            let text = try #require(PDFDocument(data: data)?.string)
+            let showGlucose = filter == .all || filter == .glucoseOnly
+            #expect(text.contains("DemoGlucose") == showGlucose)
+            #expect(text.contains(String(localized: "pdf.trend_chart")) == showGlucose)
+            #expect(text.contains("mg/dL") == showGlucose)
+            // PDFKit may insert or omit spaces between Chinese glyphs and digits.
+            let summary = String(format: String(localized: "pdf.medication_days"), 1)
+            let compactText = text.filter { !$0.isWhitespace }
+            #expect(compactText.contains(summary.filter { !$0.isWhitespace }) == (filter == .all),
+                    "Filter \(filter.rawValue), PDF start \(text.prefix(230))")
+            #expect(text.contains("DemoTablet") == (filter == .all || filter == .medicationOnly))
+            #expect(text.contains("DemoMeal") == (filter == .all || filter == .mealOnly))
+        }
+    }
+
     @Test("生成PDF - 基本功能")
     func testGenerateReportBasic() {
         let records = TestDataFactory.createGlucoseRecords(count: 5)
@@ -122,9 +158,8 @@ struct PDFExportServiceTests {
         )
         
         #expect(!csvString.isEmpty)
-        #expect(csvString.contains("日期"))
-        #expect(csvString.contains("血糖值"))
-        #expect(csvString.contains("场景"))
+        #expect(csvString.hasPrefix(String(localized: "pdf.csv_header")))
+        #expect(csvString.split(separator: "\n").first?.split(separator: ",").count == 14)
     }
     
     @Test("生成CSV - 空记录")
@@ -138,7 +173,7 @@ struct PDFExportServiceTests {
         )
         
         #expect(!csvString.isEmpty) // 应该至少包含表头
-        #expect(csvString.contains("日期"))
+        #expect(csvString.hasPrefix(String(localized: "pdf.csv_header")))
     }
     
     @Test("生成CSV - 验证格式")

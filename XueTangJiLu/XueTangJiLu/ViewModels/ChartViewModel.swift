@@ -55,8 +55,8 @@ enum TagFilter: Equatable, Hashable {
 
     var displayName: String {
         switch self {
-        case .all:              return "全部"
-        case .group(let g):     return g.displayName
+        case .all:              return String(localized: "statistics.filter_all")
+        case .group(let g):     return g.localizedDisplayName
         case .tag:              return ""   // 需要从 settings 获取
         }
     }
@@ -64,8 +64,8 @@ enum TagFilter: Equatable, Hashable {
     func localizedDisplayName(settings: UserSettings? = nil) -> String {
         switch self {
         case .all:              return String(localized: "statistics.filter_all")
-        case .group(let g):     return g.displayName  // ThresholdGroup may need localization
-        case .tag(let id):      return settings?.displayName(for: id) ?? id
+        case .group(let g):     return g.localizedDisplayName
+        case .tag(let id):      return settings?.displayName(for: id) ?? MealContext(rawValue: id)?.localizedDisplayName ?? id
         }
     }
 }

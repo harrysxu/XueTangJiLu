@@ -35,13 +35,13 @@ struct CloudKitSyncManagerTests {
     
     // MARK: - 同步状态测试
     
-    @Test("初始状态为idle")
+    @Test("初始状态空闲且同步默认关闭")
     func testInitialState() {
         let manager = makeManager()
         
         #expect(manager.currentState == .idle)
         #expect(manager.lastSyncDate == nil)
-        #expect(manager.isSyncEnabled)
+        #expect(!manager.isSyncEnabled)
     }
     
     @Test("同步状态转换 - 成功")

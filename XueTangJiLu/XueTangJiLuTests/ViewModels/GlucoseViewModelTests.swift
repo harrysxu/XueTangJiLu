@@ -34,7 +34,7 @@ struct GlucoseViewModelTests {
         viewModel.handleKeyPress(.decimal, unit: .mmolL)
         viewModel.handleKeyPress(.digit(6), unit: .mmolL)
         
-        #expect(viewModel.inputText == "5.6")
+        #expect(viewModel.inputText == TestDataFactory.expectedDecimal("5.6"))
     }
     
     @Test("输入小数点 - mg/dL 不允许")
@@ -61,7 +61,7 @@ struct GlucoseViewModelTests {
         viewModel.handleKeyPress(.digit(6), unit: .mmolL)
         viewModel.handleKeyPress(.digit(7), unit: .mmolL) // 第二位小数，应被拒绝
         
-        #expect(viewModel.inputText == "5.6")
+        #expect(viewModel.inputText == TestDataFactory.expectedDecimal("5.6"))
     }
     
     @Test("删除键处理")
@@ -72,10 +72,10 @@ struct GlucoseViewModelTests {
         viewModel.handleKeyPress(.digit(5), unit: .mmolL)
         viewModel.handleKeyPress(.decimal, unit: .mmolL)
         viewModel.handleKeyPress(.digit(6), unit: .mmolL)
-        #expect(viewModel.inputText == "5.6")
+        #expect(viewModel.inputText == TestDataFactory.expectedDecimal("5.6"))
         
         viewModel.handleKeyPress(.delete, unit: .mmolL)
-        #expect(viewModel.inputText == "5.")
+        #expect(viewModel.inputText == TestDataFactory.expectedDecimal("5."))
         
         viewModel.handleKeyPress(.delete, unit: .mmolL)
         #expect(viewModel.inputText == "5")
@@ -90,7 +90,7 @@ struct GlucoseViewModelTests {
         let viewModel = GlucoseViewModel()
         
         viewModel.handleKeyPress(.decimal, unit: .mmolL)
-        #expect(viewModel.inputText == "0.")
+        #expect(viewModel.inputText == TestDataFactory.expectedDecimal("0."))
     }
     
     @Test("替换前导零")
@@ -219,7 +219,7 @@ struct GlucoseViewModelTests {
         viewModel.loadRecordForEditing(existingRecord, unit: .mmolL)
         
         #expect(viewModel.isEditMode == true)
-        #expect(viewModel.inputText == "5.0")
+        #expect(viewModel.inputText == TestDataFactory.expectedDecimal("5.0"))
         
         viewModel.inputText = "6.5"
         await viewModel.saveRecord(
@@ -246,7 +246,7 @@ struct GlucoseViewModelTests {
         let viewModel = GlucoseViewModel()
         viewModel.loadRecordForEditing(record, unit: .mmolL)
         
-        #expect(viewModel.inputText == "7.8")
+        #expect(viewModel.inputText == TestDataFactory.expectedDecimal("7.8"))
         #expect(viewModel.selectedSceneTagId == "afterDinner")
         #expect(viewModel.noteText == "饭后测量")
         #expect(viewModel.showNoteField == true)

@@ -12,12 +12,14 @@ enum GlucoseUnit: String, Codable, CaseIterable {
     case mmolL = "mmol/L"
     case mgdL  = "mg/dL"
 
-    /// 根据系统地区自动推断默认单位
-    /// 美国、日本等使用 mg/dL，中国、欧洲等使用 mmol/L
-    static var systemDefault: GlucoseUnit {
-        let regionCode = Locale.current.region?.identifier ?? "CN"
-        let mgdLRegions = ["US", "JP", "IN", "CO", "IL"]
-        return mgdLRegions.contains(regionCode) ? .mgdL : .mmolL
+    /// Used only for a fresh choice. A saved unit always takes priority.
+    static var systemDefault: GlucoseUnit { suggested(for: .current) }
+
+    static func suggested(for locale: Locale) -> GlucoseUnit {
+        switch locale.region?.identifier {
+        case "US", "JP", "IN", "CO", "IL", "TW", "DE", "AT", "ES", "MX": .mgdL
+        default: .mmolL
+        }
     }
 
     /// 显示名称

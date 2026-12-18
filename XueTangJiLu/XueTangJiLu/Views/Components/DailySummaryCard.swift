@@ -156,7 +156,7 @@ struct DailySummaryCard: View {
                 
                 // 平均血糖
                 VStack(alignment: .trailing, spacing: 4) {
-                    Text(String(format: "%.1f", avgGlucose))
+                    Text(GlucoseUnitConverter.displayString(mmolLValue: avgGlucose, in: settings.preferredUnit))
                         .font(.system(size: 28, weight: .semibold, design: .rounded))
                         .foregroundStyle(.primary)
                     Text(String(localized: "daily.average_format", defaultValue: "平均 \(settings.preferredUnit.rawValue)"))

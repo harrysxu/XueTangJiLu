@@ -98,7 +98,11 @@ struct SyncSettingsView: View {
                 }
             }
         } message: {
-            Text(String(localized: "sync.restart.message \(syncManager.isSyncEnabled ? String(localized: "sync.restart.enabled") : String(localized: "sync.restart.disabled")) \(pendingSyncEnabled == true ? String(localized: "sync.restart.enabled") : String(localized: "sync.restart.disabled"))"))
+            let enabled = String(localized: "sync.restart.enabled")
+            let disabled = String(localized: "sync.restart.disabled")
+            Text(String(format: String(localized: "sync.restart.message"),
+                        syncManager.isSyncEnabled ? enabled : disabled,
+                        pendingSyncEnabled == true ? enabled : disabled))
         }
     }
     

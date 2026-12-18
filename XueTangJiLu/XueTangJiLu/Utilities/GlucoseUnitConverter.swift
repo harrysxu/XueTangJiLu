@@ -39,14 +39,12 @@ struct GlucoseUnitConverter: Sendable {
         }
     }
 
-    /// 格式化显示值
-    nonisolated static func displayString(mmolLValue: Double, in unit: GlucoseUnit) -> String {
-        let locale = Locale(identifier: "en_US_POSIX")
-        switch unit {
-        case .mmolL:
-            return String(format: "%.1f", locale: locale, mmolLValue)
-        case .mgdL:
-            return String(format: "%.0f", locale: locale, toMgDL(mmolLValue))
-        }
+    nonisolated static func displayValue(mmolLValue: Double, in unit: GlucoseUnit) -> Double {
+        unit == .mgdL ? toMgDL(mmolLValue) : mmolLValue
+    }
+
+    /// Only the presentation uses local decimal separators. Storage stays in mmol/L.
+    nonisolated static func displayString(mmolLValue: Double, in unit: GlucoseUnit, locale: Locale = .current) -> String {
+        String(format: unit == .mmolL ? "%.1f" : "%.0f", locale: locale, displayValue(mmolLValue: mmolLValue, in: unit))
     }
 }

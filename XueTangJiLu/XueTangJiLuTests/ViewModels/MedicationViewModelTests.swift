@@ -35,7 +35,7 @@ struct MedicationViewModelTests {
         viewModel.handleKeyPress(.decimal)
         viewModel.handleKeyPress(.digit(5))
         
-        #expect(viewModel.dosageText == "4.5")
+        #expect(viewModel.dosageText == TestDataFactory.expectedDecimal("4.5"))
     }
     
     @Test("限制小数位为1位")
@@ -48,7 +48,7 @@ struct MedicationViewModelTests {
         viewModel.handleKeyPress(.digit(5))
         viewModel.handleKeyPress(.digit(6)) // 第二位小数，应被拒绝
         
-        #expect(viewModel.dosageText == "4.5")
+        #expect(viewModel.dosageText == TestDataFactory.expectedDecimal("4.5"))
     }
     
     @Test("删除键处理")
@@ -60,10 +60,10 @@ struct MedicationViewModelTests {
         viewModel.handleKeyPress(.digit(2))
         viewModel.handleKeyPress(.decimal)
         viewModel.handleKeyPress(.digit(5))
-        #expect(viewModel.dosageText == "12.5")
+        #expect(viewModel.dosageText == TestDataFactory.expectedDecimal("12.5"))
         
         viewModel.handleKeyPress(.delete)
-        #expect(viewModel.dosageText == "12.")
+        #expect(viewModel.dosageText == TestDataFactory.expectedDecimal("12."))
         
         viewModel.handleKeyPress(.delete)
         #expect(viewModel.dosageText == "12")
@@ -75,7 +75,7 @@ struct MedicationViewModelTests {
         let viewModel = MedicationViewModel()
         
         viewModel.handleKeyPress(.decimal)
-        #expect(viewModel.dosageText == "0.")
+        #expect(viewModel.dosageText == TestDataFactory.expectedDecimal("0."))
     }
     
     // MARK: - 输入验证测试

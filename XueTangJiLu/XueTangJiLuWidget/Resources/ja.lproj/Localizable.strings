@@ -1,0 +1,60 @@
+"app.name" = "血糖記録アシスタント";
+
+"latest.glucose" = "最新の血糖値";
+
+"empty.no_records" = "まだ記録がありません";
+
+"widget.no_data" = "データなし";
+"widget.7day_trend" = "7日間の推移";
+"widget.data_insufficient" = "データ不足";
+"widget.tir_label" = "範囲内の割合";
+
+"recent.records" = "最近の記録";
+
+"meal.other" = "その他";
+
+"today.tir" = "範囲内の割合";
+
+"statistics.average" = "平均血糖値";
+"statistics.minmax" = "最高／最低";
+
+"level.low" = "低め";
+"level.high" = "高め";
+
+"widget.in_range.short" = "範囲内";
+"widget.glucose_home.name" = "血糖値";
+"widget.glucose_home.description" = "最新の血糖値、推移、記録を表示します";
+"widget.lockscreen.name" = "目標範囲内の測定値の割合";
+"widget.lockscreen.description" = "過去7日間に記録した血糖値のうち、目標範囲内だった測定値の割合を表示します。";
+"widget.latest_glucose_title" = "最新の血糖値";
+"widget.tir_title" = "目標範囲内";
+"widget.7day_measurement" = "7日間で%d回測定";
+"widget.7day_stats" = "7日間の統計";
+"widget.average_label" = "平均";
+"widget.min_label" = "最小";
+"widget.max_label" = "最大";
+"widget.7day_trend_title" = "7日間の推移";
+"widget.insufficient_trend" = "データ不足";
+"widget.recent_records_title" = "最近の記録";
+"widget.no_records_widget" = "記録なし";
+"widget.chart_low_label" = "低め";
+"widget.chart_high_label" = "高め";
+"widget.chart_date_label" = "日付";
+"widget.chart_glucose_label" = "血糖値";
+"widget.placeholder_dash" = "--";
+
+"note.exercise" = "運動後";
+"note.stress" = "ストレス";
+"note.sick" = "体調不良";
+"note.travel" = "旅行中";
+"note.snack" = "間食";
+"note.alcohol" = "飲酒";
+
+"meal.before_breakfast" = "朝食前";
+"meal.after_breakfast" = "朝食後";
+"meal.before_lunch" = "昼食前";
+"meal.after_lunch" = "昼食後";
+"meal.before_dinner" = "夕食前";
+"meal.after_dinner" = "夕食後";
+"meal.fasting" = "空腹時";
+"meal.bedtime" = "就寝前";

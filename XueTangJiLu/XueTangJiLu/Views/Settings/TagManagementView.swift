@@ -432,7 +432,11 @@ struct TagManagementView: View {
               !newAnnotationLabel.trimmingCharacters(in: .whitespaces).isEmpty else { return }
         var tags = settings.annotationTags
         if let index = tags.firstIndex(where: { $0.id == editing.id }) {
-            tags[index].label = newAnnotationLabel.trimmingCharacters(in: .whitespaces)
+            let newLabel = newAnnotationLabel.trimmingCharacters(in: .whitespaces)
+            if tags[index].isBuiltIn, tags[index].label != newLabel {
+                tags[index].usesCustomLabel = true
+            }
+            tags[index].label = newLabel
             settings.annotationTags = tags
         }
         editingAnnotation = nil
@@ -582,7 +586,7 @@ struct SceneTagEditSheet: View {
                     Section {
                         Button(String(localized: "tag.restore_default")) {
                             if let context = MealContext(rawValue: tag.id) {
-                                label = context.defaultDisplayName
+                                label = context.localizedDisplayName
                             }
                         }
                         .foregroundStyle(.orange)
@@ -618,6 +622,9 @@ struct SceneTagEditSheet: View {
         if let existing = existingTag {
             // 编辑已有标签
             if let index = tags.firstIndex(where: { $0.id == existing.id }) {
+                if let context = existing.builtInMealContext, trimmedLabel != existing.label {
+                    tags[index].usesCustomLabel = trimmedLabel != context.localizedDisplayName
+                }
                 tags[index].label = trimmedLabel
                 tags[index].icon = icon
                 tags[index].thresholdGroupRawValue = selectedGroup.rawValue

@@ -84,6 +84,28 @@ struct ThresholdConfig: Codable, Equatable, Sendable {
     }
 }
 
+// Older archives stored translated default names as plain strings. Resolve only
+// exact matches for the same built-in identifier, without writing to the store.
+private enum BuiltInLabels {
+    private static let defaults: [String: Set<String>] = {
+        let keys = MealContext.allCases.map(\.localizationKey) + AnnotationTag.defaults.map { "note.\($0.id)" }
+        var values: [String: Set<String>] = [:]
+        for language in Bundle.main.localizations {
+            guard let path = Bundle.main.path(forResource: language, ofType: "lproj"),
+                  let bundle = Bundle(path: path) else { continue }
+            for key in keys {
+                let label = bundle.localizedString(forKey: key, value: nil, table: nil)
+                if label != key { values[key, default: []].insert(label) }
+            }
+        }
+        return values
+    }()
+
+    static func isDefault(_ label: String, for key: String) -> Bool {
+        defaults[key]?.contains(label) == true
+    }
+}
+
 // MARK: - 场景标签模型
 
 /// 场景标签（统一管理内置和自定义标签）
@@ -93,6 +115,7 @@ struct SceneTag: Identifiable, Codable, Equatable, Hashable {
     var icon: String                   // SF Symbol 名称
     var thresholdGroupRawValue: String // 所属阈值分组 rawValue
     var isBuiltIn: Bool               // 是否内置标签
+    var usesCustomLabel: Bool? = nil
     var isVisible: Bool               // 是否可见
     var sortOrder: Int                // 排序序号
     
@@ -161,6 +184,7 @@ struct AnnotationTag: Identifiable, Codable, Equatable {
     var label: String
     var icon: String        // SF Symbol name
     var isBuiltIn: Bool
+    var usesCustomLabel: Bool? = nil
     var isVisible: Bool
     var sortOrder: Int
 
@@ -305,9 +329,16 @@ final class UserSettings {
             if let data = sceneTagsData,
                let decoded = try? JSONDecoder().decode([SceneTag].self, from: data),
                !decoded.isEmpty {
-                return decoded
+                return decoded.map { tag in
+                    guard let context = tag.builtInMealContext, tag.usesCustomLabel != true,
+                          BuiltInLabels.isDefault(tag.label, for: context.localizationKey) || tag.label == context.defaultDisplayName
+                    else { return tag }
+                    var localized = tag
+                    localized.label = context.localizedDisplayName
+                    return localized
+                }
             }
-            return SceneTag.builtInDefaults
+            return SceneTag.localizedBuiltInDefaults()
         }
         set {
             sceneTagsData = try? JSONEncoder().encode(newValue)
@@ -365,9 +396,16 @@ final class UserSettings {
         get {
             guard let data = annotationTagsData,
                   let decoded = try? JSONDecoder().decode([AnnotationTag].self, from: data) else {
-                return AnnotationTag.defaults
+                return AnnotationTag.localizedDefaults()
             }
-            return decoded
+            return decoded.map { tag in
+                let key = "note.\(tag.id)"
+                guard tag.isBuiltIn, tag.usesCustomLabel != true,
+                      BuiltInLabels.isDefault(tag.label, for: key) else { return tag }
+                var localized = tag
+                localized.label = NSLocalizedString(key, comment: "")
+                return localized
+            }
         }
         set {
             annotationTagsData = try? JSONEncoder().encode(newValue)

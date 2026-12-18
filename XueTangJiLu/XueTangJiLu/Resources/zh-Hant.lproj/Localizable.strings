@@ -12,7 +12,7 @@
 "today.summary" = "今日概要";
 "today.records" = "今日記錄";
 "today.average" = "今日均值";
-"today.tir" = "達標率";
+"today.tir" = "紀錄達標率";
 "today.medication" = "今日用藥";
 "quick.glucose" = "記錄血糖";
 "quick.medication" = "記錄用藥";
@@ -34,7 +34,7 @@
 "dashboard.glucose.title" = "血糖";
 "dashboard.medication.title" = "藥物";
 "dashboard.meal.title" = "飲食";
-"statistics.count" = "次";
+"statistics.count" = "次數";
 
 /* Record Input */
 "save.record" = "保存記錄";
@@ -126,7 +126,7 @@
 "statistics.title" = "統計";
 "statistics.average" = "平均血糖";
 "statistics.eA1C" = "估算糖化";
-"statistics.tir" = "達標率";
+"statistics.tir" = "紀錄達標率";
 "statistics.records" = "記錄次數";
 "statistics.cv" = "波動係數 (CV%)";
 "statistics.cv.label" = "波動係數";
@@ -164,10 +164,10 @@
 "profile.auto" = "自動";
 
 /* Achievements */
-"achievement.streak" = "連續記錄";
+"achievement.streak" = "連續記錄 3 天";
 "achievement.first" = "初次記錄";
 "achievement.hundred" = "百次記錄";
-"achievement.tir" = "規律記錄";
+"achievement.tir" = "30 次記錄";
 
 /* Reminders */
 "reminder.title" = "提醒設定";
@@ -176,9 +176,9 @@
 "reminder.enable" = "開啟";
 "reminder.measurement" = "測量提醒";
 "reminder.inactivity" = "久未記錄提醒";
-"reminder.interval" = "提醒間隔";
+"reminder.interval" = "未記錄提醒間隔";
 "reminder.off" = "關閉";
-"reminder.save" = "保存提醒設定";
+"reminder.save" = "保存";
 
 /* App Name */
 "app.name" = "控糖幫手";
@@ -193,7 +193,7 @@
 "disclaimer.item1" = "本APP是輔助記錄工具,不能替代醫生診斷";
 "disclaimer.item2" = "所有數據分析僅供參考,不構成醫療建議";
 "disclaimer.item3" = "血糖異常時請及時就醫,遵醫囑調整治療方案";
-"disclaimer.item4" = "低血糖時請立即補充糖分,必要時撥打119";
+"disclaimer.item4" = "發生低血糖時請依醫師提供的緊急處理計畫行動，必要時聯絡當地緊急救護服務。";
 "disclaimer.description" = "控糖幫手旨在幫助您記錄和瞭解血糖數據,但不應作為醫療決策的唯一依據。請定期複查,聽從醫生專業指導。";
 "disclaimer.navigation_title" = "使用須知";
 "disclaimer.accept" = "我已知曉";
@@ -230,18 +230,18 @@
 "onboarding.disclaimer" = "本應用僅用於個人健康數據記錄，不提供任何醫療診斷或治療建議。請在做出任何醫療決定前咨詢您的醫生。";
 "onboarding.unit.title" = "選擇您的血糖單位";
 "onboarding.unit.subtitle" = "可隨時在設定中更改";
-"onboarding.unit.mmol_region" = "中國/歐洲常用";
-"onboarding.unit.mgdl_region" = "美國/日本常用";
+"onboarding.unit.mmol_region" = "香港、英國等";
+"onboarding.unit.mgdl_region" = "台灣、美國、日本";
 "onboarding.edu.title" = "瞭解關鍵指標";
 "onboarding.edu.subtitle" = "幫助您更好地理解血糖數據";
-"onboarding.edu.tir_title" = "TIR（達標率）";
-"onboarding.edu.tir_desc" = "血糖記錄落在您設定範圍內的比例。";
+"onboarding.edu.tir_title" = "紀錄達標率";
+"onboarding.edu.tir_desc" = "落在設定範圍內的血糖紀錄占全部紀錄的比例，依筆數計算。";
 "onboarding.edu.cv_title" = "CV%（波動係數）";
 "onboarding.edu.cv_desc" = "用於觀察血糖記錄的波動情況。";
 "onboarding.health.title" = "健康數據同步";
-"onboarding.health.subtitle" = "連接 Apple Health 後，\n您的血糖數據將自動備份到系統「健康」應用中。";
-"onboarding.health.benefit1" = "數據備份更安全";
-"onboarding.health.benefit2" = "刪除 App 數據不丟失";
+"onboarding.health.subtitle" = "允許寫入後，新記錄的血糖值也會儲存到「健康」。";
+"onboarding.health.benefit1" = "可隨時變更授權";
+"onboarding.health.benefit2" = "允許讀取時檢查重複紀錄";
 "onboarding.health.benefit3" = "與其他健康數據聯動查看";
 "onboarding.health.connect" = "連接 Health";
 "onboarding.health.skip" = "稍後再說";
@@ -318,6 +318,7 @@
 
 /* MedicationType Units */
 "med.unit_insulin" = "單位(U)";
+"med.unit_insulin_one" = "單位(U)";
 "med.unit_mg" = "mg";
 
 /* DisplayMode */
@@ -330,7 +331,7 @@
 "widget.no_data" = "暫無數據";
 "widget.7day_trend" = "7日趨勢";
 "widget.data_insufficient" = "數據不足";
-"widget.tir_label" = "達標率";
+"widget.tir_label" = "紀錄達標率";
 
 /* Intent */
 "intent.glucose.description" = "快速記錄一次血糖數值";
@@ -412,7 +413,7 @@
 "statistics.flat" = "持平";
 "statistics.this_week" = "本週";
 "statistics.last_week" = "上週";
-"statistics.tir_comparison" = "達標率 TIR";
+"statistics.tir_comparison" = "紀錄達標率";
 "statistics.hourly_distribution" = "%@ 時段分佈";
 "statistics.insufficient_records_hourly" = "記錄不足3條，無法生成時段分佈圖";
 "statistics.daily_trend" = "%@ 日期趨勢";
@@ -420,7 +421,6 @@
 "statistics.date" = "日期";
 "statistics.avg" = "平均";
 "statistics.range" = "範圍";
-"statistics.count" = "次數";
 "statistics.in_range_short" = "達標";
 
 /* Log */
@@ -507,9 +507,6 @@
 
 /* Meal Record View */
 "meal.edit" = "編輯飲食";
-"meal.record" = "記錄飲食";
-"meal.carb_level" = "碳水水平";
-"meal.description" = "飲食描述";
 "meal.description_placeholder" = "如\"米飯 + 青菜 + 雞胸肉\"";
 "meal.photo.toggle" = "添加照片";
 "meal.photo.camera" = "拍照";
@@ -517,26 +514,21 @@
 
 /* Unit Picker */
 "unit.title" = "血糖單位";
-"unit.mmol_region" = "中國、歐洲等地區常用";
-"unit.mgdl_region" = "美國、日本等地區常用";
+"unit.mmol_region" = "例如香港、英國";
+"unit.mgdl_region" = "例如台灣、美國、日本";
 
 /* Reminder Settings */
-"reminder.title" = "提醒設置";
 "reminder.notification_permission" = "通知權限";
-"reminder.enabled" = "已開啟";
 "reminder.disabled" = "未開啟";
 "reminder.enable_button" = "開啟";
 "reminder.measurement_reminders" = "測量提醒";
 "reminder.inactivity_reminder" = "久未記錄提醒";
-"reminder.interval" = "提醒間隔";
-"reminder.off" = "關閉";
-"reminder.hours_4" = "4 小時";
-"reminder.hours_6" = "6 小時";
-"reminder.hours_8" = "8 小時";
-"reminder.hours_12" = "12 小時";
-"reminder.save" = "保存提醒設置";
+"reminder.hours_4" = "4小時";
+"reminder.hours_6" = "6小時";
+"reminder.hours_8" = "8小時";
+"reminder.hours_12" = "12小時";
 "reminder.permission_alert" = "需要通知權限";
-"reminder.go_to_settings" = "去設置";
+"reminder.go_to_settings" = "前往設定";
 
 /* Medication Input */
 "medication.save_record" = "保存用藥記錄";
@@ -547,7 +539,7 @@
 "pdf.start_date" = "開始日期";
 "pdf.end_date" = "結束日期";
 "pdf.record_type" = "記錄類型";
-"pdf.all_records" = "全部記錄";
+"pdf.all_records" = "所有記錄";
 "pdf.glucose_only" = "僅血糖";
 "pdf.medication_only" = "僅用藥";
 "pdf.meal_only" = "僅飲食";
@@ -608,31 +600,8 @@
 "sync.status.pending_changes" = "有待同步的變更";
 
 /* Reminder Settings */
-"reminder.title" = "提醒設定";
-"reminder.notification_permission" = "通知權限";
-"reminder.enabled" = "已開啟";
-"reminder.disabled" = "未開啟";
-"reminder.enable_button" = "開啟";
-"reminder.measurement_reminders" = "測量提醒";
-"reminder.inactivity_reminder" = "久未記錄提醒";
-"reminder.interval" = "未記錄提醒間隔";
-"reminder.off" = "關閉";
-"reminder.hours_4" = "4小時";
-"reminder.hours_6" = "6小時";
-"reminder.hours_8" = "8小時";
-"reminder.hours_12" = "12小時";
-"reminder.save" = "保存";
-"reminder.permission_alert" = "需要通知權限";
-"reminder.go_to_settings" = "前往設定";
 "reminder.cancel" = "取消";
 "reminder.permission_message" = "請在系統設定中開啟通知權限";
-"reminder.before_breakfast" = "早餐前";
-"reminder.after_breakfast" = "早餐後";
-"reminder.before_lunch" = "午餐前";
-"reminder.after_lunch" = "午餐後";
-"reminder.before_dinner" = "晚餐前";
-"reminder.after_dinner" = "晚餐後";
-"reminder.bedtime" = "睡前";
 "reminder.add_reminder" = "添加提醒";
 "reminder.select_scene" = "選擇場景";
 "reminder.scene" = "場景";
@@ -656,12 +625,12 @@
 "monthly.filename_prefix" = "血糖月度總結";
 
 /* Weekly Report */
-"weekly.title" = "周報告";
+"weekly.title" = "血糖週報";
 "weekly.generating" = "生成周報告中...";
 "weekly.share_button" = "分享周報告";
 "weekly.select_week" = "選擇周";
 "weekly.week_label" = "周";
-"weekly.filename_prefix" = "周報告";
+"weekly.filename_prefix" = "血糖週報";
 "weekly.week_format" = "%d年 %@ - %@";
 "weekly.date_format" = "M月d日";
 
@@ -682,30 +651,23 @@
 "csv.filename_prefix" = "控糖幫手";
 
 /* Share Card */
-"share.title" = "分享摘要";
 "share.period_label" = "周期";
-"share.week" = "本周";
-"share.month" = "本月";
 "share.share_button" = "分享卡片";
 
 /* PDF Export */
-"pdf.all_records" = "所有記錄";
-"pdf.glucose_only" = "僅血糖";
-"pdf.medication_only" = "僅用藥";
-"pdf.meal_only" = "僅飲食";
 "pdf.disclaimer" = "⚠️ 重要提示：本報告僅供參考,不構成醫療建議,請遵醫囑";
 "pdf.report_title" = "控糖幫手報告";
 "pdf.report_period" = "報告周期：%@";
 "pdf.record_count" = "%d 次（%d 天有記錄，日均 %.1f 次）";
 "pdf.average_glucose" = "平均血糖：%@ %@";
 "pdf.estimated_a1c" = "預估 A1C：%.1f%%";
-"pdf.tir" = "達標率 (TIR)：%.1f%%";
-"pdf.tar" = "高於範圍 (TAR)：%.1f%%";
-"pdf.tbr" = "低於範圍 (TBR)：%.1f%%";
-"pdf.cv" = "波動係數 (CV%%)：%.1f%%";
-"pdf.cv_insufficient" = "波動系數 (CV%%)：數據不足";
+"pdf.tir" = "紀錄達標率：%.1f%%";
+"pdf.tar" = "高於範圍的紀錄：%.1f%%";
+"pdf.tbr" = "低於範圍的紀錄：%.1f%%";
+"pdf.cv" = "變異係數 (CV)：%.1f%%";
+"pdf.cv_insufficient" = "波動系數 (CV%)：資料不足";
 "pdf.medication_days" = "用藥天數：%d 天";
-"pdf.trend_chart" = "趨勢圖表";
+"pdf.trend_chart" = "血糖統計圖";
 "pdf.table_header_date" = "日期";
 "pdf.table_header_time" = "時間";
 "pdf.table_header_type" = "類型";
@@ -740,12 +702,12 @@
 "pdf.pair_count" = "配對數";
 "pdf.avg_rise" = "平均升幅";
 "pdf.max_rise" = "最大升幅";
-"pdf.over_3_count" = "超標次數(>3.0)";
+"pdf.over_3_count" = "超過 %@";
 "pdf.csv_header" = "類型,日期,時間,血糖值,單位,閾值狀態,閾值範圍,場景,藥物類型,藥物名稱,劑量,飲食描述,碳水等級,備註";
 "pdf.threshold_high" = "偏高 ↑";
 "pdf.threshold_low" = "偏低 ↓";
 "pdf.threshold_normal" = "正常";
-"pdf.weekly_title" = "周報告 - %@";
+"pdf.weekly_title" = "血糖週報 · %@";
 "pdf.weekly_overview" = "本周概況";
 "pdf.record_days" = "記錄天數";
 "pdf.meal_records" = "飲食記錄";
@@ -761,7 +723,7 @@
 
 /* Chart Accessibility */
 "chart.no_trend_data" = "暫無趨勢數據";
-"chart.trend_summary" = "血糖趨勢圖，共%d個數據點，最高%.1f，最低%.1f，平均%.1f";
+"chart.trend_summary" = "血糖趨勢，%d 個資料點，最高 %@，最低 %@，平均 %@，單位 %@";
 
 /* Date Range Picker */
 "date_range.start_date" = "開始日期";
@@ -802,7 +764,7 @@
 "settings.save_error.message" = "無法儲存顯示設定，請重試。";
 "subscription.button.buy_once" = "一次性購買";
 "subscription.button.one_time_info" = "一次付費，永久有效，不會自動續費";
-"subscription.button.price_info" = "價格已包含所有稅費，訂閱會自動續期";
+"subscription.button.price_info" = "訂閱會自動續訂，直到取消為止。若要取消，請開啟「設定」，點一下你的姓名，再選擇「訂閱項目」。";
 "subscription.button.restore" = "恢復購買";
 "subscription.button.manage" = "管理訂閱";
 "subscription.link.privacy" = "隱私政策";
@@ -812,6 +774,7 @@
 "subscription.status.premium" = "高級會員";
 "subscription.summary.free" = "當前使用免費版";
 "subscription.summary.lifetime" = "終身會員";
+"subscription.summary.separate_subscription" = "你還有一項有效的訂閱。買斷不會自動取消原有訂閱。";
 "subscription.summary.expires" = "到期時間";
 "subscription.summary.early_bird" = "早鳥用戶";
 "subscription.upgrade.title" = "解鎖高級功能";
@@ -868,7 +831,7 @@
 "home.stat.count" = "次數";
 "home.stat.today" = "今日";
 "home.stat.average" = "均值";
-"home.stat.tir" = "達標率";
+"home.stat.tir" = "紀錄達標率";
 "home.no_records_a11y" = "暫無記錄";
 "home.latest_a11y" = "最新血糖 %@ %@，%@，%@";
 "home.add_record.a11y" = "添加血糖記錄";
@@ -950,7 +913,7 @@
 "sync.error.quota_full_message" = "您的 iCloud 儲存空間已滿，無法將數據同步到雲端。本地數據不受影響，清理空間後將自動恢復同步。";
 "sync.error.quota.step1" = "打開「設定」> 點擊頂部 Apple ID > iCloud > 管理帳戶儲存空間";
 "sync.error.quota.step2" = "刪除不需要的 iCloud 備份、照片或其他應用數據";
-"sync.error.quota.step3" = "或升級到 iCloud+ 獲取更多儲存空間（50GB 僅需 ¥6/月）";
+"sync.error.quota.step3" = "可在系統設定中查看 iCloud+ 容量方案與當地價格";
 "sync.error.quota.step4" = "清理後重新打開本應用，同步將自動恢復";
 "sync.error.auth.step1" = "打開「設定」應用";
 "sync.error.auth.step2" = "點擊頂部的 Apple ID";
@@ -969,3 +932,111 @@
 "sync.debug_title" = "同步調試";
 "sync.diagnostics_section" = "診斷工具";
 "sync.diagnostics_footer" = "使用診斷工具檢查 CloudKit 配置和同步問題";
+
+// Weekly report and illustrative preview
+"statistics.record_basis" = "依筆數";
+"weekly.personal.title" = "個人週報";
+"weekly.personal.locked" = "進階版可用自己的紀錄產生並匯出週報。";
+"weekly.personal.method" = "紀錄達標率依筆數及各情境範圍計算。";
+"weekly.sample.open" = "查看範例週報";
+"weekly.sample.title" = "範例週報";
+"weekly.sample.notice" = "虛構範例資料，未包含個人紀錄";
+"weekly.sample.unit" = "顯示單位";
+"weekly.sample.method" = "依讀數筆數計算。%d 筆在範圍內，共 %d 筆。";
+"weekly.sample.ranges" = "示範範圍為餐前 %1$@–%2$@、餐後 %3$@–%4$@ %5$@。";
+"weekly.sample.daily" = "每日紀錄筆數";
+"weekly.sample.day" = "日期";
+"weekly.sample.readings" = "讀數筆數";
+"weekly.sample.unpaired" = "另有 %d 筆未配對讀數，仍計入本週統計。";
+"weekly.sample.disclaimer" = "本範例僅供功能示範。診斷、用藥和治療決定請諮詢醫師。";
+"weekly.coverage" = "%d 筆讀數 · %d 天有紀錄";
+"weekly.pairing.method" = "配對同日同一餐別、相隔不超過 4 小時的餐前與餐後讀數。每筆讀數只使用一次。";
+"weekly.pairing.values" = "%1$@ → %2$@ %3$@（變化 %4$@）";
+"weekly.pairing.empty" = "本週沒有符合條件的餐前餐後配對。";
+"weekly.medication_days" = "有用藥紀錄的天數";
+"weekly.meal_days" = "有飲食紀錄的天數";
+"weekly.empty" = "本週尚無血糖紀錄";
+"weekly.unavailable" = "無法載入週報日期";
+
+"factory_reset.complete_synced" = "資料已清除，刪除操作已同步至 iCloud。";
+"factory_reset.complete_sync_pending" = "本機資料已清除。請保持程式開啟並連網，等待刪除操作同步至 iCloud。";
+"factory_reset.syncing_deletion" = "正在將刪除操作同步至 iCloud…";
+
+"sync.error.quota_exceeded" = "iCloud 空間不足，請在系統設定中管理儲存空間。";
+"sync.error.retry_network" = "網路連線異常，將自動重試";
+"sync.error.retry_service" = "iCloud 暫時無法使用，將自動重試";
+"sync.error.retry_minutes" = "要求過於頻繁，將於 %d 分鐘後重試";
+"sync.error.partial" = "部分資料同步失敗";
+"sync.error.version" = "資料版本不相容，請更新程式";
+"sync.error.conflict" = "偵測到資料衝突";
+"sync.error.zone" = "找不到同步區域";
+"sync.error.changed" = "資料已在其他裝置更新";
+
+"network.cellular" = "行動網路";
+
+"record.edit_hint" = "點一下編輯，滑動可刪除";
+
+"metric.average_glucose.title" = "平均血糖";
+"metric.average_glucose.brief" = "所選期間全部讀數的算術平均值。";
+"metric.average_glucose.formula" = "讀數總和 ÷ 讀數筆數";
+"metric.average_glucose.meaning" = "測量時段與次數會影響平均值，無法代表未測量時段的血糖。";
+"metric.average_glucose.use" = "可與醫師一起回顧測量情境與趨勢，不能單憑平均值判斷療效。";
+"metric.estimated_a1c.title" = "估算糖化血色素（eA1C）";
+"metric.estimated_a1c.brief" = "以已記錄的平均血糖換算，僅供參考。";
+"metric.estimated_a1c.formula" = "eA1C (%) = (平均血糖 [mg/dL] + 46.7) ÷ 28.7。mmol/L 先乘以 18.0182。";
+"metric.estimated_a1c.meaning" = "手動測量的時間和次數可能造成明顯偏差。此值無法取代實驗室糖化血色素檢驗，也不等同於連續監測所得的 GMI。";
+"metric.estimated_a1c.use" = "請攜帶原始讀數與醫師核對檢驗結果，勿自行調整用藥或治療。";
+"metric.time_in_range.title" = "紀錄達標率";
+"metric.time_in_range.brief" = "在目標範圍內的讀數占比。";
+"metric.time_in_range.formula" = "範圍內筆數 ÷ 總筆數 × 100%";
+"metric.time_in_range.meaning" = "按紀錄筆數計算，未依時間加權，無法推算連續監測中的達標時間。";
+"metric.time_in_range.use" = "請與醫師確認目標範圍，勿據此自行改變治療。";
+"metric.coefficient_of_variation.title" = "變異係數（CV）";
+"metric.coefficient_of_variation.brief" = "紀錄值相對於平均值的分散程度。";
+"metric.coefficient_of_variation.formula" = "標準差 ÷ 平均值 × 100%";
+"metric.coefficient_of_variation.meaning" = "手動採樣不連續，測量時間和次數會影響結果，無法單獨評估疾病或併發症風險。";
+"metric.coefficient_of_variation.use" = "整理波動較大的紀錄與測量情境，與醫師討論。";
+"metric.time_above_range.title" = "高於範圍的紀錄比例";
+"metric.time_above_range.brief" = "高於目標上限的讀數占比。";
+"metric.time_above_range.formula" = "高於上限筆數 ÷ 總筆數 × 100%";
+"metric.time_above_range.meaning" = "按筆數計算，無法反映未測時段或高於範圍的時長。";
+"metric.time_above_range.use" = "請結合測量情境與醫師回顧較高的讀數。";
+"metric.time_below_range.title" = "低於範圍的紀錄比例";
+"metric.time_below_range.brief" = "低於目標下限的讀數占比。";
+"metric.time_below_range.formula" = "低於下限筆數 ÷ 總筆數 × 100%";
+"metric.time_below_range.meaning" = "按筆數計算，無法反映未測時段或低於範圍的時長。";
+"metric.time_below_range.use" = "請交由醫師評估，勿自行調整用藥。如有嚴重不適，請立即就醫。";
+"metric.glucose_distribution.title" = "血糖分布";
+"metric.glucose_distribution.brief" = "按讀數顯示低於、位於及高於目標範圍的比例。";
+"metric.glucose_distribution.meaning" = "僅描述已有讀數，無法取代連續監測或醫療評估。";
+"metric.glucose_distribution.use" = "請與醫師討論需要留意的時段，勿依圖表自行調整藥物。";
+"metric.per_tag_tir.title" = "各情境紀錄達標率";
+"metric.per_tag_tir.brief" = "每個情境依各自的目標範圍統計。";
+"metric.per_tag_tir.formula" = "該情境達標筆數 ÷ 該情境總筆數 × 100%";
+"metric.per_tag_tir.meaning" = "餐前、餐後等情境的目標可能不同，比較時請同時留意筆數。";
+"metric.per_tag_tir.use" = "配合飲食、活動及測量時間，與醫師核對目標。";
+"metric.meal_pair.title" = "餐前餐後配對";
+"metric.meal_pair.brief" = "統計頁依時間及門檻分組估算配對。";
+"metric.meal_pair.formula" = "變化值 = 餐後讀數 − 餐前讀數。統計頁為每筆餐後紀錄配對同日較早、相隔不超過 4 小時且最接近的餐前組紀錄。不依標籤名稱配對。";
+"metric.meal_pair.meaning" = "間隔、飲食、活動及用藥皆可能影響差值，配對無法確認因果關係。";
+"metric.meal_pair.use" = "請核對是否為同一餐。週報另依同一餐別配對，每筆只用一次。請由醫師解讀，勿自行調整用藥。";
+"metric.tag_distribution.title" = "各情境血糖分布";
+"metric.tag_distribution.brief" = "盒鬚圖彙整各情境的讀數。";
+"metric.tag_distribution.formula" = "粗線為中位數，盒內包含中間 50% 的讀數，細線連接最低與最高值，淺綠色為目標範圍。";
+"metric.tag_distribution.meaning" = "盒子越寬，該組中間一半讀數越分散。";
+"metric.tag_distribution.use" = "比較各情境的典型讀數與變化，並留意紀錄筆數。";
+"metric.weekly_comparison.title" = "週比較";
+"metric.weekly_comparison.brief" = "比較本週及上週的讀數。";
+"metric.weekly_comparison.formula" = "分別計算兩週的平均值與紀錄達標率。";
+"metric.weekly_comparison.meaning" = "測量時段及次數可能不同，差異無法直接說明療效。";
+"metric.weekly_comparison.use" = "可將兩週的紀錄與測量情境一併提供給醫師。";
+"metric.hourly_distribution.title" = "時段分布";
+"metric.hourly_distribution.brief" = "熱度圖按小時彙整該情境的讀數。";
+"metric.hourly_distribution.formula" = "按小時計算平均血糖與紀錄筆數。";
+"metric.hourly_distribution.meaning" = "缺少紀錄的時段無法評估，也不能據此預測風險。";
+"metric.hourly_distribution.use" = "與醫師討論不同時段的讀數及測量條件。";
+"metric.daily_trend.title" = "每日趨勢";
+"metric.daily_trend.brief" = "按日期彙整該情境的血糖紀錄。";
+"metric.daily_trend.formula" = "每日統計平均值、最高值、最低值、紀錄筆數及紀錄達標率。";
+"metric.daily_trend.meaning" = "測量次數及時段會影響不同日期之間的可比性。";
+"metric.daily_trend.use" = "可搭配飲食與活動備註回顧每日讀數，方便就診時討論。";

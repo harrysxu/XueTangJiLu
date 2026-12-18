@@ -315,7 +315,7 @@ struct LogView: View {
     private var customDateRangeLabel: String {
         if selectedTimeRange == .custom {
             let formatter = DateFormatter()
-            formatter.dateFormat = "M/d"
+            formatter.setLocalizedDateFormatFromTemplate("Md")
             let start = formatter.string(from: customStartDate)
             let end = formatter.string(from: customEndDate)
             return String(format: String(localized: "log.custom_range"), start, end)
@@ -357,6 +357,7 @@ struct LogView: View {
                         title: emptyStateTitle,
                         subtitle: emptyStateSubtitle
                     )
+                    .accessibilityIdentifier("log.empty")
                     .frame(maxWidth: .infinity)
                     .padding(.top, 60)
                 }

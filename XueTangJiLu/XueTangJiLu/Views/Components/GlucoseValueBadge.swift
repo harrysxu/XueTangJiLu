@@ -54,7 +54,7 @@ struct GlucoseValueBadge: View {
             }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("血糖 \(formattedValue) \(unit.rawValue)，\(level.description)")
+        .accessibilityLabel(Text("\(String(localized: "common.glucose")) \(formattedValue) \(unit.rawValue), \(level.localizedDescription)"))
     }
 }
 

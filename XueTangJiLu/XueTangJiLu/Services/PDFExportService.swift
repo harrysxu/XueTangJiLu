@@ -29,6 +29,17 @@ enum ExportRecordType: String, CaseIterable, Identifiable {
 
 /// PDF 报告生成服务
 struct PDFExportService {
+    private static func formattedRange(_ range: (low: Double, high: Double), unit: GlucoseUnit, locale: Locale = .current) -> String {
+        let low = GlucoseUnitConverter.displayString(mmolLValue: range.low, in: unit, locale: locale)
+        let high = GlucoseUnitConverter.displayString(mmolLValue: range.high, in: unit, locale: locale)
+        return "\(low)-\(high)"
+    }
+
+    nonisolated private static func csvField(_ value: String) -> String {
+        guard value.rangeOfCharacter(from: CharacterSet(charactersIn: ",\"\r\n")) != nil else { return value }
+        return "\"" + value.replacingOccurrences(of: "\"", with: "\"\"") + "\""
+    }
+
 
     /// 生成血糖报告 PDF（包含血糖、用药、饮食记录）
     /// - Parameters:
@@ -41,14 +52,18 @@ struct PDFExportService {
     ///   - recordType: 导出记录类型
     /// - Returns: PDF 文件的 Data
     static func generateReport(
-        records: [GlucoseRecord],
+        records allRecords: [GlucoseRecord],
         dateRange: String,
         unit: GlucoseUnit,
         settings: UserSettings? = nil,
-        medications: [MedicationRecord] = [],
-        meals: [MealRecord] = [],
+        medications allMedications: [MedicationRecord] = [],
+        meals allMeals: [MealRecord] = [],
         recordType: ExportRecordType = .all
     ) -> Data {
+        // Apply the user's filter to the summary and charts as well as the rows.
+        let records = recordType == .all || recordType == .glucoseOnly ? allRecords : []
+        let medications = recordType == .all || recordType == .medicationOnly ? allMedications : []
+        let meals = recordType == .all || recordType == .mealOnly ? allMeals : []
         let pageWidth: CGFloat = 595.2   // A4 宽度 (pt)
         let pageHeight: CGFloat = 841.8  // A4 高度 (pt)
         let margin: CGFloat = 40.0
@@ -114,16 +129,18 @@ struct PDFExportService {
                 
                 // 扩展指标显示
                 let displayValue = GlucoseUnitConverter.displayString(mmolLValue: avg, in: unit)
-                let summaryLines = [
-                    String(localized: "pdf.record_count", defaultValue: "\(records.count) 次（\(daysWithRecords) 天有记录，日均 \(String(format: "%.1f", avgPerDay)) 次）"),
-                    String(localized: "pdf.average_glucose", defaultValue: "平均血糖：\(displayValue) \(unit.rawValue)"),
-                    String(localized: "pdf.estimated_a1c", defaultValue: "预估 A1C：\(String(format: "%.1f%%", a1c))"),
-                    String(localized: "pdf.tir", defaultValue: "达标率 (TIR)：\(String(format: "%.1f%%", tir))"),
-                    String(localized: "pdf.tar", defaultValue: "高于范围 (TAR)：\(String(format: "%.1f%%", tar))"),
-                    String(localized: "pdf.tbr", defaultValue: "低于范围 (TBR)：\(String(format: "%.1f%%", tbr))"),
-                    cv != nil ? String(localized: "pdf.cv", defaultValue: "波动系数 (CV%)：\(String(format: "%.1f%%", cv!))") : String(localized: "pdf.cv_insufficient"),
-                    String(localized: "pdf.medication_days", defaultValue: "用药天数：\(medicationDays) 天")
+                var summaryLines = [
+                    String(format: String(localized: "pdf.record_count"), locale: .current, records.count, daysWithRecords, avgPerDay),
+                    String(format: String(localized: "pdf.average_glucose"), displayValue, unit.rawValue),
+                    String(format: String(localized: "pdf.estimated_a1c"), locale: .current, a1c),
+                    String(format: String(localized: "pdf.tir"), locale: .current, tir),
+                    String(format: String(localized: "pdf.tar"), locale: .current, tar),
+                    String(format: String(localized: "pdf.tbr"), locale: .current, tbr),
+                    cv.map { String(format: String(localized: "pdf.cv"), locale: .current, $0) } ?? String(localized: "pdf.cv_insufficient"),
                 ]
+                if recordType == .all {
+                    summaryLines.append(String(format: String(localized: "pdf.medication_days"), medicationDays))
+                }
 
                 let summaryAttributes: [NSAttributedString.Key: Any] = [
                     .font: UIFont.systemFont(ofSize: 11),
@@ -145,8 +162,8 @@ struct PDFExportService {
             
             // 5. 图表部分（如果数据足够）
             if let settings, records.count >= 10 {
-                // 检查是否需要新页（图表部分需要至少700pt空间）
-                if yOffset > pageHeight - 700 {
+                let chartHeight: CGFloat = records.count >= 20 ? 670 : 430
+                if yOffset + chartHeight > pageHeight - 70 {
                     drawDisclaimer(context: context, pageWidth: pageWidth, pageHeight: pageHeight, margin: margin)
                     context.beginPage()
                     yOffset = margin
@@ -180,7 +197,8 @@ struct PDFExportService {
                 // 渲染箱线图
                 if records.count >= 20, let boxPlotImage = ChartSnapshotService.renderBoxPlotChart(
                     records: records,
-                    settings: settings
+                    settings: settings,
+                    unit: unit
                 ) {
                     boxPlotImage.draw(in: CGRect(x: margin, y: yOffset, width: contentWidth, height: 220))
                     yOffset += 240  // 增加间距，避免重叠
@@ -194,6 +212,11 @@ struct PDFExportService {
             }
 
             // 6. 表头
+            if yOffset + 62 > pageHeight - 70 {
+                drawDisclaimer(context: context, pageWidth: pageWidth, pageHeight: pageHeight, margin: margin)
+                context.beginPage()
+                yOffset = margin
+            }
             let headerAttributes: [NSAttributedString.Key: Any] = [
                 .font: UIFont.systemFont(ofSize: 11, weight: .semibold),
                 .foregroundColor: UIColor.label
@@ -207,14 +230,14 @@ struct PDFExportService {
                 String(localized: "pdf.table_header_scene"),
                 String(localized: "pdf.table_header_note")
             ]
-            let colWidths: [CGFloat] = [90, 55, 50, 100, 90, contentWidth - 385]
+            let colWidths: [CGFloat] = [68, 59, 59, 99, 130, contentWidth - 415]
             var xOffset = margin
 
             for (i, header) in headers.enumerated() {
-                header.draw(at: CGPoint(x: xOffset, y: yOffset), withAttributes: headerAttributes)
+                header.draw(in: CGRect(x: xOffset, y: yOffset, width: colWidths[i] - 3, height: 30), withAttributes: headerAttributes)
                 xOffset += colWidths[i]
             }
-            yOffset += 20
+            yOffset += 32
 
             // 7. 数据行 - 合并时间线（根据记录类型筛选）
             let rowAttributes: [NSAttributedString.Key: Any] = [
@@ -223,10 +246,10 @@ struct PDFExportService {
             ]
 
             let dateFormatter = DateFormatter()
-            dateFormatter.dateFormat = "yyyy-MM-dd"
+            dateFormatter.dateStyle = .short
 
             let timeFormatter = DateFormatter()
-            timeFormatter.dateFormat = "HH:mm"
+            timeFormatter.timeStyle = .short
             
             // 合并所有记录（根据 recordType 筛选）
             struct TimelineEntry: Comparable {
@@ -250,30 +273,12 @@ struct PDFExportService {
             let typeMedication = String(localized: "pdf.type_medication")
             let typeMeal = String(localized: "pdf.type_meal")
             
-            switch recordType {
-            case .all:
-                entries += records.map { TimelineEntry(timestamp: $0.timestamp, type: typeGlucose, data: $0) }
-                entries += medications.map { TimelineEntry(timestamp: $0.timestamp, type: typeMedication, data: $0) }
-                entries += meals.map { TimelineEntry(timestamp: $0.timestamp, type: typeMeal, data: $0) }
-            case .glucoseOnly:
-                entries = records.map { TimelineEntry(timestamp: $0.timestamp, type: typeGlucose, data: $0) }
-            case .medicationOnly:
-                entries = medications.map { TimelineEntry(timestamp: $0.timestamp, type: typeMedication, data: $0) }
-            case .mealOnly:
-                entries = meals.map { TimelineEntry(timestamp: $0.timestamp, type: typeMeal, data: $0) }
-            }
-            
+            entries += records.map { TimelineEntry(timestamp: $0.timestamp, type: typeGlucose, data: $0) }
+            entries += medications.map { TimelineEntry(timestamp: $0.timestamp, type: typeMedication, data: $0) }
+            entries += meals.map { TimelineEntry(timestamp: $0.timestamp, type: typeMeal, data: $0) }
             entries.sort()
 
             for entry in entries {
-                // 检查是否需要新页
-                if yOffset > pageHeight - 80 {
-                    // 页脚免责声明
-                    drawDisclaimer(context: context, pageWidth: pageWidth, pageHeight: pageHeight, margin: margin)
-                    context.beginPage()
-                    yOffset = margin
-                }
-
                 xOffset = margin
                 let date = dateFormatter.string(from: entry.timestamp)
                 let time = timeFormatter.string(from: entry.timestamp)
@@ -294,22 +299,22 @@ struct PDFExportService {
                             } else {
                                 thresholdStatus = ""
                             }
-                            thresholdRangeStr = " (\(String(format: "%.1f", range.low))-\(String(format: "%.1f", range.high)))"
+                            thresholdRangeStr = " (\(formattedRange(range, unit: unit)))"
                         } else {
                             thresholdStatus = ""
                             thresholdRangeStr = ""
                         }
                         
                         let value = "\(record.displayValue(in: unit))\(thresholdStatus) \(unit.rawValue)"
-                        let context = settings?.displayName(for: record.sceneTagId) 
-                            ?? MealContext(rawValue: record.sceneTagId)?.defaultDisplayName 
+                        let context = settings?.displayName(for: record.sceneTagId)
+                            ?? MealContext(rawValue: record.sceneTagId)?.localizedDisplayName
                             ?? String(localized: "pdf.other")
                         let contextWithRange = context + thresholdRangeStr
                         rowData += [typeGlucose, value, contextWithRange, record.note ?? ""]
                     }
                 } else if entry.type == typeMedication {
                     if let medication = entry.data as? MedicationRecord {
-                        let medType = medication.medicationType.displayName
+                        let medType = medication.medicationType.localizedDisplayName
                         let name = medication.name.isEmpty ? medType : medication.name
                         let dosage = medication.displayDosage
                         rowData += [typeMedication, name, dosage, medication.note ?? ""]
@@ -317,18 +322,28 @@ struct PDFExportService {
                 } else if entry.type == typeMeal {
                     if let meal = entry.data as? MealRecord {
                         let description = meal.mealDescription.isEmpty ? String(localized: "pdf.meal_record") : meal.mealDescription
-                        let carbLevel = meal.carbLevel.displayName
+                        let carbLevel = meal.carbLevel.localizedDisplayName
                         let photoMark = meal.hasPhoto ? " 📷" : ""
                         rowData += [typeMeal, description, carbLevel + photoMark, meal.note ?? ""]
                     }
                 }
 
+                let height = rowData.enumerated().map { column, value in
+                    value.boundingRect(with: CGSize(width: colWidths[column] - 5, height: .greatestFiniteMagnitude),
+                                       options: .usesLineFragmentOrigin, attributes: rowAttributes, context: nil).height
+                }.max() ?? 16
+                let rowHeight = min(max(18, ceil(height) + 5), pageHeight - margin - 72)
+                if yOffset + rowHeight > pageHeight - 70 {
+                    drawDisclaimer(context: context, pageWidth: pageWidth, pageHeight: pageHeight, margin: margin)
+                    context.beginPage()
+                    yOffset = margin
+                }
                 for (i, text) in rowData.enumerated() {
-                    let rect = CGRect(x: xOffset, y: yOffset, width: colWidths[i] - 5, height: 16)
+                    let rect = CGRect(x: xOffset, y: yOffset, width: colWidths[i] - 5, height: rowHeight - 2)
                     text.draw(in: rect, withAttributes: rowAttributes)
                     xOffset += colWidths[i]
                 }
-                yOffset += 18
+                yOffset += rowHeight
             }
 
             // 8. 参考文献
@@ -418,7 +433,7 @@ struct PDFExportService {
         let monthMedications = medications.filter { $0.timestamp >= monthStart && $0.timestamp < monthEnd }
 
         let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "yyyy-MM"  // 使用通用格式
+        dateFormatter.setLocalizedDateFormatFromTemplate("yMMMM")
         let monthString = dateFormatter.string(from: month)
 
         let pdfRenderer = UIGraphicsPDFRenderer(
@@ -478,19 +493,19 @@ struct PDFExportService {
                 let avgPerDay = daysWithRecords > 0 ? Double(monthRecords.count) / Double(daysWithRecords) : 0
 
                 let metrics: [(String, String)] = [
-                    (String(localized: "pdf.total_records"), "\(monthRecords.count) 次（\(daysWithRecords) 天有记录，日均 \(String(format: "%.1f", avgPerDay)) 次）"),
+                    (String(localized: "pdf.total_records"), String(format: String(localized: "pdf.record_count"), locale: .current, monthRecords.count, daysWithRecords, avgPerDay)),
                     (String(localized: "statistics.average"), "\(GlucoseUnitConverter.displayString(mmolLValue: avg, in: unit)) \(unit.rawValue)"),
-                    (String(localized: "statistics.eA1C"), String(format: "%.1f%%", a1c)),
-                    (String(localized: "statistics.tir"), String(format: "%.1f%%", tir)),
-                    ("TAR", String(format: "%.1f%%", tar)),
-                    ("TBR", String(format: "%.1f%%", tbr)),
-                    (String(localized: "statistics.cv"), cv != nil ? String(format: "%.1f%%", cv!) : String(localized: "common.insufficient_data")),
-                    (String(localized: "pdf.medication_days").replacingOccurrences(of: "：%d 天", with: ""), "\(Set(monthMedications.map { calendar.startOfDay(for: $0.timestamp) }).count) 天")
+                    (String(localized: "statistics.eA1C"), String(format: "%.1f%%", locale: .current, a1c)),
+                    (String(localized: "statistics.tir"), String(format: "%.1f%%", locale: .current, tir)),
+                    (String(localized: "statistics.above_range"), String(format: "%.1f%%", locale: .current, tar)),
+                    (String(localized: "statistics.below_range"), String(format: "%.1f%%", locale: .current, tbr)),
+                    (String(localized: "statistics.cv"), cv != nil ? String(format: "%.1f%%", locale: .current, cv!) : String(localized: "common.insufficient_data")),
+                    (String(localized: "weekly.medication_days"), "\(Set(monthMedications.map { calendar.startOfDay(for: $0.timestamp) }).count)")
                 ]
 
                 for (label, value) in metrics {
                     label.draw(at: CGPoint(x: margin, y: yOffset), withAttributes: metricAttrs)
-                    value.draw(at: CGPoint(x: margin + 130, y: yOffset), withAttributes: metricValueAttrs)
+                    value.draw(at: CGPoint(x: margin + 180, y: yOffset), withAttributes: metricValueAttrs)
                     yOffset += 18
                 }
             } else {
@@ -534,7 +549,8 @@ struct PDFExportService {
             // 渲染箱线图
             if monthRecords.count >= 20, let boxPlotImage = ChartSnapshotService.renderBoxPlotChart(
                 records: monthRecords,
-                settings: settings
+                settings: settings,
+                unit: unit
             ) {
                 boxPlotImage.draw(in: CGRect(x: margin, y: yOffset, width: contentWidth, height: 220))
                 yOffset += 240  // 增加间距，避免重叠
@@ -571,7 +587,7 @@ struct PDFExportService {
                 String(localized: "pdf.compliance_rate_header"),
                 String(localized: "pdf.threshold_range_header")
             ]
-            let tagColWidths: [CGFloat] = [70, 50, 70, 60, contentWidth - 250]
+            let tagColWidths: [CGFloat] = [134, 68, 95, 72, contentWidth - 369]
             var xOff = margin
             for (i, h) in tagHeaders.enumerated() {
                 h.draw(at: CGPoint(x: xOff, y: yOffset), withAttributes: headerAttrs)
@@ -600,7 +616,7 @@ struct PDFExportService {
                     "\(tagRecords.count)",
                     "\(GlucoseUnitConverter.displayString(mmolLValue: avg, in: unit)) \(unit.rawValue)",
                     String(format: "%.0f%%", tir),
-                    "\(String(format: "%.1f", range.low))–\(String(format: "%.1f", range.high))"
+                    "\(formattedRange(range, unit: unit)) \(unit.rawValue)"
                 ]
 
                 xOff = margin
@@ -626,7 +642,7 @@ struct PDFExportService {
                 yOffset = margin
             }
 
-            String(localized: "pdf.scene_distribution").draw(at: CGPoint(x: margin, y: yOffset), withAttributes: sectionAttrs)
+            "\(String(localized: "pdf.scene_distribution")) (\(unit.rawValue))".draw(at: CGPoint(x: margin, y: yOffset), withAttributes: sectionAttrs)
             yOffset += 24
 
             let sceneHeaders = [
@@ -637,7 +653,7 @@ struct PDFExportService {
                 String(localized: "pdf.min_header"),
                 String(localized: "pdf.max_header")
             ]
-            let sceneColWidths: [CGFloat] = [70, 50, 60, 100, 60, contentWidth - 340]
+            let sceneColWidths: [CGFloat] = [134, 66, 66, 102, 62, contentWidth - 430]
             xOff = margin
             for (i, h) in sceneHeaders.enumerated() {
                 h.draw(at: CGPoint(x: xOff, y: yOffset), withAttributes: headerAttrs)
@@ -684,10 +700,10 @@ struct PDFExportService {
                 let rowData = [
                     tagName,
                     "\(count)",
-                    String(format: "%.1f", median),
-                    "\(String(format: "%.1f", q1))–\(String(format: "%.1f", q3))",
-                    String(format: "%.1f", sorted.first ?? 0),
-                    String(format: "%.1f", sorted.last ?? 0)
+                    GlucoseUnitConverter.displayString(mmolLValue: median, in: unit),
+                    "\(GlucoseUnitConverter.displayString(mmolLValue: q1, in: unit))–\(GlucoseUnitConverter.displayString(mmolLValue: q3, in: unit))",
+                    GlucoseUnitConverter.displayString(mmolLValue: sorted.first ?? 0, in: unit),
+                    GlucoseUnitConverter.displayString(mmolLValue: sorted.last ?? 0, in: unit)
                 ]
 
                 xOff = margin
@@ -713,7 +729,7 @@ struct PDFExportService {
                 yOffset = margin
             }
 
-            String(localized: "pdf.meal_pairing").draw(at: CGPoint(x: margin, y: yOffset), withAttributes: sectionAttrs)
+            "\(String(localized: "pdf.meal_pairing")) (\(unit.rawValue))".draw(at: CGPoint(x: margin, y: yOffset), withAttributes: sectionAttrs)
             yOffset += 24
 
             let fastingRecords = monthRecords.filter { $0.thresholdGroup(from: settings) == .fasting }
@@ -742,9 +758,9 @@ struct PDFExportService {
                     String(localized: "pdf.pair_count"),
                     String(localized: "pdf.avg_rise"),
                     String(localized: "pdf.max_rise"),
-                    String(localized: "pdf.over_3_count")
+                    String(format: String(localized: "pdf.over_3_count"), GlucoseUnitConverter.displayString(mmolLValue: 3.0, in: unit) + " " + unit.rawValue)
                 ]
-                let pairColWidths: [CGFloat] = [60, 50, 70, 70, contentWidth - 250]
+                let pairColWidths: [CGFloat] = [137, 50, 88, 95, contentWidth - 370]
                 xOff = margin
                 for (i, h) in pairHeaders.enumerated() {
                     h.draw(at: CGPoint(x: xOff, y: yOffset), withAttributes: headerAttrs)
@@ -755,14 +771,14 @@ struct PDFExportService {
                 for (tagName, spikes) in pairSpikes.sorted(by: { $0.key < $1.key }) {
                     let avgSpike = spikes.reduce(0, +) / Double(spikes.count)
                     let maxSpike = spikes.max() ?? 0
-                    let overCount = spikes.filter { $0 > 3.0 }.count
+                    let overCount = spikes.filter { GlucoseCalculator.exceedsMealRiseThreshold($0) }.count
 
                     let rowData = [
                         tagName,
                         "\(spikes.count)",
-                        String(format: "+%.1f", avgSpike),
-                        String(format: "+%.1f", maxSpike),
-                        "\(overCount) 次（\(String(format: "%.0f%%", Double(overCount) / Double(spikes.count) * 100))）"
+                        WeeklyReportSummary.displayChange(avgSpike, unit: unit),
+                        WeeklyReportSummary.displayChange(maxSpike, unit: unit),
+                        "\(overCount) (\((Double(overCount) / Double(spikes.count)).formatted(.percent.precision(.fractionLength(0)))))"
                     ]
 
                     xOff = margin
@@ -803,10 +819,14 @@ struct PDFExportService {
     ) -> String {
         var csv = String(localized: "pdf.csv_header") + "\n"
 
+        // CSV uses stable machine-readable dates and decimal points in all regions.
+        let csvLocale = Locale(identifier: "en_US_POSIX")
         let dateFormatter = DateFormatter()
+        dateFormatter.locale = csvLocale
         dateFormatter.dateFormat = "yyyy-MM-dd"
 
         let timeFormatter = DateFormatter()
+        timeFormatter.locale = csvLocale
         timeFormatter.dateFormat = "HH:mm"
 
         // 使用内部常量作为类型标识，与本地化显示文字解耦
@@ -860,60 +880,40 @@ struct PDFExportService {
             default:               localizedType = String(localized: "pdf.other")
             }
 
-            var row = "\(localizedType),\(date),\(time),"
-            
-            switch entry.type {
-            case typeGlucose:
-                if let record = entry.data as? GlucoseRecord {
-                    let value = record.displayValue(in: unit)
-                    
-                    // 计算阈值状态和范围
-                    let thresholdStatus: String
-                    let thresholdRange: String
-                    if let settings {
-                        let range = settings.thresholdRange(for: record.sceneTagId)
-                        if record.value > range.high {
-                            thresholdStatus = String(localized: "pdf.threshold_high")
-                        } else if record.value < range.low {
-                            thresholdStatus = String(localized: "pdf.threshold_low")
-                        } else {
-                            thresholdStatus = String(localized: "pdf.threshold_normal")
-                        }
-                        thresholdRange = "\(String(format: "%.1f", range.low))-\(String(format: "%.1f", range.high))"
+            var fields = [localizedType, date, time] + Array(repeating: "", count: 11)
+            switch entry.data {
+            case let record as GlucoseRecord:
+                fields[3] = GlucoseUnitConverter.displayString(mmolLValue: record.value, in: unit, locale: csvLocale)
+                fields[4] = unit.rawValue
+                if let settings {
+                    let range = settings.thresholdRange(for: record.sceneTagId)
+                    if record.value > range.high {
+                        fields[5] = String(localized: "pdf.threshold_high")
+                    } else if record.value < range.low {
+                        fields[5] = String(localized: "pdf.threshold_low")
                     } else {
-                        thresholdStatus = ""
-                        thresholdRange = ""
+                        fields[5] = String(localized: "pdf.threshold_normal")
                     }
-                    
-                    let context = settings?.displayName(for: record.sceneTagId) 
-                        ?? MealContext(rawValue: record.sceneTagId)?.defaultDisplayName 
-                        ?? String(localized: "pdf.other")
-                    let note = record.note?.replacingOccurrences(of: ",", with: "，") ?? ""
-                    row += "\(value),\(unit.rawValue),\(thresholdStatus),\(thresholdRange),\(context),,,,,\(note)"
+                    fields[6] = formattedRange(range, unit: unit, locale: csvLocale)
                 }
-                
-            case typeMedication:
-                if let medication = entry.data as? MedicationRecord {
-                    let medType = medication.medicationType.localizedDisplayName
-                    let name = medication.name.isEmpty ? "-" : medication.name
-                    let dosage = medication.displayDosage
-                    let note = medication.note?.replacingOccurrences(of: ",", with: "，") ?? ""
-                    row += ",,,,,,\(medType),\(name),\(dosage),,,\(note)"
-                }
-                
-            case typeMeal:
-                if let meal = entry.data as? MealRecord {
-                    let description = meal.mealDescription.isEmpty ? "-" : meal.mealDescription.replacingOccurrences(of: ",", with: "，")
-                    let carbLevel = meal.carbLevel.localizedDisplayName + (meal.hasPhoto ? " \(String(localized: "pdf.has_photo"))" : "")
-                    let note = meal.note?.replacingOccurrences(of: ",", with: "，") ?? ""
-                    row += ",,,,,,,,,\(description),\(carbLevel),\(note)"
-                }
-                
+                fields[7] = settings?.displayName(for: record.sceneTagId)
+                    ?? MealContext(rawValue: record.sceneTagId)?.localizedDisplayName
+                    ?? String(localized: "pdf.other")
+                fields[13] = record.note ?? ""
+            case let medication as MedicationRecord:
+                fields[8] = medication.medicationType.localizedDisplayName
+                fields[9] = medication.name.isEmpty ? "-" : medication.name
+                fields[10] = medication.dosage.formatted(.number.locale(csvLocale).grouping(.never))
+                    + " " + medication.medicationType.unitLabel(for: medication.dosage)
+                fields[13] = medication.note ?? ""
+            case let meal as MealRecord:
+                fields[11] = meal.mealDescription.isEmpty ? "-" : meal.mealDescription
+                fields[12] = meal.carbLevel.localizedDisplayName + (meal.hasPhoto ? " \(String(localized: "pdf.has_photo"))" : "")
+                fields[13] = meal.note ?? ""
             default:
-                break
+                continue
             }
-            
-            csv += row + "\n"
+            csv += fields.map(csvField).joined(separator: ",") + "\n"
         }
 
         return csv
@@ -923,11 +923,11 @@ struct PDFExportService {
     
     /// 生成周报告 PDF
     static func generateWeeklyReport(
-        records: [GlucoseRecord],
-        medications: [MedicationRecord],
-        meals: [MealRecord],
+        records allRecords: [GlucoseRecord],
+        medications allMedications: [MedicationRecord],
+        meals allMeals: [MealRecord],
         settings: UserSettings,
-        weekStart: Date,
+        week: ReportWeek,
         unit: GlucoseUnit
     ) -> Data {
         let pageWidth: CGFloat = 595.2
@@ -935,13 +935,14 @@ struct PDFExportService {
         let margin: CGFloat = 40.0
         let contentWidth = pageWidth - margin * 2
         
-        let calendar = Calendar.current
-        let weekEnd = calendar.date(byAdding: .day, value: 7, to: weekStart)!
-        
-        let dateFormatter = DateFormatter()
-        dateFormatter.locale = Locale(identifier: "zh_CN")
-        dateFormatter.dateFormat = "M月d日"
-        let weekString = "\(dateFormatter.string(from: weekStart)) - \(dateFormatter.string(from: calendar.date(byAdding: .day, value: -1, to: weekEnd)!))"
+        let calendar = week.calendar
+        let records = allRecords.filter { week.contains($0.timestamp) }
+        let medications = allMedications.filter { week.contains($0.timestamp) }
+        let meals = allMeals.filter { week.contains($0.timestamp) }
+        let summary = WeeklyReportSummary(week: week, readings: records.map {
+            WeeklyReportReading(date: $0.timestamp, mmolL: $0.value, sceneID: $0.sceneTagId)
+        }, range: settings.thresholdRange(for:))
+        let weekString = week.dateLabel()
         
         let pdfRenderer = UIGraphicsPDFRenderer(
             bounds: CGRect(x: 0, y: 0, width: pageWidth, height: pageHeight)
@@ -984,54 +985,82 @@ struct PDFExportService {
                 .foregroundColor: UIColor.label
             ]
             
-            if let avg = GlucoseCalculator.estimatedAverageGlucose(records: records) {
-                let tir = GlucoseCalculator.contextualTimeInRange(records: records, settings: settings)
+            if let avg = summary.average, let fraction = summary.inRangeFraction {
                 let cv = GlucoseCalculator.coefficientOfVariation(records: records)
-                
-                let daysWithRecords = Set(records.map { calendar.startOfDay(for: $0.timestamp) }).count
-                let avgPerDay = daysWithRecords > 0 ? Double(records.count) / Double(daysWithRecords) : 0
-                
                 let medicationDays = Set(medications.map { calendar.startOfDay(for: $0.timestamp) }).count
                 let mealDays = Set(meals.map { calendar.startOfDay(for: $0.timestamp) }).count
-                
+
+                String(format: String(localized: "weekly.coverage"), summary.recordCount, summary.recordedDays)
+                    .draw(at: CGPoint(x: margin, y: yOffset), withAttributes: metricAttrs)
+                yOffset += 18
                 let metrics: [(String, String)] = [
-                    (String(localized: "pdf.record_days"), "\(daysWithRecords) 天（日均 \(String(format: "%.1f", avgPerDay)) 次）"),
                     (String(localized: "statistics.average"), "\(GlucoseUnitConverter.displayString(mmolLValue: avg, in: unit)) \(unit.rawValue)"),
-                    (String(localized: "statistics.tir"), String(format: "%.1f%%", tir)),
-                    (String(localized: "statistics.cv"), cv != nil ? String(format: "%.1f%%", cv!) : String(localized: "common.insufficient_data")),
-                    (String(localized: "pdf.medication_days").replacingOccurrences(of: "：%d 天", with: ""), "\(medicationDays) 天"),
-                    (String(localized: "pdf.meal_records"), "\(mealDays) 天")
+                    (String(localized: "statistics.tir"), fraction.formatted(.percent.precision(.fractionLength(1)))),
+                    (String(localized: "statistics.cv"), cv.map { String(format: "%.1f%%", locale: .current, $0) } ?? String(localized: "common.insufficient_data")),
+                    (String(localized: "weekly.medication_days"), "\(medicationDays)"),
+                    (String(localized: "weekly.meal_days"), "\(mealDays)")
                 ]
                 
                 for (label, value) in metrics {
                     label.draw(at: CGPoint(x: margin, y: yOffset), withAttributes: metricAttrs)
-                    value.draw(at: CGPoint(x: margin + 120, y: yOffset), withAttributes: metricAttrs)
+                    value.draw(at: CGPoint(x: margin + 180, y: yOffset), withAttributes: metricAttrs)
                     yOffset += 18
                 }
             } else {
-                String(localized: "pdf.no_records").draw(at: CGPoint(x: margin, y: yOffset), withAttributes: metricAttrs)
+                String(localized: "weekly.empty").draw(at: CGPoint(x: margin, y: yOffset), withAttributes: metricAttrs)
                 yOffset += 18
             }
-            
+            let detailAttrs: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 10), .foregroundColor: UIColor.darkGray]
+            String(localized: "weekly.personal.method")
+                .draw(in: CGRect(x: margin, y: yOffset + 2, width: contentWidth, height: 32), withAttributes: detailAttrs)
+            yOffset += 34
+            drawLine(context: context, y: yOffset, x: margin, width: contentWidth)
+            yOffset += 16
+
+            guard !records.isEmpty else {
+                drawReferences(context: context, yOffset: &yOffset, pageWidth: pageWidth, pageHeight: pageHeight, margin: margin)
+                drawDisclaimer(context: context, pageWidth: pageWidth, pageHeight: pageHeight, margin: margin)
+                return
+            }
+
+            String(localized: "pdf.meal_pairing").draw(at: CGPoint(x: margin, y: yOffset), withAttributes: sectionAttrs)
+            yOffset += 23
+            if summary.pairs.isEmpty {
+                String(localized: "weekly.pairing.empty")
+                    .draw(at: CGPoint(x: margin, y: yOffset), withAttributes: metricAttrs)
+                yOffset += 18
+            } else {
+                String(localized: "weekly.pairing.method")
+                    .draw(in: CGRect(x: margin, y: yOffset, width: contentWidth, height: 30), withAttributes: detailAttrs)
+                yOffset += 32
+                let pairDate = DateFormatter()
+                pairDate.calendar = calendar
+                pairDate.timeZone = calendar.timeZone
+                pairDate.setLocalizedDateFormatFromTemplate("MMMd")
+                for pair in summary.pairs {
+                    if yOffset + 20 > pageHeight - 70 {
+                        drawDisclaimer(context: context, pageWidth: pageWidth, pageHeight: pageHeight, margin: margin)
+                        context.beginPage()
+                        yOffset = margin
+                        String(localized: "pdf.meal_pairing")
+                            .draw(at: CGPoint(x: margin, y: yOffset), withAttributes: sectionAttrs)
+                        yOffset += 23
+                    }
+                    let scene = MealContext(rawValue: pair.after.sceneID)?.localizedDisplayName ?? ""
+                    let values = String(format: String(localized: "weekly.pairing.values"),
+                                        GlucoseUnitConverter.displayString(mmolLValue: pair.before.mmolL, in: unit),
+                                        GlucoseUnitConverter.displayString(mmolLValue: pair.after.mmolL, in: unit),
+                                        unit.rawValue, WeeklyReportSummary.displayChange(pair.change, unit: unit))
+                    "\(pairDate.string(from: pair.after.date)) · \(scene) · \(values)"
+                        .draw(in: CGRect(x: margin, y: yOffset, width: contentWidth, height: 20), withAttributes: metricAttrs)
+                    yOffset += 18
+                }
+            }
             yOffset += 12
-            drawLine(context: context, y: yOffset, x: margin, width: contentWidth)
-            yOffset += 16
-            
-            // 周对比（如果有上周数据）
-            String(localized: "pdf.weekly_comparison").draw(at: CGPoint(x: margin, y: yOffset), withAttributes: sectionAttrs)
-            yOffset += 24
-            
-            // 这里需要传入所有记录以便筛选上周数据
-            // 由于当前方法签名只传入本周数据，这里显示提示
-            String(localized: "pdf.need_full_history").draw(at: CGPoint(x: margin, y: yOffset), withAttributes: metricAttrs)
-            yOffset += 24
-            
-            drawLine(context: context, y: yOffset, x: margin, width: contentWidth)
-            yOffset += 16
             
             // -- 图表部分 --
-            // 检查空间，确保至少有700pt的空间来绘制图表，避免被免责声明遮挡
-            if yOffset > pageHeight - 700 {
+            let chartHeight: CGFloat = records.count >= 20 ? 660 : (records.count >= 10 ? 420 : 150)
+            if yOffset + chartHeight > pageHeight - 70 {
                 drawDisclaimer(context: context, pageWidth: pageWidth, pageHeight: pageHeight, margin: margin)
                 context.beginPage()
                 yOffset = margin
@@ -1061,7 +1090,8 @@ struct PDFExportService {
             // 渲染箱线图
             if records.count >= 20, let boxPlotImage = ChartSnapshotService.renderBoxPlotChart(
                 records: records,
-                settings: settings
+                settings: settings,
+                unit: unit
             ) {
                 boxPlotImage.draw(in: CGRect(x: margin, y: yOffset, width: contentWidth, height: 220))
                 yOffset += 240  // 增加间距，避免重叠
@@ -1097,7 +1127,7 @@ struct PDFExportService {
                 String(localized: "pdf.average_header"),
                 String(localized: "pdf.compliance_rate_header")
             ]
-            let tagColWidths: [CGFloat] = [80, 60, 90, contentWidth - 230]
+            let tagColWidths: [CGFloat] = [137, 75, 104, contentWidth - 316]
             var xOff = margin
             for (i, h) in tagHeaders.enumerated() {
                 h.draw(at: CGPoint(x: xOff, y: yOffset), withAttributes: headerAttrs)
@@ -1107,6 +1137,11 @@ struct PDFExportService {
             
             let byTag = Dictionary(grouping: records) { $0.sceneTagId }
             for (tagId, tagRecords) in byTag.sorted(by: { $0.value.count > $1.value.count }) {
+                if yOffset + 18 > pageHeight - 70 {
+                    drawDisclaimer(context: context, pageWidth: pageWidth, pageHeight: pageHeight, margin: margin)
+                    context.beginPage()
+                    yOffset = margin
+                }
                 let tagName = settings.displayName(for: tagId)
                 let range = settings.thresholdRange(for: tagId)
                 let avg = tagRecords.reduce(0.0) { $0 + $1.value } / Double(tagRecords.count)

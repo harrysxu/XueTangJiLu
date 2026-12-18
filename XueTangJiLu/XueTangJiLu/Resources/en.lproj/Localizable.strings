@@ -12,7 +12,7 @@
 "today.summary" = "Today Summary";
 "today.records" = "Today Records";
 "today.average" = "Today Average";
-"today.tir" = "Time in Range";
+"today.tir" = "Readings in Range";
 "today.medication" = "Today Medication";
 "quick.glucose" = "Log Glucose";
 "quick.medication" = "Log Medicine";
@@ -24,7 +24,7 @@
 /* Dashboard */
 "dashboard.no_records_today" = "No records today";
 "dashboard.tap_add" = "Tap the buttons below to start recording";
-"dashboard.today_summary" = "%d records today, avg %@ %@, TIR %d%%";
+"dashboard.today_summary" = "%d records today, avg %@ %@, %d%% of readings in range";
 "dashboard.recorded_count" = "%d records today";
 "dashboard.times" = "times";
 "dashboard.medication_count" = "Medications";
@@ -34,7 +34,7 @@
 "dashboard.glucose.title" = "Glucose";
 "dashboard.medication.title" = "Medication";
 "dashboard.meal.title" = "Meal";
-"statistics.count" = "times";
+"statistics.count" = "Count";
 
 /* Record Input */
 "save.record" = "Save Record";
@@ -105,7 +105,7 @@
 "level.veryHigh" = "Very High";
 
 /* Medication */
-"med.rapid_insulin" = "Rapid Insulin";
+"med.rapid_insulin" = "Rapid-acting insulin";
 "med.long_insulin" = "Long-acting Insulin";
 "med.mixed_insulin" = "Mixed Insulin";
 "med.oral_medicine" = "Oral Medicine";
@@ -117,7 +117,7 @@
 "meal.carb_low" = "Low Carb";
 "meal.carb_medium" = "Medium Carb";
 "meal.carb_high" = "High Carb";
-"meal.record" = "Log Meal";
+"meal.record" = "Record Meal";
 "meal.carb_level" = "Carb Level";
 "meal.description" = "Meal Description";
 "meal.description.placeholder" = "e.g. Rice + vegetables + chicken";
@@ -126,7 +126,7 @@
 "statistics.title" = "Statistics";
 "statistics.average" = "Average Glucose";
 "statistics.eA1C" = "Estimated A1C";
-"statistics.tir" = "Time in Range";
+"statistics.tir" = "Readings in Range";
 "statistics.records" = "Record Count";
 "statistics.cv" = "Coefficient of Variation (CV%)";
 "statistics.cv.label" = "Coefficient of Variation";
@@ -164,21 +164,21 @@
 "profile.auto" = "Auto";
 
 /* Achievements */
-"achievement.streak" = "Streak";
+"achievement.streak" = "3-Day Streak";
 "achievement.first" = "First Record";
 "achievement.hundred" = "100 Records";
-"achievement.tir" = "Regular Logging";
+"achievement.tir" = "30 Records";
 
 /* Reminders */
-"reminder.title" = "Reminders";
+"reminder.title" = "Reminder Settings";
 "reminder.permission" = "Notification Permission";
 "reminder.enabled" = "Enabled";
 "reminder.enable" = "Enable";
 "reminder.measurement" = "Measurement Reminders";
 "reminder.inactivity" = "Inactivity Reminder";
-"reminder.interval" = "Interval";
+"reminder.interval" = "Remind me after not recording for";
 "reminder.off" = "Off";
-"reminder.save" = "Save Reminders";
+"reminder.save" = "Save";
 
 /* App Name */
 "app.name" = "Glucose Control Assistant";
@@ -193,7 +193,7 @@
 "disclaimer.item1" = "This app is a recording tool and cannot replace medical diagnosis";
 "disclaimer.item2" = "All data analysis is for reference only and does not constitute medical advice";
 "disclaimer.item3" = "Seek medical attention immediately if glucose levels are abnormal, follow doctor's advice";
-"disclaimer.item4" = "Immediately consume sugar if experiencing hypoglycemia, call emergency services if necessary";
+"disclaimer.item4" = "In case of hypoglycemia, follow your clinician’s emergency plan and call local emergency services if needed.";
 "disclaimer.description" = "Glucose Control Assistant helps you track and understand your glucose data, but should not be the sole basis for medical decisions. Regular check-ups and professional medical guidance are essential.";
 "disclaimer.navigation_title" = "Usage Notice";
 "disclaimer.accept" = "I Understand";
@@ -220,7 +220,7 @@
 "about.privacy.title" = "Privacy Policy";
 "about.disclaimer.title" = "Disclaimer";
 "about.privacy.content" = "Glucose Control Assistant Privacy Policy\n\nLast Updated: March 1, 2026\n\n1. Data Collection\nThis App does not collect personal information to developer-operated servers. Data is stored locally on your device by default. If you enable iCloud Sync, relevant data is stored in the CloudKit private database associated with your Apple Account.\n\n2. Data Storage\n• Local Storage: Records are saved in the local database on your device\n• iCloud Sync: Only when enabled, records sync across devices through Apple CloudKit private database\n• Apple Health: Blood glucose data is read or written only after you authorize access\n\n3. Data Security\n• Local data is protected by iOS system protections\n• iCloud data uses Apple's security mechanisms for transmission and storage\n• The App has no developer-operated server used to view or extract your health records\n\n4. Third-Party Services\nThis App does not integrate any third-party analytics, advertising, or tracking SDKs.\n\n5. Data Export & Deletion\n• Premium features can export PDF or CSV reports\n• You can delete records at any time\n• Deleting the App removes local data; iCloud and Apple Health data must be managed separately in their respective settings\n\n6. Contact Us\nFor privacy-related questions, please contact us through the App Store page.";
-"about.disclaimer.content" = "Disclaimer\n\nImportant Notice: Please read the following carefully before using this application.\n\n1. Not a Medical Device\nGlucose Control Assistant (XueTangJiLu) is a personal health data recording tool, not a medical device, and does not have medical diagnostic capabilities.\n\n2. No Medical Advice\nThis app does not provide any form of medical diagnosis, treatment advice, or medication guidance. Statistical data shown in the app (such as average glucose, time in range, etc.) are for reference only and should not be used as a basis for medical decisions.\n\n3. Consult Your Doctor\nBefore making any medical decisions, always consult your doctor or professional healthcare provider. Do not adjust medication dosages or treatment plans based solely on data from this app.\n\n4. Data Accuracy\nData recorded in this app is based on user manual input, and data accuracy is the user's responsibility. Please ensure that the glucose values you enter match your glucose meter readings.\n\n5. Emergency Situations\nIf you experience severe hypoglycemia, hyperglycemia, or other medical emergencies, immediately call emergency services or go to the nearest medical facility.\n\n6. Limitation of Liability\nTo the maximum extent permitted by law, the developer is not responsible for any direct or indirect damages arising from the use of this app.";
+"about.disclaimer.content" = "Disclaimer\n\nImportant Notice: Please read the following carefully before using this application.\n\n1. Not a Medical Device\nGlucose Control Assistant (XueTangJiLu) is a personal health data recording tool, not a medical device, and does not have medical diagnostic capabilities.\n\n2. No Medical Advice\nThis app does not provide any form of medical diagnosis, treatment advice, or medication guidance. Statistical data shown in the app (such as average glucose and the percentage of readings in range) are for reference only and should not be used as a basis for medical decisions.\n\n3. Consult Your Doctor\nBefore making any medical decisions, always consult your doctor or professional healthcare provider. Do not adjust medication dosages or treatment plans based solely on data from this app.\n\n4. Data Accuracy\nData recorded in this app is based on user manual input, and data accuracy is the user's responsibility. Please ensure that the glucose values you enter match your glucose meter readings.\n\n5. Emergency Situations\nIf you experience severe hypoglycemia, hyperglycemia, or other medical emergencies, immediately call emergency services or go to the nearest medical facility.\n\n6. Limitation of Liability\nTo the maximum extent permitted by law, the developer is not responsible for any direct or indirect damages arising from the use of this app.";
 
 /* Onboarding */
 "onboarding.welcome" = "Glucose Control Assistant";
@@ -230,18 +230,18 @@
 "onboarding.disclaimer" = "This app is for personal health data recording only and does not provide medical diagnosis or treatment advice. Please consult your doctor before making any medical decisions.";
 "onboarding.unit.title" = "Choose Your Unit";
 "onboarding.unit.subtitle" = "You can change this in Settings";
-"onboarding.unit.mmol_region" = "China/Europe";
-"onboarding.unit.mgdl_region" = "USA/Japan";
+"onboarding.unit.mmol_region" = "UK, Canada";
+"onboarding.unit.mgdl_region" = "US, Japan";
 "onboarding.edu.title" = "Learn Key Metrics";
 "onboarding.edu.subtitle" = "Help you understand your glucose data";
-"onboarding.edu.tir_title" = "TIR (Time in Range)";
-"onboarding.edu.tir_desc" = "The percentage of glucose records within the range you set.";
+"onboarding.edu.tir_title" = "Readings in Range";
+"onboarding.edu.tir_desc" = "The share of logged readings within the range you set, calculated by record count.";
 "onboarding.edu.cv_title" = "CV% (Coefficient of Variation)";
 "onboarding.edu.cv_desc" = "Helps observe variability in your glucose records.";
 "onboarding.health.title" = "Health Data Sync";
-"onboarding.health.subtitle" = "After connecting to Apple Health,\nyour glucose data will be automatically backed up to the system Health app.";
-"onboarding.health.benefit1" = "Data backup is more secure";
-"onboarding.health.benefit2" = "Data persists after app deletion";
+"onboarding.health.subtitle" = "With write access, new glucose readings are also saved in Apple Health.";
+"onboarding.health.benefit1" = "Change permissions at any time";
+"onboarding.health.benefit2" = "Check for duplicates with read access";
 "onboarding.health.benefit3" = "View with other health data";
 "onboarding.health.connect" = "Connect Health";
 "onboarding.health.skip" = "Maybe Later";
@@ -268,13 +268,13 @@
 "factory_reset.title" = "Factory Reset";
 "factory_reset.warning" = "Dangerous Operation";
 "factory_reset.description" = "This will permanently delete all data";
-"factory_reset.data_to_delete" = "Data to be deleted";
+"factory_reset.data_to_delete" = "Data to be Deleted";
 "factory_reset.glucose_records" = "Glucose Records";
 "factory_reset.meal_records" = "Meal Records";
 "factory_reset.medication_records" = "Medication Records";
 "factory_reset.custom_tags" = "Custom Tags";
 "factory_reset.total_items" = "Total: %d items";
-"factory_reset.what_will_reset" = "What will be reset";
+"factory_reset.what_will_reset" = "What Will Be Reset";
 "factory_reset.all_records" = "All glucose, meal, and medication records";
 "factory_reset.custom_scene_tags" = "Custom scene tags and annotation tags";
 "factory_reset.personal_settings" = "Personal settings like glucose unit and target ranges";
@@ -283,15 +283,15 @@
 "factory_reset.icloud_warning" = "⚠️ Data will be synced via iCloud, data on other devices will also be deleted";
 "factory_reset.confirm_input" = "Type the following to confirm";
 "factory_reset.type_to_confirm" = "Type: %@";
-"factory_reset.confirm_button" = "Confirm Reset";
+"factory_reset.confirm_button" = "Confirm Clear All Data";
 "factory_reset.first_warning_title" = "⚠️ First Confirmation";
-"factory_reset.first_warning_message" = "This will permanently delete %d records and all custom settings.\n\nThis action cannot be undone. Are you sure?";
+"factory_reset.first_warning_message" = "This will permanently delete %d records and all custom settings.\n\nData cannot be recovered after deletion. Are you sure?";
 "factory_reset.second_warning_title" = "⚠️ Final Confirmation";
-"factory_reset.second_warning_message" = "This is your last chance.\n\nOnce you tap \\\"Confirm Delete\\\", all data will be permanently deleted, including:\n• %d glucose records\n• %d meal records\n• %d medication records\n• All custom tags and settings\n\nThis action cannot be undone!";
+"factory_reset.second_warning_message" = "This is your last chance.\n\nAfter clicking \"Confirm Delete\", all data will be permanently deleted, including:\n• %d glucose records\n• %d meal records\n• %d medication records\n• All custom tags and settings\n\nThis action cannot be undone!";
 "factory_reset.confirm_delete" = "Confirm Delete";
 "factory_reset.think_again" = "Think Again";
-"factory_reset.complete_title" = "✅ Reset Complete";
-"factory_reset.complete_message" = "All local data has been cleared and settings restored to defaults.";
+"factory_reset.complete_title" = "✅ Clear Complete";
+"factory_reset.complete_message" = "All local history has been cleared and settings restored to defaults.";
 "factory_reset.required_text" = "Delete All Data";
 
 /* ThresholdGroup */
@@ -300,7 +300,8 @@
 "threshold.bedtime" = "Bedtime";
 
 /* MedicationType Units */
-"med.unit_insulin" = "Units(U)";
+"med.unit_insulin" = "units";
+"med.unit_insulin_one" = "unit";
 "med.unit_mg" = "mg";
 
 /* DisplayMode */
@@ -313,7 +314,7 @@
 "widget.no_data" = "No Data";
 "widget.7day_trend" = "7-Day Trend";
 "widget.data_insufficient" = "Insufficient Data";
-"widget.tir_label" = "Time in Range";
+"widget.tir_label" = "Readings in Range";
 
 /* Intent */
 "intent.glucose.description" = "Quickly record a glucose reading";
@@ -377,12 +378,12 @@
 /* Statistics - Additional */
 "statistics.time_range" = "Time Range";
 "statistics.filter_all" = "All";
-"statistics.records_near" = "Near %@";
+"statistics.records_near" = "%@";
 "statistics.glucose_distribution" = "Glucose Distribution";
 "statistics.below_range" = "Below Range";
 "statistics.in_range" = "In Range";
 "statistics.above_range" = "Above Range";
-"statistics.per_tag_tir" = "TIR by Scenario";
+"statistics.per_tag_tir" = "Readings in Range by Scenario";
 "statistics.tag_distribution" = "Glucose by Scenario";
 "statistics.meal_pair" = "Pre/Post Meal Pairs";
 "statistics.spike_hint" = "Spike > %@ highlighted";
@@ -395,7 +396,7 @@
 "statistics.flat" = "No change";
 "statistics.this_week" = "This Week";
 "statistics.last_week" = "Last Week";
-"statistics.tir_comparison" = "TIR";
+"statistics.tir_comparison" = "Readings in Range";
 "statistics.hourly_distribution" = "%@ Hourly Distribution";
 "statistics.insufficient_records_hourly" = "Need 3+ records for hourly distribution";
 "statistics.daily_trend" = "%@ Daily Trend";
@@ -403,8 +404,7 @@
 "statistics.date" = "Date";
 "statistics.avg" = "Avg";
 "statistics.range" = "Range";
-"statistics.count" = "Count";
-"statistics.in_range_short" = "TIR";
+"statistics.in_range_short" = "In Range";
 
 /* Log */
 "log.filter_records" = "Filter Records";
@@ -490,9 +490,6 @@
 
 /* Meal Record View */
 "meal.edit" = "Edit Meal";
-"meal.record" = "Record Meal";
-"meal.carb_level" = "Carb Level";
-"meal.description" = "Meal Description";
 "meal.description_placeholder" = "e.g. \"Rice + Vegetables + Chicken\"";
 "meal.photo.toggle" = "Add Photo";
 "meal.photo.camera" = "Camera";
@@ -500,24 +497,19 @@
 
 /* Unit Picker */
 "unit.title" = "Glucose Unit";
-"unit.mmol_region" = "Used in China, Europe, etc.";
-"unit.mgdl_region" = "Used in USA, Japan, etc.";
+"unit.mmol_region" = "For example, the UK and Canada";
+"unit.mgdl_region" = "For example, the US and Japan";
 
 /* Reminder Settings */
-"reminder.title" = "Reminder Settings";
 "reminder.notification_permission" = "Notification Permission";
-"reminder.enabled" = "Enabled";
 "reminder.disabled" = "Not Enabled";
 "reminder.enable_button" = "Enable";
 "reminder.measurement_reminders" = "Measurement Reminders";
 "reminder.inactivity_reminder" = "Inactivity Reminder";
-"reminder.interval" = "Reminder Interval";
-"reminder.off" = "Off";
-"reminder.hours_4" = "4 Hours";
-"reminder.hours_6" = "6 Hours";
-"reminder.hours_8" = "8 Hours";
-"reminder.hours_12" = "12 Hours";
-"reminder.save" = "Save Reminder Settings";
+"reminder.hours_4" = "4 hours";
+"reminder.hours_6" = "6 hours";
+"reminder.hours_8" = "8 hours";
+"reminder.hours_12" = "12 hours";
 "reminder.permission_alert" = "Notification Permission Required";
 "reminder.go_to_settings" = "Go to Settings";
 
@@ -530,10 +522,10 @@
 "pdf.start_date" = "Start Date";
 "pdf.end_date" = "End Date";
 "pdf.record_type" = "Record Type";
-"pdf.all_records" = "All Records";
-"pdf.glucose_only" = "Glucose Only";
-"pdf.medication_only" = "Medication Only";
-"pdf.meal_only" = "Meal Only";
+"pdf.all_records" = "All";
+"pdf.glucose_only" = "Glucose";
+"pdf.medication_only" = "Medication";
+"pdf.meal_only" = "Meals";
 "pdf.share_report" = "Share Report";
 "generating_report" = "Generating Report...";
 
@@ -581,13 +573,6 @@
 "factory_reset.cancel" = "Cancel";
 "factory_reset.danger_title" = "Dangerous Operation";
 "factory_reset.danger_description" = "This permanently deletes all App data; when iCloud Sync is enabled, cloud data will also be deleted";
-"factory_reset.data_to_delete" = "Data to be Deleted";
-"factory_reset.glucose_records" = "Glucose Records";
-"factory_reset.meal_records" = "Meal Records";
-"factory_reset.medication_records" = "Medication Records";
-"factory_reset.custom_tags" = "Custom Tags";
-"factory_reset.total_items" = "Total: %d items";
-"factory_reset.what_will_reset" = "What Will Be Reset";
 "factory_reset.all_records_item" = "All glucose, meal, and medication records";
 "factory_reset.custom_tags_item" = "Custom scene tags and annotation tags";
 "factory_reset.settings_item" = "Glucose unit, target ranges, and personalization";
@@ -597,17 +582,9 @@
 "factory_reset.icloud_sync_warning" = "Data will be synced and deleted via iCloud on all devices logged into the same account!";
 "factory_reset.confirm_input_prompt" = "Type the following to confirm";
 "factory_reset.type_to_confirm_prompt" = "Type: %@";
-"factory_reset.confirm_button" = "Confirm Clear All Data";
-"factory_reset.required_text" = "Delete All Data";
-"factory_reset.first_warning_title" = "⚠️ First Confirmation";
-"factory_reset.first_warning_message" = "This will permanently delete %d records and all custom settings.\n\nData cannot be recovered after deletion. Are you sure?";
 "factory_reset.think_again_button" = "Think Again";
 "factory_reset.continue_button" = "Continue";
-"factory_reset.second_warning_title" = "⚠️ Final Confirmation";
-"factory_reset.second_warning_message" = "This is your last chance.\n\nAfter clicking \"Confirm Delete\", all data will be permanently deleted, including:\n• %d glucose records\n• %d meal records\n• %d medication records\n• All custom tags and settings\n\nThis action cannot be undone!";
 "factory_reset.confirm_delete_button" = "Confirm Delete";
-"factory_reset.complete_title" = "✅ Clear Complete";
-"factory_reset.complete_message" = "All local history has been cleared and settings restored to defaults.";
 "factory_reset.done_button" = "Done";
 
 /* Sync Components */
@@ -625,31 +602,8 @@
 "sync.status.pending_changes" = "Pending changes";
 
 /* Reminder Settings */
-"reminder.title" = "Reminder Settings";
-"reminder.notification_permission" = "Notification Permission";
-"reminder.enabled" = "Enabled";
-"reminder.disabled" = "Not Enabled";
-"reminder.enable_button" = "Enable";
-"reminder.measurement_reminders" = "Measurement Reminders";
-"reminder.inactivity_reminder" = "Inactivity Reminder";
-"reminder.interval" = "Remind me after not recording for";
-"reminder.off" = "Off";
-"reminder.hours_4" = "4 hours";
-"reminder.hours_6" = "6 hours";
-"reminder.hours_8" = "8 hours";
-"reminder.hours_12" = "12 hours";
-"reminder.save" = "Save";
-"reminder.permission_alert" = "Notification Permission Required";
-"reminder.go_to_settings" = "Go to Settings";
 "reminder.cancel" = "Cancel";
 "reminder.permission_message" = "Please enable notification permission in System Settings";
-"reminder.before_breakfast" = "Before Breakfast";
-"reminder.after_breakfast" = "After Breakfast";
-"reminder.before_lunch" = "Before Lunch";
-"reminder.after_lunch" = "After Lunch";
-"reminder.before_dinner" = "Before Dinner";
-"reminder.after_dinner" = "After Dinner";
-"reminder.bedtime" = "Bedtime";
 "reminder.add_reminder" = "Add Reminder";
 "reminder.select_scene" = "Select Scene";
 "reminder.scene" = "Scene";
@@ -699,30 +653,23 @@
 "csv.filename_prefix" = "Glucose Records";
 
 /* Share Card */
-"share.title" = "Share Summary";
 "share.period_label" = "Period";
-"share.week" = "This Week";
-"share.month" = "This Month";
 "share.share_button" = "Share Card";
 
 /* PDF Export */
-"pdf.all_records" = "All Records";
-"pdf.glucose_only" = "Glucose Only";
-"pdf.medication_only" = "Medication Only";
-"pdf.meal_only" = "Meal Only";
 "pdf.disclaimer" = "⚠️ Important: This report is for reference only, not medical advice. Please consult your doctor";
 "pdf.report_title" = "Glucose Record Report";
 "pdf.report_period" = "Report Period: %@";
 "pdf.record_count" = "%d records (%d days, avg %.1f/day)";
 "pdf.average_glucose" = "Average Glucose: %@ %@";
 "pdf.estimated_a1c" = "Estimated A1C: %.1f%%";
-"pdf.tir" = "TIR: %.1f%%";
-"pdf.tar" = "TAR: %.1f%%";
-"pdf.tbr" = "TBR: %.1f%%";
-"pdf.cv" = "CV%%: %.1f%%";
-"pdf.cv_insufficient" = "CV%%: Insufficient data";
+"pdf.tir" = "Readings in range: %.1f%%";
+"pdf.tar" = "Readings above range: %.1f%%";
+"pdf.tbr" = "Readings below range: %.1f%%";
+"pdf.cv" = "Coefficient of variation (CV): %.1f%%";
+"pdf.cv_insufficient" = "CV%: Insufficient data";
 "pdf.medication_days" = "Medication Days: %d";
-"pdf.trend_chart" = "Trend Chart";
+"pdf.trend_chart" = "Glucose charts";
 "pdf.table_header_date" = "Date";
 "pdf.table_header_time" = "Time";
 "pdf.table_header_type" = "Type";
@@ -757,7 +704,7 @@
 "pdf.pair_count" = "Pairs";
 "pdf.avg_rise" = "Avg Rise";
 "pdf.max_rise" = "Max Rise";
-"pdf.over_3_count" = "Over 3.0 Count";
+"pdf.over_3_count" = "Above %@";
 "pdf.csv_header" = "Type,Date,Time,Glucose,Unit,Threshold Status,Threshold Range,Scene,Medication Type,Medication Name,Dose,Meal Description,Carb Level,Note";
 "pdf.threshold_high" = "High ↑";
 "pdf.threshold_low" = "Low ↓";
@@ -778,7 +725,7 @@
 
 /* Chart Accessibility */
 "chart.no_trend_data" = "No trend data";
-"chart.trend_summary" = "Glucose trend chart, %d data points, max %.1f, min %.1f, avg %.1f";
+"chart.trend_summary" = "Glucose trend, %d readings, high %@, low %@, average %@, unit %@";
 
 /* Date Range Picker */
 "date_range.start_date" = "Start Date";
@@ -811,7 +758,7 @@
 "subscription.duration.lifetime" = "Forever";
 "subscription.label.recommended" = "Recommended";
 "subscription.label.per_period" = "per period";
-"subscription.label.per_month" = "%@/mo";
+"subscription.label.per_month" = "About %@/mo";
 "subscription.header.title" = "Unlock Full Features";
 "subscription.header.subtitle" = "Advanced charts, iCloud sync, professional reports and more";
 "subscription.button.subscribe" = "Subscribe Now";
@@ -819,7 +766,7 @@
 "settings.save_error.message" = "Could not save display preferences. Please try again.";
 "subscription.button.buy_once" = "Buy Once";
 "subscription.button.one_time_info" = "One payment. Lifetime access. No automatic renewal.";
-"subscription.button.price_info" = "Price includes all taxes. Subscription auto-renews";
+"subscription.button.price_info" = "Your subscription renews automatically until canceled. To cancel, open Settings, tap your name, then tap Subscriptions.";
 "subscription.button.restore" = "Restore Purchases";
 "subscription.button.manage" = "Manage Subscription";
 "subscription.link.privacy" = "Privacy Policy";
@@ -829,6 +776,7 @@
 "subscription.status.premium" = "Premium Member";
 "subscription.summary.free" = "Currently using free version";
 "subscription.summary.lifetime" = "Lifetime member";
+"subscription.summary.separate_subscription" = "You also have an active subscription. Buying lifetime access does not cancel it.";
 "subscription.summary.expires" = "Expires";
 "subscription.summary.early_bird" = "Early bird";
 "subscription.upgrade.title" = "Unlock Premium Features";
@@ -893,7 +841,7 @@
 "home.stat.count" = "Count";
 "home.stat.today" = "Today";
 "home.stat.average" = "Average";
-"home.stat.tir" = "In Range";
+"home.stat.tir" = "Readings in Range";
 "home.no_records_a11y" = "No records";
 "home.latest_a11y" = "Latest glucose %@ %@, %@, %@";
 "home.add_record.a11y" = "Add glucose record";
@@ -975,7 +923,7 @@
 "sync.error.quota_full_message" = "Your iCloud storage is full. Data cannot be synced to the cloud. Local data is not affected. Sync will resume automatically after freeing up space.";
 "sync.error.quota.step1" = "Open Settings > tap Apple ID at the top > iCloud > Manage Account Storage";
 "sync.error.quota.step2" = "Delete unneeded iCloud backups, photos or app data";
-"sync.error.quota.step3" = "Or upgrade to iCloud+ for more storage (50GB for ¥6/month)";
+"sync.error.quota.step3" = "Check available iCloud+ storage plans and prices in Settings.";
 "sync.error.quota.step4" = "Reopen this app after clearing space, sync will resume automatically";
 "sync.error.auth.step1" = "Open the Settings app";
 "sync.error.auth.step2" = "Tap your Apple ID at the top";
@@ -994,3 +942,111 @@
 "sync.debug_title" = "Sync Debug";
 "sync.diagnostics_section" = "Diagnostic Tools";
 "sync.diagnostics_footer" = "Use diagnostic tools to check CloudKit configuration and sync issues";
+
+// Weekly report and illustrative preview
+"statistics.record_basis" = "By count";
+"weekly.personal.title" = "Personal Weekly Report";
+"weekly.personal.locked" = "Premium includes weekly reports and PDF export for your own readings.";
+"weekly.personal.method" = "The share of readings in range is based on record counts and your scenario ranges.";
+"weekly.sample.open" = "View Sample Weekly Report";
+"weekly.sample.title" = "Sample Weekly Report";
+"weekly.sample.notice" = "Fictional sample data · No personal readings";
+"weekly.sample.unit" = "Display unit";
+"weekly.sample.method" = "Calculated by count. %d of %d readings are in range.";
+"weekly.sample.ranges" = "Demo ranges are %1$@–%2$@ before meals and %3$@–%4$@ after meals (%5$@).";
+"weekly.sample.daily" = "Daily Reading Counts";
+"weekly.sample.day" = "Date";
+"weekly.sample.readings" = "Reading count";
+"weekly.sample.unpaired" = "%d unpaired readings are still included in the weekly totals.";
+"weekly.sample.disclaimer" = "For demonstration only. Please consult a clinician for diagnosis, medication, and treatment decisions.";
+"weekly.coverage" = "%d readings · %d days with records";
+"weekly.pairing.method" = "Pairs earlier and later readings for the same meal on the same day, up to 4 hours apart. Each reading is used once.";
+"weekly.pairing.values" = "%1$@ → %2$@ %3$@ (change %4$@)";
+"weekly.pairing.empty" = "No eligible before/after meal pairs this week.";
+"weekly.medication_days" = "Days with Medication";
+"weekly.meal_days" = "Days with Meal Records";
+"weekly.empty" = "No glucose readings this week";
+"weekly.unavailable" = "Week Unavailable";
+
+"factory_reset.complete_synced" = "Data cleared. Deletions synced to iCloud.";
+"factory_reset.complete_sync_pending" = "Local data cleared. Stay online and keep the app open while deletions sync to iCloud.";
+"factory_reset.syncing_deletion" = "Syncing deletions to iCloud…";
+
+"sync.error.quota_exceeded" = "iCloud is full. Manage your storage in Settings.";
+"sync.error.retry_network" = "Network unavailable. Retrying automatically.";
+"sync.error.retry_service" = "iCloud is unavailable. Retrying automatically.";
+"sync.error.retry_minutes" = "Too many requests. Retrying in %d min.";
+"sync.error.partial" = "Some data could not be synced.";
+"sync.error.version" = "Incompatible data version. Update the app.";
+"sync.error.conflict" = "Conflicting changes detected.";
+"sync.error.zone" = "Sync zone not found.";
+"sync.error.changed" = "Data changed on another device.";
+
+"network.cellular" = "Cellular";
+
+"record.edit_hint" = "Tap to edit or swipe to delete.";
+
+"metric.average_glucose.title" = "Average glucose";
+"metric.average_glucose.brief" = "The arithmetic mean of readings in the selected period.";
+"metric.average_glucose.formula" = "Sum of readings ÷ number of readings";
+"metric.average_glucose.meaning" = "The result depends on when and how often you measure. It cannot represent glucose between checks.";
+"metric.average_glucose.use" = "Review trends and measurement conditions with a clinician. The average alone cannot show how well treatment works.";
+"metric.estimated_a1c.title" = "Estimated A1C (eA1C)";
+"metric.estimated_a1c.brief" = "An estimate based on your average recorded glucose.";
+"metric.estimated_a1c.formula" = "eA1C (%) = (average [mg/dL] + 46.7) ÷ 28.7. Multiply mmol/L by 18.0182 first.";
+"metric.estimated_a1c.meaning" = "The timing and frequency of manual checks can bias this estimate. It cannot replace a lab A1C test and differs from GMI based on continuous monitoring.";
+"metric.estimated_a1c.use" = "Take your readings to your appointment and review lab results with your clinician. Do not change medication or treatment on your own.";
+"metric.time_in_range.title" = "Readings in range";
+"metric.time_in_range.brief" = "The percentage of readings within the target range.";
+"metric.time_in_range.formula" = "Readings in range ÷ all readings × 100%";
+"metric.time_in_range.meaning" = "Each reading counts once. This cannot measure how long glucose stays within range between checks.";
+"metric.time_in_range.use" = "Confirm targets with your clinician. Do not change treatment on your own.";
+"metric.coefficient_of_variation.title" = "Coefficient of variation (CV)";
+"metric.coefficient_of_variation.brief" = "How widely your readings vary relative to their mean.";
+"metric.coefficient_of_variation.formula" = "Standard deviation ÷ mean × 100%";
+"metric.coefficient_of_variation.meaning" = "Timing and frequency matter. Intermittent readings alone cannot establish the risk of disease or complications.";
+"metric.coefficient_of_variation.use" = "Review larger changes and the circumstances of those readings with your clinician.";
+"metric.time_above_range.title" = "Readings above range";
+"metric.time_above_range.brief" = "The share of readings above the upper limit.";
+"metric.time_above_range.formula" = "Readings above range ÷ all readings × 100%";
+"metric.time_above_range.meaning" = "Counts show neither unmeasured periods nor the duration above range.";
+"metric.time_above_range.use" = "Discuss higher readings and their context with your clinician.";
+"metric.time_below_range.title" = "Readings below range";
+"metric.time_below_range.brief" = "The share of readings below the lower limit.";
+"metric.time_below_range.formula" = "Readings below range ÷ all readings × 100%";
+"metric.time_below_range.meaning" = "Counts show neither unmeasured periods nor the duration below range.";
+"metric.time_below_range.use" = "Ask your clinician to review these readings. Do not adjust medication yourself. Seek immediate care for severe symptoms.";
+"metric.glucose_distribution.title" = "Glucose distribution";
+"metric.glucose_distribution.brief" = "Shares of readings below, within and above target.";
+"metric.glucose_distribution.meaning" = "Recorded values alone cannot replace continuous monitoring or medical assessment.";
+"metric.glucose_distribution.use" = "Discuss relevant times of day with your clinician. Do not change medication based on this chart.";
+"metric.per_tag_tir.title" = "Readings in range by context";
+"metric.per_tag_tir.brief" = "Each context uses its own target range.";
+"metric.per_tag_tir.formula" = "In-range readings in this context ÷ all readings in it × 100%";
+"metric.per_tag_tir.meaning" = "Targets may differ before and after meals. Consider the number of readings when comparing contexts.";
+"metric.per_tag_tir.use" = "Review targets, meals, activity and measurement times with your clinician.";
+"metric.meal_pair.title" = "Before and after meals";
+"metric.meal_pair.brief" = "Statistics estimates pairs using time and target groups.";
+"metric.meal_pair.formula" = "Change = after − before. For each post-meal reading, Statistics finds the closest earlier pre-meal group reading on the same day within 4 hours. Tag names are ignored.";
+"metric.meal_pair.meaning" = "Timing, meals, activity and medication can all affect the difference. A pair cannot establish a cause.";
+"metric.meal_pair.use" = "Check that the pair refers to one meal. Weekly reports also match the meal type and use each reading once. Ask your clinician to interpret the results before changing medication.";
+"metric.tag_distribution.title" = "Glucose by context";
+"metric.tag_distribution.brief" = "Box plots summarize readings in each context.";
+"metric.tag_distribution.formula" = "The bold line is the median, the box holds the middle 50% and the thin line spans the minimum and maximum. Pale green marks the target.";
+"metric.tag_distribution.meaning" = "A wider box indicates a larger spread among the middle half of readings.";
+"metric.tag_distribution.use" = "Compare typical values and spread alongside the sample size.";
+"metric.weekly_comparison.title" = "Weekly comparison";
+"metric.weekly_comparison.brief" = "Compare readings from this week and last week.";
+"metric.weekly_comparison.formula" = "Each week has its own average and percentage of readings in range.";
+"metric.weekly_comparison.meaning" = "Different measurement times and counts can affect the comparison. Changes alone cannot establish treatment effects.";
+"metric.weekly_comparison.use" = "Bring both weeks and the measurement details to your appointment.";
+"metric.hourly_distribution.title" = "Hourly distribution";
+"metric.hourly_distribution.brief" = "The heat map groups readings in this context by hour.";
+"metric.hourly_distribution.formula" = "Mean glucose and count of readings for each hour.";
+"metric.hourly_distribution.meaning" = "Empty hours cannot be assessed. The chart cannot predict risk.";
+"metric.hourly_distribution.use" = "Review times and measurement conditions with your clinician.";
+"metric.daily_trend.title" = "Daily trend";
+"metric.daily_trend.brief" = "Readings in the selected context, grouped by day.";
+"metric.daily_trend.formula" = "Daily mean, maximum, minimum, count and percentage of readings in range.";
+"metric.daily_trend.meaning" = "When and how often you check affects comparisons between days.";
+"metric.daily_trend.use" = "Use meal and activity notes to review daily readings at your appointment.";

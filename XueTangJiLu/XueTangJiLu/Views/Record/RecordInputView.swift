@@ -118,14 +118,14 @@ struct RecordInputView: View {
 
     private var valueInputSection: some View {
         VStack(spacing: AppConstants.Spacing.xs) {
-            TextField("0.0", text: $viewModel.inputText)
+            TextField(GlucoseUnitConverter.displayString(mmolLValue: 0, in: unit), text: $viewModel.inputText)
                 .keyboardType(unit.maxDecimalPlaces > 0 ? .decimalPad : .numberPad)
                 .multilineTextAlignment(.center)
                 .font(.glucoseDisplay)
                 .foregroundStyle(viewModel.inputText.isEmpty ? Color(.tertiaryLabel) : valueColor)
                 .focused($inputIsFocused)
                 .accessibilityRepresentation {
-                    Text(viewModel.inputText.isEmpty ? "0.0" : viewModel.inputText)
+                    Text(viewModel.inputText.isEmpty ? GlucoseUnitConverter.displayString(mmolLValue: 0, in: unit) : viewModel.inputText)
                         .accessibilityIdentifier("glucosePreview")
                 }
                 .onChange(of: viewModel.inputText) { _, newValue in
@@ -173,7 +173,7 @@ struct RecordInputView: View {
             ForEach(1...9, id: \.self) { digit in
                 keypadButton(label: "\(digit)", key: .digit(digit))
             }
-            keypadButton(label: unit.maxDecimalPlaces > 0 ? "." : "", key: .decimal)
+            keypadButton(label: unit.maxDecimalPlaces > 0 ? DecimalEntry.separator : "", key: .decimal)
                 .opacity(unit.maxDecimalPlaces > 0 ? 1 : 0)
                 .accessibilityHidden(unit.maxDecimalPlaces == 0)
             keypadButton(label: "0", key: .digit(0))

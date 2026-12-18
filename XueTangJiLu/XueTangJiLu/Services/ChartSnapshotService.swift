@@ -45,15 +45,13 @@ struct ChartSnapshotService {
         unit: GlucoseUnit,
         size: CGSize = CGSize(width: 515, height: 200)
     ) -> UIImage? {
-        @State var selectedPoint: ChartDataPoint? = nil
-        
         return snapshot(content: {
             TrendLineChart(
                 dataPoints: dataPoints,
                 targetLow: targetLow,
                 targetHigh: targetHigh,
                 unit: unit,
-                selectedPoint: $selectedPoint
+                selectedPoint: .constant(nil)
             )
             .frame(width: size.width, height: size.height)
             .background(Color.white)
@@ -96,7 +94,9 @@ struct ChartSnapshotService {
                     HStack(spacing: 8) {
                         Text(item.tagName)
                             .font(.system(size: 11))
-                            .frame(width: 80, alignment: .leading)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.78)
+                            .frame(width: 155, alignment: .leading)
                         
                         GeometryReader { geometry in
                             ZStack(alignment: .leading) {
@@ -191,6 +191,7 @@ struct ChartSnapshotService {
     static func renderBoxPlotChart(
         records: [GlucoseRecord],
         settings: UserSettings,
+        unit: GlucoseUnit,
         size: CGSize = CGSize(width: 515, height: 220)
     ) -> UIImage? {
         let byTag = Dictionary(grouping: records) { $0.sceneTagId }
@@ -248,7 +249,7 @@ struct ChartSnapshotService {
         let allValues = data.flatMap { [$0.min, $0.max] }
         let globalMin = allValues.min() ?? 0
         let globalMax = allValues.max() ?? 15
-        let valueRange = globalMax - globalMin
+        let valueRange = max(globalMax - globalMin, 0.1)
         
         return snapshot(content: {
             VStack(spacing: 6) {
@@ -256,7 +257,9 @@ struct ChartSnapshotService {
                     HStack(spacing: 8) {
                         Text(item.tagName)
                             .font(.system(size: 10))
-                            .frame(width: 70, alignment: .leading)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.78)
+                            .frame(width: 155, alignment: .leading)
                         
                         GeometryReader { geometry in
                             let width = geometry.size.width
@@ -299,7 +302,7 @@ struct ChartSnapshotService {
                         }
                         .frame(height: 22)
                         
-                        Text(String(format: "%.1f", item.median))
+                        Text(GlucoseUnitConverter.displayString(mmolLValue: item.median, in: unit))
                             .font(.system(size: 9))
                             .frame(width: 35, alignment: .trailing)
                     }

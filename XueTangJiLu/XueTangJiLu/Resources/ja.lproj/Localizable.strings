@@ -1,0 +1,996 @@
+"tab.dashboard" = "ホーム";
+"tab.log" = "記録";
+"tab.statistics" = "統計";
+"tab.profile" = "マイページ";
+
+"greeting.morning" = "おはようございます";
+"greeting.afternoon" = "こんにちは";
+"greeting.evening" = "こんばんは";
+
+"latest.glucose" = "最新の血糖値";
+
+"today.summary" = "今日のまとめ";
+"today.records" = "今日の記録";
+"today.average" = "今日の平均";
+"today.tir" = "範囲内の割合";
+"today.medication" = "今日の服薬";
+
+"quick.glucose" = "血糖値を記録";
+"quick.medication" = "服薬を記録";
+"quick.meal" = "食事を記録";
+
+"today.summary.card" = "今日のまとめ";
+
+"recent.records" = "最近の記録";
+
+"yesterday.records" = "昨日の記録";
+
+"dashboard.no_records_today" = "今日の記録はありません";
+"dashboard.tap_add" = "下のボタンから記録を始めましょう";
+"dashboard.today_summary" = "今日の記録は%d件、平均%@ %@、範囲内%d%%";
+"dashboard.recorded_count" = "今日の記録は%d件";
+"dashboard.times" = "回";
+"dashboard.medication_count" = "服薬";
+"dashboard.no_patterns_today" = "今日の傾向を示すには記録が足りません";
+"dashboard.recent_records" = "最近の記録";
+"dashboard.no_recent" = "記録なし";
+"dashboard.glucose.title" = "血糖値";
+"dashboard.medication.title" = "服薬";
+"dashboard.meal.title" = "食事";
+
+"statistics.count" = "記録数";
+
+"save.record" = "記録を保存";
+"save" = "保存";
+
+"add" = "追加";
+
+"cancel" = "キャンセル";
+
+"note" = "メモ";
+
+"hide.note" = "メモを隠す";
+
+"add.note.optional" = "メモを追加（任意）";
+
+"select.datetime" = "日時を選択";
+"select.time" = "時刻を選択";
+
+"done" = "完了";
+
+"note.exercise" = "運動後";
+"note.stress" = "ストレス";
+"note.sick" = "体調不良";
+"note.travel" = "旅行中";
+"note.snack" = "間食";
+"note.alcohol" = "飲酒";
+
+"meal.before_breakfast" = "朝食前";
+"meal.after_breakfast" = "朝食後";
+"meal.before_lunch" = "昼食前";
+"meal.after_lunch" = "昼食後";
+"meal.before_dinner" = "夕食前";
+"meal.after_dinner" = "夕食後";
+"meal.fasting" = "空腹時";
+"meal.bedtime" = "就寝前";
+"meal.other" = "その他";
+
+"sync.idle" = "同期の準備完了";
+"sync.syncing" = "同期中…";
+"sync.success" = "同期済み";
+"sync.failed" = "同期に失敗しました";
+"sync.offline" = "オフライン";
+"sync.settings.title" = "iCloud同期";
+"sync.settings.enable" = "iCloud同期を有効にする";
+"sync.settings.manual_sync" = "今すぐ同期";
+"sync.settings.last_sync" = "前回の同期";
+"sync.settings.wifi_only" = "Wi-Fi接続時のみ";
+"sync.error.not_signed_in" = "設定でiCloudにサインインしてください";
+"sync.error.network" = "ネットワークに接続できません";
+"sync.error.quota" = "iCloudストレージがいっぱいです";
+"sync.error.permission" = "iCloudへのアクセスを許可してください";
+"sync.account.available" = "サインイン済み";
+"sync.account.unavailable" = "未サインイン";
+"sync.history.title" = "同期履歴";
+"sync.history.empty" = "同期履歴はありません";
+"sync.reset.title" = "同期状態をリセット";
+"sync.reset.message" = "端末の同期キャッシュを消去し、iCloudからデータを再取得します。記録は削除されません。";
+"sync.event.download" = "iCloudからダウンロード";
+"sync.event.upload" = "iCloudにアップロード";
+"sync.event.setup" = "初期設定";
+"sync.count.glucose" = "血糖値%d件";
+"sync.count.medication" = "服薬%d件";
+"sync.count.meal" = "食事%d件";
+"sync.count.deleted_glucose" = "血糖値%d件を削除";
+"sync.count.deleted_medication" = "服薬%d件を削除";
+"sync.count.deleted_meal" = "食事%d件を削除";
+
+"level.low" = "低め";
+"level.normal" = "範囲内";
+"level.high" = "高め";
+"level.veryHigh" = "非常に高い";
+
+"med.rapid_insulin" = "超速効型インスリン";
+"med.long_insulin" = "持効型溶解インスリン";
+"med.mixed_insulin" = "混合型インスリン";
+"med.oral_medicine" = "内服薬";
+"med.other" = "その他";
+"med.save" = "服薬記録を保存";
+"med.name.placeholder" = "薬の名前（任意）";
+
+"meal.carb_low" = "炭水化物少なめ";
+"meal.carb_medium" = "炭水化物は普通量";
+"meal.carb_high" = "炭水化物多め";
+"meal.record" = "食事を記録";
+"meal.carb_level" = "炭水化物の量";
+"meal.description" = "食事内容";
+"meal.description.placeholder" = "例：ご飯、野菜、鶏肉";
+
+"statistics.title" = "統計";
+"statistics.average" = "平均血糖値";
+"statistics.eA1C" = "推定HbA1c";
+"statistics.tir" = "範囲内の割合";
+"statistics.records" = "記録数";
+"statistics.cv" = "変動係数（CV）";
+"statistics.cv.label" = "変動係数";
+"statistics.minmax" = "最高／最低";
+"statistics.ref.cv" = "参考値";
+"statistics.ref.tir" = "参考値";
+"statistics.weekly" = "週間比較";
+
+"profile.title" = "マイページ";
+"profile.nickname" = "血糖記録ユーザー";
+"profile.total" = "合計";
+"profile.days" = "日数";
+"profile.streak" = "連続日数";
+"profile.achievements" = "達成記録";
+"profile.preferences" = "環境設定";
+"profile.data" = "データ管理";
+"profile.about" = "このアプリについて";
+"profile.unit" = "血糖値の単位";
+"profile.target" = "目標範囲";
+"profile.reminders" = "リマインダー";
+"profile.smart_tag" = "スマートタグ";
+"profile.health" = "ヘルスケア";
+"profile.icloud" = "iCloud同期";
+"profile.export_pdf" = "PDFレポートを書き出す";
+"profile.export_csv" = "CSVデータを書き出す";
+"profile.share" = "まとめを共有";
+"profile.version" = "バージョン";
+"profile.privacy" = "プライバシーポリシー";
+"profile.disclaimer" = "免責事項";
+"profile.references" = "医学文献";
+"profile.rate" = "アプリを評価";
+"profile.connected" = "接続済み";
+"profile.connect" = "接続";
+"profile.auto" = "自動";
+
+"achievement.streak" = "3日連続";
+"achievement.first" = "初めての記録";
+"achievement.hundred" = "記録100件";
+"achievement.tir" = "記録30件";
+
+"reminder.title" = "リマインダー設定";
+"reminder.permission" = "通知の許可";
+"reminder.enabled" = "有効";
+"reminder.enable" = "有効にする";
+"reminder.measurement" = "測定リマインダー";
+"reminder.inactivity" = "未記録時の通知";
+"reminder.interval" = "記録がない場合の通知間隔";
+"reminder.off" = "オフ";
+"reminder.save" = "保存";
+
+"app.name" = "血糖記録アシスタント";
+
+"share.today_summary" = "今日の血糖値まとめ · %@";
+"share.period_summary" = "%@の血糖値まとめ";
+"share.disclaimer" = "記録は参考用です。医学的な助言ではありません。";
+
+"disclaimer.title" = "重要なお知らせ";
+"disclaimer.item1" = "このアプリは記録用のツールであり、医師の診断に代わるものではありません。";
+"disclaimer.item2" = "すべての分析は参考用で、医学的な助言ではありません。";
+"disclaimer.item3" = "血糖値に異常がある場合は速やかに受診し、医師の指示に従ってください。";
+"disclaimer.item4" = "低血糖時は医師の指示に従ってください。重い症状がある場合は、直ちに救急車を呼んでください。";
+"disclaimer.description" = "このアプリは血糖値の記録と振り返りを支援します。記録だけで医療上の判断をせず、定期的に受診し専門家の指導を受けてください。";
+"disclaimer.navigation_title" = "ご利用上の注意";
+"disclaimer.accept" = "確認しました";
+"disclaimer.item5" = "血糖値の分類に関する参考文献は「マイページ」の「医学文献」で確認できます。";
+"disclaimer.banner" = "参考情報です。医師の指示に従ってください。";
+"disclaimer.banner.references" = "参考文献を見る";
+
+"citation.view_sources" = "参考文献";
+
+"pdf.references_title" = "参考文献";
+
+"references.title" = "参考文献";
+"references.header" = "アプリ内の健康情報の出典を以下に示します。個人の記録用であり、診断、治療、服薬に関する助言は行いません。";
+"references.view_source" = "出典を見る";
+"references.disclaimer" = "上記は指標の学術的な出典です。診断や治療の助言ではありません。健康に関する質問は医療の専門家にご相談ください。";
+
+"reference.title.ada" = "ADA診療基準";
+"reference.title.hypoglycemia" = "低血糖に関する共同声明";
+"reference.title.tir" = "持続血糖測定における目標範囲内時間（TIR）の国際コンセンサス";
+"reference.title.ea1c" = "HbA1cと平均血糖値の関係";
+"reference.title.cv" = "血糖変動の文献";
+"reference.title.cds" = "中国糖尿病診療ガイドライン";
+"reference.title.idf" = "IDFの臨床勧告";
+
+"about.privacy.title" = "プライバシーポリシー";
+"about.disclaimer.title" = "免責事項";
+"about.privacy.content" = "血糖記録アシスタントのプライバシーポリシー\n\n最終更新日：2026年3月1日\n\n1. データの収集\n開発者が個人情報をサーバーに収集することはありません。データは通常、お使いの端末に保存されます。iCloud同期を有効にすると、Apple Accountに紐づくCloudKitのプライベートデータベースに関連データが保存されます。\n\n2. データの保存\n• 端末内：記録は端末のデータベースに保存されます。\n• iCloud：有効にした場合のみ、AppleのCloudKitプライベートデータベースを通じて端末間で同期します。\n• ヘルスケア：許可を得た場合のみ血糖値を読み書きします。\n\n3. データの保護\niOSの機能が端末内のデータを保護します。iCloudでの転送と保存にはAppleのセキュリティ機能が適用されます。開発者が健康記録を閲覧・取得するサーバーはありません。\n\n4. 外部サービス\n他社の分析、広告、追跡用SDKは使用していません。\n\n5. 書き出しと削除\nプレミアムではPDFやCSVを書き出せます。記録はいつでも削除できます。アプリを削除すると端末内のデータが消えます。iCloudとヘルスケアのデータはそれぞれの設定で管理してください。\n\n6. お問い合わせ\nプライバシーについてはApp Storeの製品ページからお問い合わせください。";
+"about.disclaimer.content" = "免責事項\n\nご利用前にお読みください。\n\n1. 医療機器ではありません\n血糖記録アシスタント（XueTangJiLu）は個人の健康データを記録するツールです。医療機器ではなく、診断機能はありません。\n\n2. 医学的な助言は行いません\n診断、治療や服薬の指導は行いません。平均血糖値や範囲内の記録の割合などは参考用です。医療上の判断には使用しないでください。\n\n3. 医師への相談\n医療上の判断を行う前に医師などにご相談ください。アプリのデータだけで薬の量や治療計画を変更しないでください。\n\n4. 正確性\n手入力したデータの正確性はご自身で確認し、測定器の値と照合してください。\n\n5. 緊急時\n重い低血糖や高血糖などの緊急時には、直ちに救急車を呼んでください。\n\n6. 責任の制限\n法律で認められる範囲で、開発者は利用による直接的・間接的損害に責任を負いません。";
+
+"onboarding.welcome" = "血糖記録アシスタント";
+"onboarding.slogan" = "血糖値を手軽に記録";
+"onboarding.start" = "始める";
+"onboarding.next" = "次へ";
+"onboarding.disclaimer" = "個人の健康記録用です。診断や治療の助言は行いません。医療上の判断は必ず医師にご相談ください。";
+"onboarding.unit.title" = "血糖値の単位を選択";
+"onboarding.unit.subtitle" = "お使いの血糖測定器と同じ単位を選んでください。後で設定から変更できます。";
+"onboarding.unit.mmol_region" = "中国・英国など";
+"onboarding.unit.mgdl_region" = "日本・米国など";
+"onboarding.edu.title" = "主な指標について";
+"onboarding.edu.subtitle" = "血糖記録の見方を確認しましょう";
+"onboarding.edu.tir_title" = "目標範囲内の測定値の割合";
+"onboarding.edu.tir_desc" = "目標範囲内に入った測定値の割合です。測定間隔にかかわらず、1件ずつ数えます。";
+"onboarding.edu.cv_title" = "変動係数（CV）";
+"onboarding.edu.cv_desc" = "平均血糖値に対して測定値がどの程度ばらついているかを示します。";
+"onboarding.health.title" = "ヘルスケアに血糖値を保存";
+"onboarding.health.subtitle" = "書き込みを許可すると、新しく手入力した血糖値をヘルスケアにも保存します。";
+"onboarding.health.benefit1" = "許可はいつでも変更可能";
+"onboarding.health.benefit2" = "読み取りを許可すると保存前に重複を確認";
+"onboarding.health.benefit3" = "他の健康データと一緒に確認";
+"onboarding.health.connect" = "ヘルスケアに接続";
+"onboarding.health.skip" = "あとで";
+
+"empty.no_records" = "まだ記録がありません";
+"empty.tap_add" = "下のボタンから記録を始めましょう";
+"empty.no_glucose" = "血糖記録がありません";
+"empty.no_medication" = "服薬記録がありません";
+"empty.no_trends" = "統計はまだありません";
+"empty.trends_hint" = "血糖値を記録すると統計が表示されます";
+
+"share.title" = "まとめを共有";
+"share.button" = "カードを共有";
+"share.week" = "今週";
+"share.month" = "今月";
+
+"activity.steps" = "今日の歩数";
+"activity.exercise" = "運動時間";
+
+"factory_reset.title" = "初期設定に戻す";
+"factory_reset.warning" = "取り消せない操作";
+"factory_reset.description" = "すべてのデータが完全に削除されます";
+"factory_reset.data_to_delete" = "削除されるデータ";
+"factory_reset.glucose_records" = "血糖記録";
+"factory_reset.meal_records" = "食事記録";
+"factory_reset.medication_records" = "服薬記録";
+"factory_reset.custom_tags" = "カスタムタグ";
+"factory_reset.total_items" = "合計%d件";
+"factory_reset.what_will_reset" = "リセットされる項目";
+"factory_reset.all_records" = "すべての血糖、食事、服薬記録";
+"factory_reset.custom_scene_tags" = "カスタムの測定場面・メモタグ";
+"factory_reset.personal_settings" = "血糖値の単位や目標範囲などの個人設定";
+"factory_reset.reminders" = "リマインダーと表示モード";
+"factory_reset.healthkit" = "HealthKitの接続状態";
+"factory_reset.icloud_warning" = "⚠️ iCloud同期が有効な場合、他の端末のデータも削除されます。";
+"factory_reset.confirm_input" = "確認のため次の文字を入力してください";
+"factory_reset.type_to_confirm" = "入力：%@";
+"factory_reset.confirm_button" = "全データの消去を確認";
+"factory_reset.first_warning_title" = "⚠️ 削除の確認";
+"factory_reset.first_warning_message" = "%d件の記録とすべてのカスタム設定が完全に削除されます。\n\n復元できません。続行しますか？";
+"factory_reset.second_warning_title" = "⚠️ 最終確認";
+"factory_reset.second_warning_message" = "「削除を確定」をタップすると次のデータが完全に削除されます。\n• 血糖記録%d件\n• 食事記録%d件\n• 服薬記録%d件\n• すべてのカスタムタグと設定\n\n取り消すことはできません。";
+"factory_reset.confirm_delete" = "削除を確定";
+"factory_reset.think_again" = "戻る";
+"factory_reset.complete_title" = "✅ 消去完了";
+"factory_reset.complete_message" = "端末内の履歴を消去し、設定を初期状態に戻しました。";
+"factory_reset.required_text" = "すべてのデータを削除";
+
+"threshold.fasting_premeal" = "空腹時／食前";
+"threshold.postmeal" = "食後";
+"threshold.bedtime" = "就寝前";
+
+"med.unit_insulin" = "単位";
+"med.unit_insulin_one" = "単位";
+"med.unit_mg" = "mg";
+
+"display_mode.simple" = "シンプルモード";
+"display_mode.professional" = "詳細モード";
+"display_mode.simple.desc" = "毎日の記録をすばやく";
+"display_mode.professional.desc" = "すべての統計と分析を表示";
+
+"widget.no_data" = "データなし";
+"widget.7day_trend" = "7日間の推移";
+"widget.data_insufficient" = "データ不足";
+"widget.tir_label" = "範囲内の割合";
+
+"intent.glucose.description" = "血糖値をすばやく記録";
+"intent.glucose.param.value" = "血糖値";
+"intent.glucose.success" = "血糖値%@ %@（%@）を記録しました";
+"intent.category" = "記録";
+
+"reminder.before_breakfast" = "朝食前";
+"reminder.after_breakfast" = "朝食後";
+"reminder.before_lunch" = "昼食前";
+"reminder.after_lunch" = "昼食後";
+"reminder.before_dinner" = "夕食前";
+"reminder.after_dinner" = "夕食後";
+"reminder.fasting" = "空腹時";
+"reminder.bedtime" = "就寝前";
+"reminder.not_set" = "未設定";
+
+"settings.title" = "設定";
+"settings.display_mode" = "表示モード";
+"settings.display_preferences" = "表示設定";
+"settings.display_preferences.footer" = "シンプルモードは毎日の記録に便利です。詳細モードではすべての統計を確認できます。";
+"settings.glucose_preferences" = "血糖値の設定";
+"settings.unit" = "単位";
+"settings.tags_and_targets" = "タグと目標範囲";
+"settings.scenes_count" = "測定場面%d件";
+"settings.data_sync" = "データ同期";
+"settings.health_sync" = "ヘルスケアに血糖値を保存";
+"settings.data_management" = "データ管理";
+"settings.clear_history" = "履歴を消去";
+"settings.test_data_generator" = "テストデータ生成";
+"settings.sync_debug" = "同期デバッグ";
+
+"record.edit" = "記録を編集";
+"record.save_changes" = "変更を保存";
+"record.more" = "その他";
+"record.keypad.delete" = "削除";
+"record.keypad.decimal" = "小数点";
+
+"persistence.recovery.notice" = "同期できないため端末内に保存しました。新しい記録も保持されます。";
+"persistence.unavailable.title" = "一時的に記録を利用できません";
+"persistence.unavailable.message" = "既存のデータベースは保持されていますが、新しい記録を保存できないため入力を一時停止しています。アプリを再起動してください。解決しない場合はアプリを削除せず、サポートへご連絡ください。";
+
+"record.select_scene" = "測定場面を選択";
+"record.quick_select" = "クイック選択";
+"record.time.now" = "現在";
+"record.time.1h_ago" = "1時間前";
+"record.time.2h_ago" = "2時間前";
+"record.time.today_7am" = "今日 7時";
+"record.time.today_12pm" = "今日 12時";
+"record.time.today_6pm" = "今日 18時";
+"record.modify" = "変更";
+
+"profile.tag_management" = "タグ管理";
+"profile.tag_summary" = "測定場面%d件・メモ%d件";
+"profile.reminders_count" = "リマインダー%d件";
+"profile.monthly_report" = "月間レポート";
+
+"achievement.completed" = "完了";
+
+"statistics.time_range" = "期間";
+"statistics.filter_all" = "すべて";
+"statistics.records_near" = "%@";
+"statistics.glucose_distribution" = "血糖値の分布";
+"statistics.below_range" = "範囲未満";
+"statistics.in_range" = "範囲内";
+"statistics.above_range" = "範囲超過";
+"statistics.per_tag_tir" = "測定場面ごとの範囲内の割合";
+"statistics.tag_distribution" = "場面別の血糖値分布";
+"statistics.meal_pair" = "食前・食後の比較";
+"statistics.spike_hint" = "上昇幅が%@を超えると強調表示";
+"statistics.advanced_section" = "詳細分析";
+"statistics.box_typical" = "中央値";
+"statistics.box_range" = "第1～第3四分位";
+"statistics.box_target" = "目標";
+"statistics.records_count" = "%d件";
+"statistics.range_label" = "範囲：%@～%@ %@";
+"statistics.flat" = "変化なし";
+"statistics.this_week" = "今週";
+"statistics.last_week" = "先週";
+"statistics.tir_comparison" = "範囲内の割合";
+"statistics.hourly_distribution" = "%@の時間帯別分布";
+"statistics.insufficient_records_hourly" = "時間帯別分布には3件以上の記録が必要です";
+"statistics.daily_trend" = "%@の日別推移";
+"statistics.insufficient_records_daily" = "日別推移には3件以上の記録が必要です";
+"statistics.date" = "日付";
+"statistics.avg" = "平均";
+"statistics.range" = "範囲";
+"statistics.in_range_short" = "範囲内";
+
+"log.filter_records" = "記録を絞り込む";
+"log.type.glucose" = "血糖値";
+"log.type.medication" = "服薬";
+"log.type.meal" = "食事";
+"log.time.today" = "今日";
+"log.time.last_7" = "過去7日間";
+"log.time.last_30" = "過去30日間";
+"log.time.last_90" = "過去90日間";
+"log.time.custom" = "カスタム";
+"log.time.all" = "すべて";
+"log.custom_range" = "カスタム（%@～%@）";
+"log.empty.filtered" = "該当する記録がありません";
+"log.empty.hint" = "条件を変更してください";
+"log.empty.tap_add" = "下の「＋」をタップして追加";
+"log.add_record" = "記録を追加";
+"log.delete" = "削除";
+
+"time_range.7d" = "7日";
+"time_range.14d" = "14日";
+"time_range.30d" = "30日";
+"time_range.90d" = "90日";
+
+"tag_management" = "タグ管理";
+
+"tag.scene_tags" = "測定場面タグ";
+"tag.annotation_tags" = "メモタグ";
+"tag.show_all" = "全タグを表示";
+"tag.show_recommended" = "おすすめのみ表示";
+"tag.add_scene" = "測定場面を追加";
+"tag.add_annotation" = "メモタグを追加";
+"tag.custom" = "カスタム";
+"tag.builtin" = "標準";
+"tag.hidden_count" = "%d件を非表示";
+"tag.delete" = "削除";
+"tag.edit" = "編集";
+"tag.label_name" = "タグ名";
+"tag.input_name" = "新しいメモタグ名を入力";
+"tag.modify_name" = "メモタグ名を変更";
+"tag.add_alert_title" = "メモタグを追加";
+"tag.edit_alert_title" = "タグを編集";
+"tag.scene_footer_collapsed" = "おすすめの5件を表示中です。「全タグを表示」で一覧を管理できます。";
+"tag.scene_footer_expanded" = "タグをタップして名前とアイコンを編集し、範囲をタップして目標を設定します。長押しで並べ替え、スイッチで非表示、左スワイプでカスタムタグを削除できます。";
+"tag.annotation_footer" = "メモタグで運動後やストレスなどを記録します。カスタムタグは左にスワイプして編集・削除できます。";
+"tag.edit_scene" = "測定場面を編集";
+"tag.add_scene_title" = "測定場面を追加";
+"tag.tag_info" = "タグ情報";
+"tag.select_group" = "グループ";
+"tag.select_icon" = "アイコンを選択";
+"tag.restore_default" = "標準の名前に戻す";
+"tag.group_description" = "グループの説明";
+"tag.group_footer" = "グループごとに目標範囲の初期値が決まります。保存後に個別の範囲も設定できます。";
+"tag.edit_threshold" = "目標範囲を編集";
+"tag.target_range" = "目標範囲";
+"tag.lower_limit" = "下限";
+"tag.upper_limit" = "上限";
+"tag.hide_warning_title" = "測定場面を非表示";
+"tag.hide_warning_message" = "この場面を非表示にすると、有効なリマインダーも非表示になります。";
+"tag.hide_anyway" = "非表示にする";
+
+"sync.title" = "iCloud同期";
+"sync.status" = "状態";
+"sync.account" = "iCloudアカウント";
+"sync.network" = "ネットワーク接続";
+"sync.logged_in" = "サインイン済み";
+"sync.not_logged_in" = "未サインイン";
+"sync.restricted" = "制限あり";
+"sync.checking" = "確認中…";
+"sync.temporarily_unavailable" = "一時的に利用できません";
+"sync.unknown_status" = "状態不明";
+"sync.settings" = "同期設定";
+"sync.enable" = "iCloud同期を有効にする";
+"sync.wifi_only" = "Wi-Fi接続時のみ";
+"sync.sync_now" = "今すぐ同期";
+"sync.last_sync" = "前回の同期";
+"sync.footer" = "有効にするとiCloudに自動同期されます。「今すぐ同期」で状態を確認し、時刻を更新します。Wi-Fiのみにするとモバイル通信を節約できます。";
+"sync.history" = "同期履歴";
+"sync.no_history" = "同期履歴はありません";
+"sync.history_footer" = "最近の同期状況を表示します";
+
+"meal.edit" = "食事を編集";
+"meal.description_placeholder" = "例：ご飯、野菜、鶏肉";
+"meal.photo.toggle" = "写真を追加";
+"meal.photo.camera" = "カメラ";
+"meal.photo.library" = "写真ライブラリ";
+
+"unit.title" = "血糖値の単位";
+"unit.mmol_region" = "中国・英国など";
+"unit.mgdl_region" = "日本・米国など";
+
+"reminder.notification_permission" = "通知の許可";
+"reminder.disabled" = "無効";
+"reminder.enable_button" = "有効にする";
+"reminder.measurement_reminders" = "測定リマインダー";
+"reminder.inactivity_reminder" = "未記録時の通知";
+"reminder.hours_4" = "4時間";
+"reminder.hours_6" = "6時間";
+"reminder.hours_8" = "8時間";
+"reminder.hours_12" = "12時間";
+"reminder.permission_alert" = "通知を許可してください";
+"reminder.go_to_settings" = "設定を開く";
+
+"medication.save_record" = "服薬記録を保存";
+"medication.name_placeholder" = "薬の名前（任意）";
+
+"pdf.title" = "PDFレポート";
+"pdf.start_date" = "開始日";
+"pdf.end_date" = "終了日";
+"pdf.record_type" = "記録の種類";
+"pdf.all_records" = "すべて";
+"pdf.glucose_only" = "血糖値のみ";
+"pdf.medication_only" = "服薬のみ";
+"pdf.meal_only" = "食事のみ";
+"pdf.share_report" = "レポートを共有";
+
+"generating_report" = "レポートを作成中…";
+
+"medication.edit" = "服薬記録を編集";
+
+"notification.glucose_reminder_title" = "血糖測定の時間です";
+"notification.glucose_reminder_body" = "血糖値の記録をお忘れなく";
+"notification.glucose_reminder_labeled" = "%@：血糖測定をお忘れなく";
+"notification.inactivity_title" = "記録のリマインダー";
+"notification.inactivity_body" = "前回の血糖記録から%d時間以上経過しました";
+
+"encouragement.week_1" = "1週間連続で記録しました！";
+"encouragement.week_2" = "2週間連続で記録しました！";
+"encouragement.month_1" = "1か月続きました！";
+"encouragement.day_50" = "50日連続で記録しました！";
+"encouragement.day_100" = "100日連続で記録しました！";
+"encouragement.year_1" = "1年間記録を続けました！";
+
+"watch.latest_glucose" = "最新の血糖値";
+"watch.no_records" = "記録なし";
+"watch.record_glucose" = "血糖値を記録";
+"watch.today" = "今日";
+"watch.count" = "記録数";
+"watch.average" = "平均";
+"watch.placeholder_dash" = "--";
+
+"daily.today_glucose" = "今日の血糖値";
+"daily.streak_format" = "%d日連続";
+"daily.no_records_today" = "今日の記録はありません";
+"daily.tap_to_start" = "下の「＋」をタップして追加";
+"daily.all_in_range" = "すべて目標範囲内";
+"daily.control_good" = "記録を続けましょう";
+"daily.out_of_range" = "範囲外%d件";
+"daily.suggestion" = "食事も記録し、医師にご相談ください";
+"daily.average_format" = "平均%@";
+"daily.low_warning" = "今日の記録に3.9 mmol/L（約70 mg/dL）未満の値があります。";
+
+"factory_reset.navigation_title" = "履歴を消去";
+"factory_reset.cancel" = "キャンセル";
+"factory_reset.danger_title" = "取り消せない操作";
+"factory_reset.danger_description" = "アプリ内の全データを完全に削除します。iCloud同期が有効な場合、クラウドのデータも削除されます。";
+"factory_reset.all_records_item" = "すべての血糖、食事、服薬記録";
+"factory_reset.custom_tags_item" = "カスタムの測定場面・メモタグ";
+"factory_reset.settings_item" = "血糖値の単位や目標範囲などの個人設定";
+"factory_reset.reminders_item" = "リマインダーと表示モード";
+"factory_reset.healthkit_item" = "HealthKitの接続状態";
+"factory_reset.icloud_warning_title" = "⚠️ 重要な警告";
+"factory_reset.icloud_sync_warning" = "iCloudを通じて同じアカウントのすべての端末からデータが削除されます。";
+"factory_reset.confirm_input_prompt" = "確認のため次の文字を入力してください";
+"factory_reset.type_to_confirm_prompt" = "入力：%@";
+"factory_reset.think_again_button" = "戻る";
+"factory_reset.continue_button" = "続ける";
+"factory_reset.confirm_delete_button" = "削除を確定";
+"factory_reset.done_button" = "完了";
+
+"sync.status.offline" = "オフライン";
+"sync.status.syncing" = "同期中";
+"sync.status.synced" = "同期済み";
+"sync.status.failed" = "失敗";
+"sync.pending_items" = "保留中%d件";
+"sync.never_synced" = "未同期";
+"sync.event.manual_sync" = "手動同期";
+"sync.error.disabled" = "同期は無効です";
+"sync.error.no_network" = "ネットワーク接続なし";
+"sync.error.wifi_required" = "Wi-Fi接続が必要です";
+"sync.error.account_unavailable" = "iCloudアカウントを利用できません";
+"sync.status.pending_changes" = "未同期の変更";
+
+"reminder.cancel" = "キャンセル";
+"reminder.permission_message" = "システム設定で通知を許可してください";
+"reminder.add_reminder" = "リマインダーを追加";
+"reminder.select_scene" = "測定場面を選択";
+"reminder.scene" = "測定場面";
+"reminder.please_select" = "選択してください";
+"reminder.select_time" = "時刻を選択";
+"reminder.hour" = "時";
+"reminder.minute" = "分";
+"reminder.add" = "追加";
+"reminder.settings" = "リマインダー設定";
+"reminder.enable_reminder" = "リマインダーを有効にする";
+"reminder.time" = "通知時刻";
+"reminder.tag_footer" = "有効にすると指定した時刻に通知されます";
+"reminder.no_reminders" = "リマインダーなし";
+"reminder.manage_in_tags" = "タグ管理を開く";
+"reminder.manage_footer" = "リマインダー設定はタグ管理に移動しました。測定場面ごとに通知時刻を設定できます。";
+
+"monthly.title" = "月間まとめ";
+"monthly.generating" = "月間レポートを作成中…";
+"monthly.share_button" = "月間レポートを共有";
+"monthly.filename_prefix" = "血糖月間レポート";
+
+"weekly.title" = "週間レポート";
+"weekly.generating" = "週間レポートを作成中…";
+"weekly.share_button" = "週間レポートを共有";
+"weekly.select_week" = "週を選択";
+"weekly.week_label" = "週";
+"weekly.filename_prefix" = "週間レポート";
+"weekly.week_format" = "第%d週 %@～%@";
+"weekly.date_format" = "M月d日";
+
+"csv.title" = "CSVデータを書き出す";
+"csv.date_range_section" = "書き出す期間を選択";
+"csv.start_date" = "開始日";
+"csv.end_date" = "終了日";
+"csv.record_type_section" = "記録の種類";
+"csv.record_type_label" = "記録の種類";
+"csv.summary_section" = "書き出し内容";
+"csv.date_range_label" = "期間";
+"csv.record_count_label" = "記録数";
+"csv.records_format" = "%d件";
+"csv.export_format_label" = "ファイル形式";
+"csv.export_format_value" = "CSV（Excel対応）";
+"csv.export_button" = "CSVファイルを書き出す";
+"csv.filename_prefix" = "血糖記録";
+
+"share.period_label" = "期間";
+"share.share_button" = "カードを共有";
+
+"pdf.disclaimer" = "⚠️ このレポートは参考用です。医療上の判断は医師にご相談ください。";
+"pdf.report_title" = "血糖記録レポート";
+"pdf.report_period" = "対象期間：%@";
+"pdf.record_count" = "%d件（記録日数%d日、1日平均%.1f件）";
+"pdf.average_glucose" = "平均血糖値：%@ %@";
+"pdf.estimated_a1c" = "推定HbA1c：%.1f%%";
+"pdf.tir" = "目標範囲内の測定値：%.1f%%";
+"pdf.tar" = "上限を超えた測定値：%.1f%%";
+"pdf.tbr" = "下限を下回った測定値：%.1f%%";
+"pdf.cv" = "変動係数（CV）：%.1f%%";
+"pdf.cv_insufficient" = "変動係数：データ不足";
+"pdf.medication_days" = "薬を記録した日数：%d";
+"pdf.trend_chart" = "血糖値の統計グラフ";
+"pdf.table_header_date" = "日付";
+"pdf.table_header_time" = "時刻";
+"pdf.table_header_type" = "種類";
+"pdf.table_header_value" = "値／内容";
+"pdf.table_header_scene" = "場面／詳細";
+"pdf.table_header_note" = "メモ";
+"pdf.type_glucose" = "血糖値";
+"pdf.type_medication" = "薬";
+"pdf.type_meal" = "食事";
+"pdf.meal_record" = "食事記録";
+"pdf.other" = "その他";
+"pdf.footer_disclaimer" = "参考用のレポートです。診断に代わるものではありません。医療上の判断は医師にご相談ください。";
+"pdf.monthly_title" = "%@の月間まとめ";
+"pdf.generated_date" = "作成日時：%@";
+"pdf.core_metrics" = "主な指標";
+"pdf.total_records" = "記録件数";
+"pdf.no_records" = "今月の記録はありません";
+"pdf.scene_compliance" = "測定場面ごとの範囲内の割合";
+"pdf.scene_header" = "測定場面";
+"pdf.record_count_header" = "記録数";
+"pdf.average_header" = "平均";
+"pdf.compliance_rate_header" = "範囲内";
+"pdf.threshold_range_header" = "目標範囲";
+"pdf.scene_distribution" = "場面別の血糖値分布";
+"pdf.median_header" = "中央値";
+"pdf.q1q3_range_header" = "第1～第3四分位";
+"pdf.min_header" = "最小";
+"pdf.max_header" = "最大";
+"pdf.meal_pairing" = "食前・食後の比較";
+"pdf.no_pairing_data" = "今月は食前・食後のペアがありません";
+"pdf.meal_time" = "食事";
+"pdf.pair_count" = "ペア数";
+"pdf.avg_rise" = "平均変化";
+"pdf.max_rise" = "最大変化";
+"pdf.over_3_count" = "%@超";
+"pdf.csv_header" = "種類,日付,時刻,血糖値,単位,範囲の判定,目標範囲,測定場面,薬の種類,薬の名前,投与量,食事内容,炭水化物の量,メモ";
+"pdf.threshold_high" = "高め ↑";
+"pdf.threshold_low" = "低め ↓";
+"pdf.threshold_normal" = "範囲内";
+"pdf.weekly_title" = "週間レポート · %@";
+"pdf.weekly_overview" = "週の概要";
+"pdf.record_days" = "記録日数";
+"pdf.meal_records" = "食事記録";
+"pdf.weekly_comparison" = "前週との比較";
+"pdf.need_full_history" = "比較には全履歴が必要です";
+"pdf.scene_compliance_short" = "測定場面ごとの範囲内の割合";
+
+"common.insufficient_data" = "データ不足";
+"common.time" = "時刻";
+"common.glucose" = "血糖値";
+"common.selected" = "選択済み";
+
+"chart.no_trend_data" = "推移データなし";
+"chart.trend_summary" = "血糖値の推移、%d件、最高%@、最低%@、平均%@、単位%@";
+
+"date_range.start_date" = "開始日";
+"date_range.end_date" = "終了日";
+"date_range.select_range" = "期間を選択";
+"date_range.select_range_footer" = "表示する開始日と終了日を選択してください";
+"date_range.custom" = "期間を指定";
+"date_range.confirm" = "確認";
+
+"empty.no_data_in_range" = "選択期間にデータがありません";
+
+"chart.single_data_point" = "データ不足";
+"chart.single_data_point_hint" = "推移の表示には2件以上の記録が必要です。期間を変更するか記録を追加してください。";
+
+"subscription.title" = "プレミアム";
+"subscription.monthly" = "月額プラン";
+"subscription.quarterly" = "3か月プラン";
+"subscription.yearly" = "年間プラン";
+"subscription.lifetime" = "買い切り";
+"subscription.monthly.description" = "毎月自動更新";
+"subscription.quarterly.description" = "3か月ごとに自動更新";
+"subscription.yearly.description" = "毎年自動更新";
+"subscription.lifetime.description" = "1回のお支払いで無期限に利用";
+"subscription.duration.monthly" = "毎月お支払い";
+"subscription.duration.quarterly" = "3か月ごとにお支払い";
+"subscription.duration.yearly" = "年に1回お支払い";
+"subscription.duration.lifetime" = "お支払いは1回のみ";
+"subscription.label.recommended" = "おすすめ";
+"subscription.label.per_period" = "期間ごと";
+"subscription.label.per_month" = "月あたり約%@";
+"subscription.header.title" = "プレミアムを利用する";
+"subscription.header.subtitle" = "血糖値の記録と履歴の確認は引き続き無料です。";
+"subscription.button.subscribe" = "定期購入する";
+
+"settings.save_error.title" = "設定を保存できませんでした";
+"settings.save_error.message" = "表示設定を保存できませんでした。もう一度お試しください。";
+
+"subscription.button.buy_once" = "購入する";
+"subscription.button.one_time_info" = "1回のお支払いで無期限に利用できます。自動更新はありません。";
+"subscription.button.price_info" = "解約するまで自動更新されます。「設定」からご自分の名前をタップし、「サブスクリプション」で解約できます。";
+"subscription.button.restore" = "購入を復元";
+"subscription.button.manage" = "サブスクリプションを管理";
+"subscription.link.privacy" = "プライバシーポリシー";
+"subscription.link.terms" = "利用規約";
+"subscription.status.free" = "無料";
+"subscription.status.active" = "定期購入中";
+"subscription.status.premium" = "プレミアム会員";
+"subscription.summary.free" = "無料版を利用中";
+"subscription.summary.lifetime" = "買い切り版";
+"subscription.summary.separate_subscription" = "別のサブスクリプションも有効です。買い切り版を購入しても、契約中のサブスクリプションは解約されません。";
+"subscription.summary.expires" = "有効期限";
+"subscription.summary.early_bird" = "早期特典";
+"subscription.upgrade.title" = "プレミアム機能を利用";
+"subscription.upgrade.subtitle" = "詳細統計・iCloud同期・PDF書き出し";
+"subscription.badge.pro" = "Pro";
+
+"feature.unlimited_records" = "血糖記録（無料）";
+"feature.icloud_sync" = "iCloud同期";
+"feature.pdf_export" = "PDF書き出し";
+"feature.csv_export" = "CSV書き出し";
+"feature.apple_watch" = "Apple Watch";
+"feature.advanced_charts" = "詳細グラフ";
+"feature.medication_tracking" = "服薬管理";
+"feature.description.unlimited_records" = "件数の上限なく無料で記録できます";
+"feature.description.icloud_sync" = "iCloudで端末間のデータを同期";
+"feature.description.pdf_export" = "受診用に血糖レポートを作成";
+"feature.description.csv_export" = "分析用に元データを書き出し";
+"feature.description.apple_watch" = "手首から血糖値をすばやく記録";
+"feature.description.advanced_charts" = "食前と食後の測定値や週ごとの傾向を比較";
+"feature.description.medication_tracking" = "薬の記録と管理";
+"feature.button.unlock" = "この機能を利用する";
+"feature.button.unlock_short" = "ロック解除";
+"feature.button.upgrade" = "アップグレード";
+"feature.alert.title" = "アップグレードが必要です";
+"feature.unlock.unlimited_records" = "血糖記録はアップグレードなしで無料で利用できます";
+"feature.unlock.icloud_sync" = "プレミアムで端末間のデータを同期できます";
+"feature.unlock.pdf_export" = "プレミアムでPDFレポートを書き出せます";
+"feature.unlock.csv_export" = "プレミアムでCSVデータを書き出せます";
+"feature.unlock.apple_watch" = "プレミアムでApple Watchを利用できます";
+"feature.unlock.advanced_charts" = "プレミアムで詳細グラフを確認できます";
+
+"limit.daily_records" = "1日の記録件数に上限はありません";
+"limit.upgrade_prompt" = "件数の上限なく無料で記録できます";
+"limit.history_restricted" = "期間の制限なく履歴を確認できます";
+"limit.banner.daily_records" = "記録件数の制限なし";
+"limit.banner.history_days" = "期間の制限なく履歴を確認できます";
+
+"store.error.title" = "購入状況";
+"store.error.load_failed" = "購入プランを読み込めませんでした。";
+"store.error.purchase_failed" = "購入に失敗しました。もう一度お試しください";
+"store.error.restore_failed" = "復元に失敗しました";
+"store.error.verification_failed" = "取引を確認できませんでした";
+"store.error.pending" = "購入の承認を待っています。";
+"store.button.retry" = "再試行";
+"store.restore.success" = "復元完了";
+"store.restore.success.message" = "購入を復元しました";
+
+"common.ok" = "OK";
+"common.cancel" = "キャンセル";
+"common.delete" = "削除";
+
+"home.title" = "記録数";
+"home.empty.title" = "まだ記録がありません";
+"home.empty.subtitle" = "下の「＋」をタップして追加";
+"home.latest_glucose" = "最新の血糖値";
+"home.today_summary" = "今日のまとめ";
+"home.stat.count" = "記録数";
+"home.stat.today" = "今日";
+"home.stat.average" = "平均";
+"home.stat.tir" = "範囲内の割合";
+"home.no_records_a11y" = "記録なし";
+"home.latest_a11y" = "最新の血糖値%@ %@、%@、%@";
+"home.add_record.a11y" = "血糖記録を追加";
+"home.add_record.hint" = "ダブルタップして血糖値を入力";
+
+"sync.status.downloading" = "ダウンロード中";
+"sync.status.uploading" = "アップロード中";
+"sync.status.last_sync_format" = "最終同期：%@";
+"sync.status.disabled" = "無効";
+"sync.status.not_signed_in" = "iCloudにサインインしていません";
+"sync.status.no_network" = "ネットワーク接続なし";
+"sync.status.ready" = "準備完了";
+"sync.status.sync_success" = "同期しました";
+"sync.status.failed_detail" = "失敗：%@";
+"sync.quota.title" = "iCloudストレージがいっぱいです";
+"sync.quota.message" = "iCloudの空き容量がないため同期できません。端末内のデータには影響しません。";
+"sync.quota.manage" = "iCloudストレージを管理";
+"sync.restart.title" = "再起動が必要です";
+"sync.restart.confirm" = "変更を確定";
+"sync.restart.message" = "同期設定の変更を反映するにはアプリを閉じて再度開いてください。\n\n現在：%@\n変更後：%@";
+"sync.restart.enabled" = "有効";
+"sync.restart.disabled" = "無効";
+"sync.state.importing_download" = "iCloudからダウンロード中…";
+"sync.state.importing" = "iCloudから読み込み中…";
+"sync.state.exporting" = "iCloudにアップロード中…";
+"sync.restart_warning" = "⚠️ 同期設定の変更後はアプリの再起動が必要です";
+"sync.first_sync_tip" = "💡 再インストール後の初回同期には数分かかる場合があります。安定したネットワークでアプリを開いたままお待ちください。";
+
+"record.detail.title" = "記録の詳細";
+"record.detail.glucose_value" = "血糖値";
+"record.detail.timestamp" = "記録日時";
+"record.detail.scene_label" = "測定場面";
+"record.detail.source" = "データソース";
+"record.detail.source.manual" = "手入力";
+"record.detail.healthkit_sync" = "HealthKit同期";
+"record.detail.synced" = "同期済み";
+"record.detail.not_synced" = "未同期";
+
+"trend.title" = "推移";
+"trend.empty.hint" = "血糖値を記録すると推移が表示されます";
+"trend.tir.target" = "参考値";
+"trend.cv.target" = "参考値";
+
+"metric.formula" = "計算方法";
+"metric.clinical_significance" = "結果の見方";
+"metric.practical_use" = "活用方法";
+"metric.disclaimer" = "参考情報であり、医学的助言ではありません。疑問があれば医師にご相談ください。";
+"metric.references_link.title" = "参考文献";
+"metric.references_link.subtitle" = "アプリ内の健康情報に関する文献を確認";
+
+"daily.recorded" = "記録済み";
+
+"share.keep_good_habit" = "記録する習慣を続けましょう";
+
+"common.close" = "閉じる";
+"common.open_settings" = "設定を開く";
+"common.not_selected" = "未選択";
+"common.double_tap_toggle" = "ダブルタップして選択を切り替え";
+
+"pdf.has_photo" = "［写真あり］";
+
+"sync.error.nav_title" = "同期エラー";
+"sync.error.solutions" = "解決方法";
+"sync.error.technical_details" = "技術的な詳細";
+"sync.error.not_authenticated_title" = "iCloudにサインインしていません";
+"sync.error.network_title" = "ネットワークに接続できません";
+"sync.error.permission_title" = "権限が不足しています";
+"sync.error.quota_full_message" = "iCloudの空き容量が不足しています。端末内のデータには影響しません。空き容量を確保すると自動で同期を再開します。";
+"sync.error.quota.step1" = "「設定」で自分の名前、iCloud、ストレージ管理の順に開きます";
+"sync.error.quota.step2" = "不要なバックアップ、写真、アプリのデータを確認してください";
+"sync.error.quota.step3" = "iCloud+の容量と料金はシステム設定で確認できます。";
+"sync.error.quota.step4" = "空き容量を確保してアプリを開き直すと、自動で同期を再開します。";
+"sync.error.auth.step1" = "設定アプリを開きます";
+"sync.error.auth.step2" = "画面上部の自分の名前をタップします";
+"sync.error.auth.step3" = "iCloudにサインインします";
+"sync.error.network.step1" = "端末のネットワーク接続を確認します";
+"sync.error.network.step2" = "インターネットに接続されていることを確認します";
+"sync.error.network.step3" = "ネットワークの切り替えやルーターの再起動をお試しください";
+"sync.error.permission.step1" = "「設定」から「プライバシーとセキュリティ」を開きます";
+"sync.error.permission.step2" = "アプリのiCloudへのアクセスを確認します";
+"sync.error.permission.step3" = "アプリへのアクセス許可を再設定します";
+"sync.error.default.step1" = "しばらくしてからお試しください";
+"sync.error.default.step2" = "解決しない場合はサポートにご連絡ください";
+"sync.cloudkit_diagnostics" = "CloudKit診断";
+"sync.debug_title" = "同期デバッグ";
+"sync.diagnostics_section" = "診断ツール";
+"sync.diagnostics_footer" = "CloudKitの設定と同期の問題を確認します";
+
+"statistics.record_basis" = "測定回数で集計";
+
+"weekly.personal.title" = "個人の週間レポート";
+"weekly.personal.locked" = "プレミアムではご自身の記録から週間レポートを作成し、PDFで書き出せます。";
+"weekly.personal.method" = "目標範囲内の割合は、測定場面ごとの目標範囲に入った測定値が全測定値に占める割合です。";
+"weekly.sample.open" = "週間レポートの例を見る";
+"weekly.sample.title" = "週間レポートの例";
+"weekly.sample.notice" = "架空のデータを使った例です。ご自身の記録は含まれません。";
+"weekly.sample.unit" = "表示単位";
+"weekly.sample.method" = "目標範囲内は%d件（全%d件）です。";
+"weekly.sample.ranges" = "この例の目標範囲は食前が%1$@～%2$@、食後が%3$@～%4$@ %5$@です。";
+"weekly.sample.daily" = "日別の記録数";
+"weekly.sample.day" = "日付";
+"weekly.sample.readings" = "記録数";
+"weekly.sample.unpaired" = "ペアにならなかった%d件も週の集計に含まれます。";
+"weekly.sample.disclaimer" = "説明用の例です。診断、服薬、治療については医師にご相談ください。";
+"weekly.coverage" = "%d件の記録・記録日数%d日";
+"weekly.pairing.method" = "同じ日の同じ食事の前後で、測定間隔が4時間以内の記録を組み合わせます。各記録は1回だけ使います。";
+"weekly.pairing.values" = "%1$@ → %2$@ %3$@（変化 %4$@）";
+"weekly.pairing.empty" = "この週に条件を満たすペアはありません。";
+"weekly.medication_days" = "薬を記録した日数";
+"weekly.meal_days" = "食事記録日数";
+"weekly.empty" = "この週の血糖記録はありません";
+"weekly.unavailable" = "週を表示できません";
+
+"factory_reset.complete_synced" = "データを消去し、削除をiCloudに同期しました。";
+"factory_reset.complete_sync_pending" = "端末内のデータを消去しました。削除をiCloudに同期する間、ネットワークに接続し、アプリを開いたままにしてください。";
+"factory_reset.syncing_deletion" = "削除をiCloudに同期中…";
+
+"sync.error.quota_exceeded" = "iCloudがいっぱいです。設定でストレージを管理してください。";
+"sync.error.retry_network" = "ネットワークに接続できません。自動で再試行します。";
+"sync.error.retry_service" = "iCloudを利用できません。自動で再試行します。";
+"sync.error.retry_minutes" = "リクエストが多すぎます。%d分後に再試行します。";
+"sync.error.partial" = "一部のデータを同期できませんでした。";
+"sync.error.version" = "データに互換性がありません。アプリを更新してください。";
+"sync.error.conflict" = "データの競合が見つかりました。";
+"sync.error.zone" = "同期ゾーンが見つかりません。";
+"sync.error.changed" = "別の端末でデータが更新されました。";
+
+"network.cellular" = "モバイル通信";
+
+"record.edit_hint" = "タップして編集、スワイプして削除します。";
+
+"metric.average_glucose.title" = "平均血糖値";
+"metric.average_glucose.brief" = "選択した期間に記録した血糖値の平均です。";
+"metric.average_glucose.formula" = "測定値の合計 ÷ 測定回数";
+"metric.average_glucose.meaning" = "測定した時間帯や回数の影響を受け、未測定時の血糖値はわかりません。";
+"metric.average_glucose.use" = "受診時に測定した状況や血糖値の推移を医師と確認しましょう。平均値だけでは治療の効果を判断できません。";
+"metric.estimated_a1c.title" = "推定HbA1c（eA1C）";
+"metric.estimated_a1c.brief" = "記録した血糖値の平均から推定した値です。";
+"metric.estimated_a1c.formula" = "eA1C (%) = (平均血糖値 [mg/dL] + 46.7) ÷ 28.7。mmol/Lの場合は、先に平均血糖値に18.0182を掛けてmg/dLに換算します。";
+"metric.estimated_a1c.meaning" = "測定の時刻や回数によって推定値には大きな誤差が生じることがあります。医療機関でのHbA1c検査に代わるものではなく、持続血糖測定に基づくGMIとも異なります。";
+"metric.estimated_a1c.use" = "測定記録と検査結果を医師と一緒に確認してください。自己判断で薬の量や治療内容を変更しないでください。";
+"metric.time_in_range.title" = "目標範囲内の測定値の割合";
+"metric.time_in_range.brief" = "目標範囲の下限から上限までの測定値の割合です。下限と上限の値も含みます。";
+"metric.time_in_range.formula" = "目標範囲内の測定回数 ÷ 全測定回数 × 100%";
+"metric.time_in_range.meaning" = "測定値は1件ずつ数え、測定間隔は考慮しません。持続血糖測定で求める目標範囲内の時間の割合とは異なります。";
+"metric.time_in_range.use" = "目標範囲は医師と確認し、自己判断で治療を変更しないでください。";
+"metric.coefficient_of_variation.title" = "変動係数（CV）";
+"metric.coefficient_of_variation.brief" = "平均値に対する測定値のばらつきです。";
+"metric.coefficient_of_variation.formula" = "標本標準偏差（分母は測定回数−1）÷ 平均血糖値 × 100%";
+"metric.coefficient_of_variation.meaning" = "測定時刻や回数に左右されます。個々の測定値だけで病気や合併症のリスクを判断することはできません。";
+"metric.coefficient_of_variation.use" = "変動の大きな記録と測定状況を医師と確認してください。";
+"metric.time_above_range.title" = "上限を超えた測定値の割合";
+"metric.time_above_range.brief" = "目標の上限を超えた測定値の割合です。";
+"metric.time_above_range.formula" = "上限を超えた測定回数 ÷ 全測定回数 × 100%";
+"metric.time_above_range.meaning" = "記録件数からは未測定時の値や上限を超えた時間はわかりません。";
+"metric.time_above_range.use" = "高い値が出たときは、測定値と測定時の状況を医師に伝えてください。";
+"metric.time_below_range.title" = "下限を下回った測定値の割合";
+"metric.time_below_range.brief" = "目標の下限を下回った測定値の割合です。";
+"metric.time_below_range.formula" = "下限を下回った測定回数 ÷ 全測定回数 × 100%";
+"metric.time_below_range.meaning" = "記録件数からは未測定時の値や下限を下回った時間はわかりません。";
+"metric.time_below_range.use" = "医師に相談し、自己判断で薬の量を変更しないでください。重い症状がある場合は、直ちに救急車を呼んでください。";
+"metric.glucose_distribution.title" = "血糖値の分布";
+"metric.glucose_distribution.brief" = "目標範囲を下回る測定値、範囲内の測定値、範囲を上回る測定値がそれぞれ占める割合です。";
+"metric.glucose_distribution.meaning" = "記録した測定値の分布です。持続血糖測定や医師の診察に代わるものではありません。";
+"metric.glucose_distribution.use" = "気になる時間帯を医師と確認し、グラフだけで薬を変更しないでください。";
+"metric.per_tag_tir.title" = "測定場面ごとの範囲内の割合";
+"metric.per_tag_tir.brief" = "測定場面ごとに、その場面の目標範囲に入った測定値の割合を示します。";
+"metric.per_tag_tir.formula" = "その場面で目標範囲内だった測定回数 ÷ その場面の全測定回数 × 100%";
+"metric.per_tag_tir.meaning" = "食前・食後で目標が異なる場合があります。記録件数も確認してください。";
+"metric.per_tag_tir.use" = "食事、活動、測定時刻と合わせて医師と目標を確認してください。";
+"metric.meal_pair.title" = "食前・食後の比較";
+"metric.meal_pair.brief" = "統計画面では、測定時刻と目標範囲のグループをもとに食前と食後の記録を組み合わせます。";
+"metric.meal_pair.formula" = "変化量＝食後の値−食前の値。食後の各記録に対し、同じ日の直前4時間以内にある「空腹時／食前」の記録から、最も新しい1件を選びます。食事の種類は問いません。";
+"metric.meal_pair.meaning" = "同じ食前の記録が複数のペアに使われることがあります。測定間隔や食事、運動、薬などが影響するため、値の差だけでは原因はわかりません。";
+"metric.meal_pair.use" = "同じ食事の前後かどうかを確認しましょう。週間レポートでは食事の種類も一致する場合に限り、各記録を1回だけ使います。自己判断で薬の量を変えず、医師にご相談ください。";
+"metric.tag_distribution.title" = "場面別の血糖値分布";
+"metric.tag_distribution.brief" = "箱ひげ図は場面ごとの記録をまとめます。";
+"metric.tag_distribution.formula" = "太線は中央値、箱は第1四分位数から第3四分位数まで、細線は最小値から最大値までを示します。薄緑色の部分が目標範囲です。";
+"metric.tag_distribution.meaning" = "箱の幅が広いほど、中央付近の測定値のばらつきが大きいことを示します。";
+"metric.tag_distribution.use" = "記録件数も見ながら場面ごとの代表値とばらつきを比べます。";
+"metric.weekly_comparison.title" = "週間比較";
+"metric.weekly_comparison.brief" = "今週と先週の記録を比べます。";
+"metric.weekly_comparison.formula" = "週ごとの平均値と範囲内の記録の割合を計算します。";
+"metric.weekly_comparison.meaning" = "測定時刻や件数が異なるため、差だけで治療効果は判断できません。";
+"metric.weekly_comparison.use" = "両方の週の記録と測定状況を医師に伝えてください。";
+"metric.hourly_distribution.title" = "時間帯別分布";
+"metric.hourly_distribution.brief" = "選択した場面の測定値を1時間ごとにまとめ、色分けして表示します。";
+"metric.hourly_distribution.formula" = "各時間帯の平均血糖値と件数を計算します。";
+"metric.hourly_distribution.meaning" = "記録のない時間帯は評価できず、リスクの予測もできません。";
+"metric.hourly_distribution.use" = "時間帯と測定条件を医師と確認してください。";
+"metric.daily_trend.title" = "日別推移";
+"metric.daily_trend.brief" = "選択した場面の記録を日別にまとめます。";
+"metric.daily_trend.formula" = "日ごとの平均、最高、最低、件数、範囲内の割合を求めます。";
+"metric.daily_trend.meaning" = "測定回数と時間帯が日ごとの比較に影響します。";
+"metric.daily_trend.use" = "食事や活動のメモと日別の記録を受診時に活用してください。";

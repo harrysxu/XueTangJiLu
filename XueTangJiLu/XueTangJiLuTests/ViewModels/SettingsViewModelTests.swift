@@ -125,7 +125,7 @@ struct SettingsViewModelTests {
         )
         
         #expect(!csvString.isEmpty)
-        #expect(csvString.contains("日期")) // CSV header
+        #expect(csvString.hasPrefix(String(localized: "pdf.csv_header"))) // CSV header
     }
     
     @Test("生成CSV - 日期范围筛选")

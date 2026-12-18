@@ -26,7 +26,7 @@ struct OnboardingViewModelTests {
     func testInitialUnit() {
         let viewModel = OnboardingViewModel()
         
-        #expect(viewModel.selectedUnit == .mmolL)
+        #expect(viewModel.selectedUnit == GlucoseUnit.systemDefault)
     }
     
     // MARK: - 步骤导航测试

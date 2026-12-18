@@ -486,7 +486,7 @@ final class CloudKitSyncManager {
         
         let formatter = RelativeDateTimeFormatter()
         formatter.unitsStyle = .full
-        formatter.locale = Locale(identifier: "zh_CN")
+        formatter.locale = Locale.current
         return formatter.localizedString(for: date, relativeTo: Date())
     }
     
@@ -778,26 +778,26 @@ final class CloudKitSyncManager {
         if let ckError = error as? CKError {
             switch ckError.code {
             case .networkUnavailable:
-                return "网络不可用，将自动重试"
+                return String(localized: "sync.error.retry_network")
             case .networkFailure:
-                return "网络连接失败，将自动重试"
+                return String(localized: "sync.error.retry_network")
             case .serviceUnavailable:
-                return "iCloud 服务暂时不可用，将自动重试"
+                return String(localized: "sync.error.retry_service")
             case .requestRateLimited:
                 if let retryAfter = ckError.retryAfterSeconds {
                     let minutes = Int(ceil(retryAfter / 60))
-                    return "请求过于频繁，\(minutes)分钟后自动重试"
+                    return String(format: String(localized: "sync.error.retry_minutes"), minutes)
                 }
-                return "请求过于频繁，稍后自动重试"
+                return String(localized: "sync.error.retry_service")
             case .zoneBusy:
-                return "iCloud 繁忙，稍后自动重试"
+                return String(localized: "sync.error.retry_service")
             case .quotaExceeded:
                 return String(localized: "sync.error.quota_exceeded",
                               defaultValue: "iCloud 存储空间不足，请前往「设置 > Apple ID > iCloud」管理存储空间")
             case .notAuthenticated:
-                return "iCloud 未登录"
+                return String(localized: "sync.status.not_signed_in")
             default:
-                return "同步错误 (CKError \(ckError.code.rawValue))"
+                return "\(String(localized: "sync.error.nav_title")) (CKError \(ckError.code.rawValue))"
             }
         }
         
@@ -805,11 +805,11 @@ final class CloudKitSyncManager {
         if nsError.domain == NSURLErrorDomain {
             switch nsError.code {
             case -1009:
-                return "网络连接已断开，将自动重试"
+                return String(localized: "sync.error.retry_network")
             case -1001:
-                return "请求超时，将自动重试"
+                return String(localized: "sync.error.retry_network")
             default:
-                return "网络错误，将自动重试"
+                return String(localized: "sync.error.retry_network")
             }
         }
         
@@ -911,13 +911,13 @@ enum SyncError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .syncDisabled:
-            return "同步已禁用"
+            return String(localized: "sync.error.disabled")
         case .noNetwork:
-            return "无网络连接"
+            return String(localized: "sync.error.no_network")
         case .wifiRequired:
-            return "需要 WiFi 连接"
+            return String(localized: "sync.error.wifi_required")
         case .accountNotAvailable:
-            return "iCloud 账户不可用"
+            return String(localized: "sync.error.account_unavailable")
         case .unknown(let error):
             return error.localizedDescription
         }

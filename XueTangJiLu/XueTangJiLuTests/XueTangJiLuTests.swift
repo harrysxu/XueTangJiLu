@@ -308,7 +308,7 @@ struct UnitConverterTests {
     @Test("格式化显示 - mmol/L 保留一位小数")
     func displayMmol() {
         let result = GlucoseUnitConverter.displayString(mmolLValue: 5.55, in: .mmolL)
-        #expect(result == "5.6")  // 四舍五入
+        #expect(result == TestDataFactory.expectedDecimal("5.6"))  // 四舍五入
     }
 
     @Test("格式化显示 - mg/dL 不含小数")
@@ -332,6 +332,7 @@ struct UnitConverterTests {
 
 // MARK: - GlucoseLevel 测试
 
+@MainActor
 struct GlucoseLevelTests {
 
     @Test("低血糖判定 (< 3.9)")

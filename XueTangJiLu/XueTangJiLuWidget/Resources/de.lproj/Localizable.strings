@@ -1,0 +1,60 @@
+"app.name" = "Blutzucker-Assistent";
+
+"latest.glucose" = "Letzter Blutzuckerwert";
+
+"empty.no_records" = "Noch keine Einträge";
+
+"widget.no_data" = "Keine Daten";
+"widget.7day_trend" = "7-Tage-Trend";
+"widget.data_insufficient" = "Zu wenig Daten";
+"widget.tir_label" = "Im Zielbereich";
+
+"recent.records" = "Letzte Einträge";
+
+"meal.other" = "Sonstiges";
+
+"today.tir" = "Im Zielbereich";
+
+"statistics.average" = "Mittelwert";
+"statistics.minmax" = "Max. / Min.";
+
+"level.low" = "Niedrig";
+"level.high" = "Hoch";
+
+"widget.in_range.short" = "Im Ziel";
+"widget.glucose_home.name" = "Blutzucker";
+"widget.glucose_home.description" = "Letzten Messwert, Verlauf und Einträge anzeigen";
+"widget.lockscreen.name" = "Messwerte im Zielbereich";
+"widget.lockscreen.description" = "Anteil der in den letzten 7 Tagen erfassten Messwerte, die im Zielbereich liegen.";
+"widget.latest_glucose_title" = "Letzter Blutzuckerwert";
+"widget.tir_title" = "Im Zielbereich";
+"widget.7day_measurement" = "Messungen in 7 Tagen: %d";
+"widget.7day_stats" = "7-Tage-Statistik";
+"widget.average_label" = "Mittel";
+"widget.min_label" = "Min.";
+"widget.max_label" = "Max.";
+"widget.7day_trend_title" = "7-Tage-Trend";
+"widget.insufficient_trend" = "Zu wenig Daten";
+"widget.recent_records_title" = "Letzte Einträge";
+"widget.no_records_widget" = "Keine Einträge";
+"widget.chart_low_label" = "Niedrig";
+"widget.chart_high_label" = "Hoch";
+"widget.chart_date_label" = "Datum";
+"widget.chart_glucose_label" = "Blutzucker";
+"widget.placeholder_dash" = "--";
+
+"note.exercise" = "Nach Sport";
+"note.stress" = "Stress";
+"note.sick" = "Krankheit";
+"note.travel" = "Reise";
+"note.snack" = "Zwischenmahlzeit";
+"note.alcohol" = "Alkohol";
+
+"meal.before_breakfast" = "Vor dem Frühstück";
+"meal.after_breakfast" = "Nach dem Frühstück";
+"meal.before_lunch" = "Vor dem Mittagessen";
+"meal.after_lunch" = "Nach dem Mittagessen";
+"meal.before_dinner" = "Vor dem Abendessen";
+"meal.after_dinner" = "Nach dem Abendessen";
+"meal.fasting" = "Nüchtern";
+"meal.bedtime" = "Vor dem Schlafen";

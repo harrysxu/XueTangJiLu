@@ -124,7 +124,7 @@ struct SyncStatusDetailView: View {
                     Image(systemName: "clock")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
-                    Text(String(localized: "sync.status.last_sync_format \(syncManager.lastSyncTimeString)"))
+                    Text(String(format: String(localized: "sync.status.last_sync_format"), syncManager.lastSyncTimeString))
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
@@ -175,7 +175,7 @@ struct SyncStatusDetailView: View {
         case .success:
             return String(localized: "sync.status.sync_success")
         case .failed(let error):
-            return String(localized: "sync.status.failed_detail \(error.localizedDescription)")
+            return String(format: String(localized: "sync.status.failed_detail"), error.localizedDescription)
         }
     }
 }

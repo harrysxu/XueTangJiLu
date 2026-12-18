@@ -11,6 +11,15 @@ import PDFKit
 
 /// 月度总结报告预览页
 struct MonthlyReportView: View {
+    var body: some View {
+        PDFExportAccessView(title: "monthly.title", lockIdentifier: "monthly.locked") {
+            PersonalMonthlyReportView()
+        }
+    }
+}
+
+private struct PersonalMonthlyReportView: View {
+    @Environment(SubscriptionManager.self) private var subscriptionManager
     @Query(sort: \GlucoseRecord.timestamp, order: .reverse) private var allRecords: [GlucoseRecord]
     @Query(sort: \MedicationRecord.timestamp, order: .reverse) private var allMedications: [MedicationRecord]
     @Query private var settingsArray: [UserSettings]
@@ -62,6 +71,7 @@ struct MonthlyReportView: View {
                 }
                 .padding(.horizontal, AppConstants.Spacing.lg)
                 .padding(.bottom, AppConstants.Spacing.sm)
+                .accessibilityIdentifier("monthly.personal.share")
             }
         }
         .navigationTitle(String(localized: "monthly.title"))
@@ -107,7 +117,7 @@ struct MonthlyReportView: View {
 
     private func monthLabel(for date: Date) -> String {
         let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM"  // 使用通用格式
+        formatter.setLocalizedDateFormatFromTemplate("yMMM")
         return formatter.string(from: date)
     }
 
@@ -124,7 +134,8 @@ struct MonthlyReportView: View {
     }
 
     private func sharePDF() {
-        guard let pdfData else { return }
+        guard FeatureManager.canAccessFeature(.pdfExport, isPremium: subscriptionManager.isPremiumUser),
+              let pdfData else { return }
 
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM"
@@ -152,4 +163,5 @@ struct MonthlyReportView: View {
         MonthlyReportView()
     }
     .modelContainer(for: [GlucoseRecord.self, UserSettings.self, MedicationRecord.self], inMemory: true)
+    .environment(SubscriptionManager())
 }

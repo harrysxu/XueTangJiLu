@@ -1,0 +1,996 @@
+"tab.dashboard" = "Start";
+"tab.log" = "Tagebuch";
+"tab.statistics" = "Statistik";
+"tab.profile" = "Profil";
+
+"greeting.morning" = "Guten Morgen";
+"greeting.afternoon" = "Guten Tag";
+"greeting.evening" = "Guten Abend";
+
+"latest.glucose" = "Letzter Blutzuckerwert";
+
+"today.summary" = "Heute im Überblick";
+"today.records" = "Heutige Einträge";
+"today.average" = "Mittelwert heute";
+"today.tir" = "Im Zielbereich";
+"today.medication" = "Medikation heute";
+
+"quick.glucose" = "Blutzucker erfassen";
+"quick.medication" = "Medikament erfassen";
+"quick.meal" = "Mahlzeit erfassen";
+
+"today.summary.card" = "Heute im Überblick";
+
+"recent.records" = "Letzte Einträge";
+
+"yesterday.records" = "Gestrige Einträge";
+
+"dashboard.no_records_today" = "Heute noch keine Einträge";
+"dashboard.tap_add" = "Unten den ersten Eintrag hinzufügen";
+"dashboard.today_summary" = "Heute %d Einträge, Mittelwert %@ %@, %d%% im Zielbereich";
+"dashboard.recorded_count" = "Einträge heute: %d";
+"dashboard.times" = "Mal";
+"dashboard.medication_count" = "Medikamente";
+"dashboard.no_patterns_today" = "Für einen Trend fehlen heute noch Daten";
+"dashboard.recent_records" = "Letzte Einträge";
+"dashboard.no_recent" = "Keine Einträge";
+"dashboard.glucose.title" = "Blutzucker";
+"dashboard.medication.title" = "Medikation";
+"dashboard.meal.title" = "Mahlzeit";
+
+"statistics.count" = "Anzahl";
+
+"save.record" = "Eintrag speichern";
+"save" = "Speichern";
+
+"add" = "Hinzufügen";
+
+"cancel" = "Abbrechen";
+
+"note" = "Notiz";
+
+"hide.note" = "Notiz ausblenden";
+
+"add.note.optional" = "Notiz hinzufügen (optional)";
+
+"select.datetime" = "Datum und Uhrzeit wählen";
+"select.time" = "Uhrzeit wählen";
+
+"done" = "Fertig";
+
+"note.exercise" = "Nach Sport";
+"note.stress" = "Stress";
+"note.sick" = "Krankheit";
+"note.travel" = "Reise";
+"note.snack" = "Zwischenmahlzeit";
+"note.alcohol" = "Alkohol";
+
+"meal.before_breakfast" = "Vor dem Frühstück";
+"meal.after_breakfast" = "Nach dem Frühstück";
+"meal.before_lunch" = "Vor dem Mittagessen";
+"meal.after_lunch" = "Nach dem Mittagessen";
+"meal.before_dinner" = "Vor dem Abendessen";
+"meal.after_dinner" = "Nach dem Abendessen";
+"meal.fasting" = "Nüchtern";
+"meal.bedtime" = "Vor dem Schlafen";
+"meal.other" = "Sonstiges";
+
+"sync.idle" = "Bereit zum Abgleich";
+"sync.syncing" = "Synchronisierung läuft …";
+"sync.success" = "Synchronisiert";
+"sync.failed" = "Synchronisierung fehlgeschlagen";
+"sync.offline" = "Offline";
+"sync.settings.title" = "iCloud-Sync";
+"sync.settings.enable" = "iCloud-Sync aktivieren";
+"sync.settings.manual_sync" = "Jetzt synchronisieren";
+"sync.settings.last_sync" = "Letzter Abgleich";
+"sync.settings.wifi_only" = "Nur über WLAN";
+"sync.error.not_signed_in" = "Bitte in den Einstellungen bei iCloud anmelden";
+"sync.error.network" = "Netzwerkverbindung fehlgeschlagen";
+"sync.error.quota" = "iCloud-Speicher voll";
+"sync.error.permission" = "Zugriff auf iCloud erforderlich";
+"sync.account.available" = "Angemeldet";
+"sync.account.unavailable" = "Nicht angemeldet";
+"sync.history.title" = "Sync-Verlauf";
+"sync.history.empty" = "Noch kein Sync-Verlauf";
+"sync.reset.title" = "Sync-Status zurücksetzen";
+"sync.reset.message" = "Der lokale Sync-Cache wird geleert. Die Daten werden erneut aus iCloud geladen. Deine Einträge bleiben erhalten.";
+"sync.event.download" = "Aus iCloud geladen";
+"sync.event.upload" = "In iCloud geladen";
+"sync.event.setup" = "Einrichtung";
+"sync.count.glucose" = "Blutzuckerwerte: %d";
+"sync.count.medication" = "Medikamenteneinträge: %d";
+"sync.count.meal" = "Mahlzeiten: %d";
+"sync.count.deleted_glucose" = "Gelöschte Messwerte: %d";
+"sync.count.deleted_medication" = "Gelöschte Medikamenteneinträge: %d";
+"sync.count.deleted_meal" = "Gelöschte Mahlzeiten: %d";
+
+"level.low" = "Niedrig";
+"level.normal" = "Im Zielbereich";
+"level.high" = "Hoch";
+"level.veryHigh" = "Sehr hoch";
+
+"med.rapid_insulin" = "Schnell wirkendes Insulin";
+"med.long_insulin" = "Lang wirksames Insulin";
+"med.mixed_insulin" = "Mischinsulin";
+"med.oral_medicine" = "Medikament zum Einnehmen";
+"med.other" = "Sonstiges";
+"med.save" = "Medikation speichern";
+"med.name.placeholder" = "Medikamentenname (optional)";
+
+"meal.carb_low" = "Wenig Kohlenhydrate";
+"meal.carb_medium" = "Mittlere Menge";
+"meal.carb_high" = "Viele Kohlenhydrate";
+"meal.record" = "Mahlzeit erfassen";
+"meal.carb_level" = "Kohlenhydratmenge";
+"meal.description" = "Beschreibung der Mahlzeit";
+"meal.description.placeholder" = "Z. B. Reis, Gemüse und Hähnchen";
+
+"statistics.title" = "Statistik";
+"statistics.average" = "Mittelwert";
+"statistics.eA1C" = "Geschätzter HbA1c-Wert";
+"statistics.tir" = "Im Zielbereich";
+"statistics.records" = "Einträge";
+"statistics.cv" = "Variationskoeffizient (CV)";
+"statistics.cv.label" = "Variationskoeffizient";
+"statistics.minmax" = "Max. / Min.";
+"statistics.ref.cv" = "Nur zur Orientierung";
+"statistics.ref.tir" = "Nur zur Orientierung";
+"statistics.weekly" = "Wochenvergleich";
+
+"profile.title" = "Profil";
+"profile.nickname" = "Mein Tagebuch";
+"profile.total" = "Gesamt";
+"profile.days" = "Tage";
+"profile.streak" = "Serie";
+"profile.achievements" = "Erfolge";
+"profile.preferences" = "Einstellungen";
+"profile.data" = "Datenverwaltung";
+"profile.about" = "Über die App";
+"profile.unit" = "Blutzuckereinheit";
+"profile.target" = "Zielbereich";
+"profile.reminders" = "Erinnerungen";
+"profile.smart_tag" = "Intelligente Tags";
+"profile.health" = "Apple Health";
+"profile.icloud" = "iCloud-Sync";
+"profile.export_pdf" = "PDF-Bericht exportieren";
+"profile.export_csv" = "CSV-Datei exportieren";
+"profile.share" = "Übersicht teilen";
+"profile.version" = "Version";
+"profile.privacy" = "Datenschutz";
+"profile.disclaimer" = "Haftungsausschluss";
+"profile.references" = "Medizinische Quellen";
+"profile.rate" = "App bewerten";
+"profile.connected" = "Verbunden";
+"profile.connect" = "Verbinden";
+"profile.auto" = "Automatisch";
+
+"achievement.streak" = "3 Tage in Folge";
+"achievement.first" = "Erster Eintrag";
+"achievement.hundred" = "100 Einträge";
+"achievement.tir" = "30 Einträge";
+
+"reminder.title" = "Erinnerungen einrichten";
+"reminder.permission" = "Mitteilungen erlauben";
+"reminder.enabled" = "Aktiv";
+"reminder.enable" = "Aktivieren";
+"reminder.measurement" = "Messerinnerungen";
+"reminder.inactivity" = "Bei Inaktivität erinnern";
+"reminder.interval" = "Erinnern nach einer Pause von";
+"reminder.off" = "Aus";
+"reminder.save" = "Speichern";
+
+"app.name" = "Blutzucker-Assistent";
+
+"share.today_summary" = "Blutzucker heute · %@";
+"share.period_summary" = "Blutzuckerübersicht · %@";
+"share.disclaimer" = "Nur zur Orientierung. Keine medizinische Beratung.";
+
+"disclaimer.title" = "Wichtiger Hinweis";
+"disclaimer.item1" = "Die App dient zum Protokollieren und ersetzt keine ärztliche Diagnose.";
+"disclaimer.item2" = "Alle Auswertungen dienen nur der Orientierung und ersetzen keine medizinische Beratung.";
+"disclaimer.item3" = "Hole bei auffälligen Werten umgehend ärztlichen Rat ein und befolge ihn.";
+"disclaimer.item4" = "Halte dich bei einer Unterzuckerung an den ärztlich vereinbarten Notfallplan. Wähle bei schweren Symptomen sofort den Notruf.";
+"disclaimer.description" = "Der Blutzucker-Assistent hilft dir, deine Werte zu erfassen und nachzuvollziehen. Triff medizinische Entscheidungen nur mit fachlicher Beratung und nimm regelmäßige Kontrolltermine wahr.";
+"disclaimer.navigation_title" = "Nutzungshinweise";
+"disclaimer.accept" = "Verstanden";
+"disclaimer.item5" = "Die Quellen zur Einordnung der Messwerte findest du im Profil unter „Medizinische Quellen“.";
+"disclaimer.banner" = "Nur zur Orientierung. Hole ärztlichen Rat ein.";
+"disclaimer.banner.references" = "Quellen ansehen";
+
+"citation.view_sources" = "Quellen";
+
+"pdf.references_title" = "Quellen";
+
+"references.title" = "Quellen";
+"references.header" = "Hier findest du die Quellen der Gesundheitsinformationen. Die App ist ein persönliches Tagebuch und gibt keine Empfehlungen zu Diagnose, Behandlung oder Medikamenten.";
+"references.view_source" = "Quelle öffnen";
+"references.disclaimer" = "Die Quellen belegen die wissenschaftlichen Grundlagen der Kennzahlen. Sie ersetzen weder eine Diagnose noch eine Behandlungsempfehlung. Wende dich bei Gesundheitsfragen an medizinisches Fachpersonal.";
+
+"reference.title.ada" = "ADA-Versorgungsstandards";
+"reference.title.hypoglycemia" = "Gemeinsame Stellungnahme zur Hypoglykämie";
+"reference.title.tir" = "Internationaler Konsens zur Zeit im Zielbereich bei kontinuierlicher Glukosemessung";
+"reference.title.ea1c" = "Zusammenhang zwischen HbA1c und mittlerem Blutzucker";
+"reference.title.cv" = "Literatur zur Glukosevariabilität";
+"reference.title.cds" = "Chinesische Diabetesleitlinie";
+"reference.title.idf" = "Klinische Empfehlungen der IDF";
+
+"about.privacy.title" = "Datenschutz";
+"about.disclaimer.title" = "Haftungsausschluss";
+"about.privacy.content" = "Datenschutzerklärung des Blutzucker-Assistenten\n\nStand: 1. März 2026\n\n1. Datenerhebung\nDie App erfasst keine personenbezogenen Daten auf Servern des Entwicklers. Standardmäßig bleiben Daten auf deinem Gerät. Bei aktiviertem iCloud-Sync werden die betreffenden Daten in der privaten CloudKit-Datenbank deines Apple Accounts gespeichert.\n\n2. Speicherung\n• Lokal: Einträge liegen in der Datenbank auf deinem Gerät.\n• iCloud: Nur bei aktiviertem Sync werden Daten über die private CloudKit-Datenbank von Apple zwischen Geräten abgeglichen.\n• Apple Health: Blutzuckerwerte werden nur mit deiner Erlaubnis gelesen oder geschrieben.\n\n3. Sicherheit\niOS schützt die lokalen Daten. Für Übertragung und Speicherung in iCloud gelten die Sicherheitsmechanismen von Apple. Der Entwickler betreibt keinen Server zum Einsehen oder Abrufen deiner Gesundheitsdaten.\n\n4. Drittanbieter\nDie App nutzt keine SDKs von Drittanbietern für Analyse, Werbung oder Tracking.\n\n5. Export und Löschung\nMit Premium kannst du PDF- oder CSV-Dateien exportieren. Einträge lassen sich jederzeit löschen. Wenn du die App löschst, werden die lokalen Daten entfernt. Daten in iCloud und Apple Health verwaltest du jeweils separat.\n\n6. Kontakt\nBei Fragen zum Datenschutz erreichst du uns über die App-Store-Seite.";
+"about.disclaimer.content" = "Haftungsausschluss\n\nBitte lies diese Hinweise vor der Nutzung.\n\n1. Kein Medizinprodukt\nDer Blutzucker-Assistent (XueTangJiLu) dient der persönlichen Dokumentation. Er ist kein Medizinprodukt und stellt keine Diagnosen.\n\n2. Keine medizinische Beratung\nDie App gibt keine Diagnose-, Therapie- oder Medikamentenempfehlungen. Statistiken wie Mittelwert und Anteil der Messungen im Zielbereich dienen nur der Orientierung. Triff keine medizinischen Entscheidungen allein auf dieser Grundlage.\n\n3. Ärztlicher Rat\nHole vor medizinischen Entscheidungen fachlichen Rat ein. Ändere Dosierungen oder Behandlungspläne nie allein aufgrund der App-Daten.\n\n4. Genauigkeit\nDu bist für die Richtigkeit deiner manuellen Eingaben verantwortlich. Vergleiche sie mit deinem Messgerät.\n\n5. Notfälle\nWähle bei schwerer Unter- oder Überzuckerung oder anderen medizinischen Notfällen sofort den Notruf.\n\n6. Haftungsbeschränkung\nSoweit gesetzlich zulässig, haftet der Entwickler nicht für direkte oder indirekte Schäden aus der Nutzung der App.";
+
+"onboarding.welcome" = "Blutzucker-Assistent";
+"onboarding.slogan" = "Blutzucker einfach erfassen";
+"onboarding.start" = "Los geht’s";
+"onboarding.next" = "Weiter";
+"onboarding.disclaimer" = "Die App dient der persönlichen Dokumentation. Sie stellt keine Diagnosen und gibt keine Therapieempfehlungen. Hole vor medizinischen Entscheidungen ärztlichen Rat ein.";
+"onboarding.unit.title" = "Einheit auswählen";
+"onboarding.unit.subtitle" = "Wähle die Einheit deines Messgeräts. Du kannst sie später in den Einstellungen ändern.";
+"onboarding.unit.mmol_region" = "Großbritannien, Kanada";
+"onboarding.unit.mgdl_region" = "Deutschland, USA";
+"onboarding.edu.title" = "Wichtige Kennzahlen";
+"onboarding.edu.subtitle" = "So verstehst du deine Messwerte";
+"onboarding.edu.tir_title" = "Messwerte im Zielbereich";
+"onboarding.edu.tir_desc" = "Jede Messung zählt einmal. Der Anteil zeigt, wie viele deiner Messwerte im Zielbereich liegen, unabhängig vom zeitlichen Abstand.";
+"onboarding.edu.cv_title" = "Variationskoeffizient (CV)";
+"onboarding.edu.cv_desc" = "Zeigt, wie stark die Messwerte im Verhältnis zum Mittelwert schwanken.";
+"onboarding.health.title" = "In Apple Health speichern";
+"onboarding.health.subtitle" = "Wenn du das Schreiben erlaubst, speichert die App neu eingetragene Blutzuckerwerte auch in Apple Health.";
+"onboarding.health.benefit1" = "Zugriff jederzeit ändern";
+"onboarding.health.benefit2" = "Mit Lesezugriff vor dem Speichern auf Duplikate prüfen";
+"onboarding.health.benefit3" = "Mit anderen Gesundheitsdaten ansehen";
+"onboarding.health.connect" = "Mit Apple Health verbinden";
+"onboarding.health.skip" = "Später";
+
+"empty.no_records" = "Noch keine Einträge";
+"empty.tap_add" = "Unten den ersten Eintrag hinzufügen";
+"empty.no_glucose" = "Keine Blutzuckerwerte";
+"empty.no_medication" = "Keine Medikation erfasst";
+"empty.no_trends" = "Noch keine Statistik";
+"empty.trends_hint" = "Erfasse Messwerte für die Statistik";
+
+"share.title" = "Übersicht teilen";
+"share.button" = "Karte teilen";
+"share.week" = "Diese Woche";
+"share.month" = "Dieser Monat";
+
+"activity.steps" = "Schritte heute";
+"activity.exercise" = "Trainingszeit";
+
+"factory_reset.title" = "App zurücksetzen";
+"factory_reset.warning" = "Unwiderrufliche Aktion";
+"factory_reset.description" = "Alle Daten werden endgültig gelöscht";
+"factory_reset.data_to_delete" = "Zu löschende Daten";
+"factory_reset.glucose_records" = "Blutzuckerwerte";
+"factory_reset.meal_records" = "Mahlzeiten";
+"factory_reset.medication_records" = "Medikamenteneinträge";
+"factory_reset.custom_tags" = "Eigene Tags";
+"factory_reset.total_items" = "Gesamt: %d Einträge";
+"factory_reset.what_will_reset" = "Was wird zurückgesetzt?";
+"factory_reset.all_records" = "Alle Messwerte, Mahlzeiten und Medikamenteneinträge";
+"factory_reset.custom_scene_tags" = "Eigene Situations- und Notiztags";
+"factory_reset.personal_settings" = "Persönliche Einstellungen wie Einheit und Zielbereiche";
+"factory_reset.reminders" = "Erinnerungen und Anzeigemodus";
+"factory_reset.healthkit" = "HealthKit-Verbindungsstatus";
+"factory_reset.icloud_warning" = "⚠️ Bei aktivem iCloud-Sync werden die Daten auch auf anderen Geräten gelöscht.";
+"factory_reset.confirm_input" = "Zur Bestätigung Folgendes eingeben";
+"factory_reset.type_to_confirm" = "Eingabe: %@";
+"factory_reset.confirm_button" = "Löschen aller Daten bestätigen";
+"factory_reset.first_warning_title" = "⚠️ Erste Bestätigung";
+"factory_reset.first_warning_message" = "%d Einträge und alle persönlichen Einstellungen werden endgültig gelöscht.\n\nDies lässt sich nicht rückgängig machen. Fortfahren?";
+"factory_reset.second_warning_title" = "⚠️ Letzte Bestätigung";
+"factory_reset.second_warning_message" = "Mit „Löschen bestätigen“ entfernst du endgültig alle Daten:\n• Blutzuckerwerte: %d\n• Mahlzeiten: %d\n• Medikamenteneinträge: %d\n• Alle eigenen Tags und Einstellungen\n\nDies lässt sich nicht rückgängig machen.";
+"factory_reset.confirm_delete" = "Löschen bestätigen";
+"factory_reset.think_again" = "Zurück";
+"factory_reset.complete_title" = "✅ Löschen abgeschlossen";
+"factory_reset.complete_message" = "Der lokale Verlauf wurde gelöscht und die Einstellungen wurden zurückgesetzt.";
+"factory_reset.required_text" = "Alle Daten löschen";
+
+"threshold.fasting_premeal" = "Nüchtern/vor dem Essen";
+"threshold.postmeal" = "Nach dem Essen";
+"threshold.bedtime" = "Vor dem Schlafen";
+
+"med.unit_insulin" = "Einheiten";
+"med.unit_insulin_one" = "Einheit";
+"med.unit_mg" = "mg";
+
+"display_mode.simple" = "Einfacher Modus";
+"display_mode.professional" = "Erweiterter Modus";
+"display_mode.simple.desc" = "Schnell im Alltag erfassen";
+"display_mode.professional.desc" = "Alle Statistiken und Analysen";
+
+"widget.no_data" = "Keine Daten";
+"widget.7day_trend" = "7-Tage-Trend";
+"widget.data_insufficient" = "Zu wenig Daten";
+"widget.tir_label" = "Im Zielbereich";
+
+"intent.glucose.description" = "Blutzucker schnell erfassen";
+"intent.glucose.param.value" = "Blutzucker";
+"intent.glucose.success" = "Blutzucker erfasst: %@ %@ (%@)";
+"intent.category" = "Erfassen";
+
+"reminder.before_breakfast" = "Vor dem Frühstück";
+"reminder.after_breakfast" = "Nach dem Frühstück";
+"reminder.before_lunch" = "Vor dem Mittagessen";
+"reminder.after_lunch" = "Nach dem Mittagessen";
+"reminder.before_dinner" = "Vor dem Abendessen";
+"reminder.after_dinner" = "Nach dem Abendessen";
+"reminder.fasting" = "Nüchtern";
+"reminder.bedtime" = "Vor dem Schlafen";
+"reminder.not_set" = "Nicht festgelegt";
+
+"settings.title" = "Einstellungen";
+"settings.display_mode" = "Anzeigemodus";
+"settings.display_preferences" = "Anzeigeoptionen";
+"settings.display_preferences.footer" = "Im einfachen Modus erfasst du Werte schnell. Der erweiterte Modus zeigt alle Statistiken.";
+"settings.glucose_preferences" = "Blutzuckeroptionen";
+"settings.unit" = "Einheit";
+"settings.tags_and_targets" = "Tags und Zielbereiche";
+"settings.scenes_count" = "Situationen: %d";
+"settings.data_sync" = "Datenabgleich";
+"settings.health_sync" = "Messwerte in Apple Health speichern";
+"settings.data_management" = "Datenverwaltung";
+"settings.clear_history" = "Verlauf löschen";
+"settings.test_data_generator" = "Testdaten erstellen";
+"settings.sync_debug" = "Sync-Diagnose";
+
+"record.edit" = "Eintrag bearbeiten";
+"record.save_changes" = "Änderungen sichern";
+"record.more" = "Mehr";
+"record.keypad.delete" = "Löschen";
+"record.keypad.decimal" = "Dezimalzeichen";
+
+"persistence.recovery.notice" = "Die Cloud ist nicht verfügbar. Neue Einträge werden lokal gesichert.";
+"persistence.unavailable.title" = "Einträge derzeit nicht verfügbar";
+"persistence.unavailable.message" = "Deine Datenbank bleibt erhalten. Da neue Einträge nicht gespeichert werden können, ist die Erfassung pausiert. Starte die App neu. Wenn das Problem bleibt, kontaktiere den Support, ohne die App zu löschen.";
+
+"record.select_scene" = "Situation auswählen";
+"record.quick_select" = "Schnellauswahl";
+"record.time.now" = "Jetzt";
+"record.time.1h_ago" = "Vor 1 Std.";
+"record.time.2h_ago" = "Vor 2 Std.";
+"record.time.today_7am" = "Heute 7 Uhr";
+"record.time.today_12pm" = "Heute 12 Uhr";
+"record.time.today_6pm" = "Heute 18 Uhr";
+"record.modify" = "Ändern";
+
+"profile.tag_management" = "Tags verwalten";
+"profile.tag_summary" = "Situationen: %d · Notizen: %d";
+"profile.reminders_count" = "Erinnerungen: %d";
+"profile.monthly_report" = "Monatsbericht";
+
+"achievement.completed" = "Fertig";
+
+"statistics.time_range" = "Zeitraum";
+"statistics.filter_all" = "Alle";
+"statistics.records_near" = "%@";
+"statistics.glucose_distribution" = "Blutzuckerverteilung";
+"statistics.below_range" = "Darunter";
+"statistics.in_range" = "Im Zielbereich";
+"statistics.above_range" = "Darüber";
+"statistics.per_tag_tir" = "Anteil im Zielbereich nach Situation";
+"statistics.tag_distribution" = "Verteilung nach Situation";
+"statistics.meal_pair" = "Vor und nach dem Essen";
+"statistics.spike_hint" = "Anstieg um mehr als %@ markiert";
+"statistics.advanced_section" = "Detailanalyse";
+"statistics.box_typical" = "Median";
+"statistics.box_range" = "Q1–Q3";
+"statistics.box_target" = "Ziel";
+"statistics.records_count" = "Einträge: %d";
+"statistics.range_label" = "Bereich: %@–%@ %@";
+"statistics.flat" = "Unverändert";
+"statistics.this_week" = "Diese Woche";
+"statistics.last_week" = "Letzte Woche";
+"statistics.tir_comparison" = "Im Zielbereich";
+"statistics.hourly_distribution" = "%@ nach Uhrzeit";
+"statistics.insufficient_records_hourly" = "Mindestens 3 Einträge für die Stundenverteilung nötig";
+"statistics.daily_trend" = "%@ nach Tagen";
+"statistics.insufficient_records_daily" = "Mindestens 3 Einträge für den Tagestrend nötig";
+"statistics.date" = "Datum";
+"statistics.avg" = "Mittel";
+"statistics.range" = "Bereich";
+"statistics.in_range_short" = "Im Bereich";
+
+"log.filter_records" = "Einträge filtern";
+"log.type.glucose" = "Blutzucker";
+"log.type.medication" = "Medikation";
+"log.type.meal" = "Mahlzeiten";
+"log.time.today" = "Heute";
+"log.time.last_7" = "Letzte 7 Tage";
+"log.time.last_30" = "Letzte 30 Tage";
+"log.time.last_90" = "Letzte 90 Tage";
+"log.time.custom" = "Eigene";
+"log.time.all" = "Alle";
+"log.custom_range" = "Eigener Zeitraum (%@–%@)";
+"log.empty.filtered" = "Keine passenden Einträge";
+"log.empty.hint" = "Ändere die Filter";
+"log.empty.tap_add" = "Unten auf „+“ tippen";
+"log.add_record" = "Eintrag hinzufügen";
+"log.delete" = "Löschen";
+
+"time_range.7d" = "7 Tage";
+"time_range.14d" = "14 Tage";
+"time_range.30d" = "30 Tage";
+"time_range.90d" = "90 Tage";
+
+"tag_management" = "Tags verwalten";
+
+"tag.scene_tags" = "Situationstags";
+"tag.annotation_tags" = "Notiztags";
+"tag.show_all" = "Alle Tags anzeigen";
+"tag.show_recommended" = "Nur empfohlene anzeigen";
+"tag.add_scene" = "Situation hinzufügen";
+"tag.add_annotation" = "Notiztag hinzufügen";
+"tag.custom" = "Eigene";
+"tag.builtin" = "Integriert";
+"tag.hidden_count" = "Ausgeblendet: %d";
+"tag.delete" = "Löschen";
+"tag.edit" = "Bearbeiten";
+"tag.label_name" = "Tag-Name";
+"tag.input_name" = "Neuen Namen eingeben";
+"tag.modify_name" = "Notiztag umbenennen";
+"tag.add_alert_title" = "Notiztag hinzufügen";
+"tag.edit_alert_title" = "Tag bearbeiten";
+"tag.scene_footer_collapsed" = "Du siehst 5 empfohlene Tags. Unter „Alle Tags anzeigen“ verwaltest du die gesamte Liste.";
+"tag.scene_footer_expanded" = "Tippe auf ein Tag, um Namen und Symbol zu ändern, oder auf den Bereich, um das Ziel festzulegen. Zum Sortieren gedrückt halten. Zum Ausblenden ausschalten. Eigene Tags nach links wischen, um sie zu löschen.";
+"tag.annotation_footer" = "Notiztags kennzeichnen z. B. Sport oder Stress. Wische bei eigenen Tags nach links, um sie zu ändern oder zu löschen.";
+"tag.edit_scene" = "Situation bearbeiten";
+"tag.add_scene_title" = "Situation hinzufügen";
+"tag.tag_info" = "Tag-Details";
+"tag.select_group" = "Gruppe";
+"tag.select_icon" = "Symbol wählen";
+"tag.restore_default" = "Standardnamen wiederherstellen";
+"tag.group_description" = "Gruppenbeschreibung";
+"tag.group_footer" = "Die Gruppe legt den Zielbereich fest. Nach dem Speichern kannst du ihn anpassen.";
+"tag.edit_threshold" = "Zielbereich bearbeiten";
+"tag.target_range" = "Zielbereich";
+"tag.lower_limit" = "Untergrenze";
+"tag.upper_limit" = "Obergrenze";
+"tag.hide_warning_title" = "Situation ausblenden";
+"tag.hide_warning_message" = "Wenn du diese Situation ausblendest, werden auch ihre aktiven Erinnerungen ausgeblendet.";
+"tag.hide_anyway" = "Trotzdem ausblenden";
+
+"sync.title" = "iCloud-Sync";
+"sync.status" = "Status";
+"sync.account" = "iCloud-Account";
+"sync.network" = "Netzwerkverbindung";
+"sync.logged_in" = "Angemeldet";
+"sync.not_logged_in" = "Nicht angemeldet";
+"sync.restricted" = "Eingeschränkt";
+"sync.checking" = "Wird geprüft …";
+"sync.temporarily_unavailable" = "Derzeit nicht verfügbar";
+"sync.unknown_status" = "Status unbekannt";
+"sync.settings" = "Sync-Einstellungen";
+"sync.enable" = "iCloud-Sync aktivieren";
+"sync.wifi_only" = "Nur über WLAN";
+"sync.sync_now" = "Jetzt synchronisieren";
+"sync.last_sync" = "Letzter Abgleich";
+"sync.footer" = "Bei aktiviertem Sync werden Daten automatisch mit iCloud abgeglichen. „Jetzt synchronisieren“ prüft den Status und aktualisiert die Uhrzeit. „Nur über WLAN“ spart mobile Daten.";
+"sync.history" = "Sync-Verlauf";
+"sync.no_history" = "Noch kein Sync-Verlauf";
+"sync.history_footer" = "Zeigt die letzten Sync-Aktivitäten";
+
+"meal.edit" = "Mahlzeit bearbeiten";
+"meal.description_placeholder" = "Z. B. Reis, Gemüse und Hähnchen";
+"meal.photo.toggle" = "Foto hinzufügen";
+"meal.photo.camera" = "Kamera";
+"meal.photo.library" = "Fotomediathek";
+
+"unit.title" = "Blutzuckereinheit";
+"unit.mmol_region" = "Z. B. Großbritannien und Kanada";
+"unit.mgdl_region" = "Z. B. Deutschland und USA";
+
+"reminder.notification_permission" = "Mitteilungen erlauben";
+"reminder.disabled" = "Nicht aktiviert";
+"reminder.enable_button" = "Aktivieren";
+"reminder.measurement_reminders" = "Messerinnerungen";
+"reminder.inactivity_reminder" = "Bei Inaktivität erinnern";
+"reminder.hours_4" = "4 Stunden";
+"reminder.hours_6" = "6 Stunden";
+"reminder.hours_8" = "8 Stunden";
+"reminder.hours_12" = "12 Stunden";
+"reminder.permission_alert" = "Mitteilungen erforderlich";
+"reminder.go_to_settings" = "Einstellungen öffnen";
+
+"medication.save_record" = "Medikation speichern";
+"medication.name_placeholder" = "Medikamentenname (optional)";
+
+"pdf.title" = "PDF-Bericht";
+"pdf.start_date" = "Startdatum";
+"pdf.end_date" = "Enddatum";
+"pdf.record_type" = "Eintragsart";
+"pdf.all_records" = "Alle";
+"pdf.glucose_only" = "Blutzucker";
+"pdf.medication_only" = "Medikation";
+"pdf.meal_only" = "Mahlzeiten";
+"pdf.share_report" = "Bericht teilen";
+
+"generating_report" = "Bericht wird erstellt …";
+
+"medication.edit" = "Medikation bearbeiten";
+
+"notification.glucose_reminder_title" = "Zeit zum Messen";
+"notification.glucose_reminder_body" = "Denk daran, deinen Blutzucker einzutragen";
+"notification.glucose_reminder_labeled" = "%@ – Denk an deine Messung";
+"notification.inactivity_title" = "Erinnerung an Eintrag";
+"notification.inactivity_body" = "Seit über %d Stunden kein Blutzuckereintrag";
+
+"encouragement.week_1" = "Eine Woche in Folge!";
+"encouragement.week_2" = "Zwei Wochen in Folge!";
+"encouragement.month_1" = "Ein Monat! Weiter so!";
+"encouragement.day_50" = "50 Tage in Folge!";
+"encouragement.day_100" = "100 Tage in Folge!";
+"encouragement.year_1" = "Ein ganzes Jahr geschafft!";
+
+"watch.latest_glucose" = "Letzter Blutzuckerwert";
+"watch.no_records" = "Keine Einträge";
+"watch.record_glucose" = "Blutzucker erfassen";
+"watch.today" = "Heute";
+"watch.count" = "Anzahl";
+"watch.average" = "Mittel";
+"watch.placeholder_dash" = "--";
+
+"daily.today_glucose" = "Blutzucker heute";
+"daily.streak_format" = "Tage in Folge: %d";
+"daily.no_records_today" = "Heute noch keine Einträge";
+"daily.tap_to_start" = "Unten auf „+“ tippen";
+"daily.all_in_range" = "Alle im Zielbereich";
+"daily.control_good" = "Weiter regelmäßig eintragen";
+"daily.out_of_range" = "Außerhalb: %d";
+"daily.suggestion" = "Mahlzeiten notieren und ärztlich besprechen";
+"daily.average_format" = "Mittelwert %@";
+"daily.low_warning" = "Heute wurde mindestens ein Wert unter 3,9 mmol/L (ca. 70 mg/dL) erfasst.";
+
+"factory_reset.navigation_title" = "Verlauf löschen";
+"factory_reset.cancel" = "Abbrechen";
+"factory_reset.danger_title" = "Unwiderrufliche Aktion";
+"factory_reset.danger_description" = "Alle App-Daten werden endgültig gelöscht. Bei aktivem iCloud-Sync gilt das auch für die Daten in iCloud.";
+"factory_reset.all_records_item" = "Alle Messwerte, Mahlzeiten und Medikamenteneinträge";
+"factory_reset.custom_tags_item" = "Eigene Situations- und Notiztags";
+"factory_reset.settings_item" = "Persönliche Einstellungen wie Einheit und Zielbereiche";
+"factory_reset.reminders_item" = "Erinnerungen und Anzeigemodus";
+"factory_reset.healthkit_item" = "HealthKit-Verbindungsstatus";
+"factory_reset.icloud_warning_title" = "⚠️ Wichtige Warnung";
+"factory_reset.icloud_sync_warning" = "Über iCloud werden die Daten auf allen Geräten mit demselben Account gelöscht!";
+"factory_reset.confirm_input_prompt" = "Zur Bestätigung Folgendes eingeben";
+"factory_reset.type_to_confirm_prompt" = "Eingabe: %@";
+"factory_reset.think_again_button" = "Zurück";
+"factory_reset.continue_button" = "Fortfahren";
+"factory_reset.confirm_delete_button" = "Löschen bestätigen";
+"factory_reset.done_button" = "Fertig";
+
+"sync.status.offline" = "Offline";
+"sync.status.syncing" = "Wird synchronisiert";
+"sync.status.synced" = "Synchronisiert";
+"sync.status.failed" = "Fehlgeschlagen";
+"sync.pending_items" = "Ausstehend: %d";
+"sync.never_synced" = "Noch nie synchronisiert";
+"sync.event.manual_sync" = "Manueller Abgleich";
+"sync.error.disabled" = "Sync deaktiviert";
+"sync.error.no_network" = "Keine Netzwerkverbindung";
+"sync.error.wifi_required" = "WLAN erforderlich";
+"sync.error.account_unavailable" = "iCloud-Account nicht verfügbar";
+"sync.status.pending_changes" = "Ausstehende Änderungen";
+
+"reminder.cancel" = "Abbrechen";
+"reminder.permission_message" = "Erlaube Mitteilungen in den Systemeinstellungen";
+"reminder.add_reminder" = "Erinnerung hinzufügen";
+"reminder.select_scene" = "Situation auswählen";
+"reminder.scene" = "Situation";
+"reminder.please_select" = "Bitte auswählen";
+"reminder.select_time" = "Uhrzeit wählen";
+"reminder.hour" = "Stunde";
+"reminder.minute" = "Minute";
+"reminder.add" = "Hinzufügen";
+"reminder.settings" = "Erinnerungen einrichten";
+"reminder.enable_reminder" = "Erinnerung aktivieren";
+"reminder.time" = "Uhrzeit";
+"reminder.tag_footer" = "Bei Aktivierung erhältst du zur gewählten Zeit eine Mitteilung.";
+"reminder.no_reminders" = "Keine Erinnerungen";
+"reminder.manage_in_tags" = "In Tags verwalten";
+"reminder.manage_footer" = "Erinnerungen findest du jetzt in der Tag-Verwaltung. Für jede Situation kannst du eine eigene Uhrzeit festlegen.";
+
+"monthly.title" = "Monatsübersicht";
+"monthly.generating" = "Monatsbericht wird erstellt …";
+"monthly.share_button" = "Monatsbericht teilen";
+"monthly.filename_prefix" = "Blutzucker-Monatsbericht";
+
+"weekly.title" = "Wochenbericht";
+"weekly.generating" = "Wochenbericht wird erstellt …";
+"weekly.share_button" = "Wochenbericht teilen";
+"weekly.select_week" = "Woche auswählen";
+"weekly.week_label" = "Woche";
+"weekly.filename_prefix" = "Wochenbericht";
+"weekly.week_format" = "Woche %d, %@–%@";
+"weekly.date_format" = "d. MMM";
+
+"csv.title" = "CSV-Datei exportieren";
+"csv.date_range_section" = "Zeitraum für Export";
+"csv.start_date" = "Startdatum";
+"csv.end_date" = "Enddatum";
+"csv.record_type_section" = "Eintragsart";
+"csv.record_type_label" = "Eintragsart";
+"csv.summary_section" = "Exportübersicht";
+"csv.date_range_label" = "Zeitraum";
+"csv.record_count_label" = "Einträge";
+"csv.records_format" = "Einträge: %d";
+"csv.export_format_label" = "Exportformat";
+"csv.export_format_value" = "CSV (Excel-kompatibel)";
+"csv.export_button" = "CSV exportieren";
+"csv.filename_prefix" = "Blutzuckerwerte";
+
+"share.period_label" = "Zeitraum";
+"share.share_button" = "Karte teilen";
+
+"pdf.disclaimer" = "⚠️ Nur zur Orientierung. Bitte hole ärztlichen Rat ein.";
+"pdf.report_title" = "Blutzuckerbericht";
+"pdf.report_period" = "Zeitraum: %@";
+"pdf.record_count" = "Einträge: %d · Tage mit Einträgen: %d · Ø %.1f pro Tag";
+"pdf.average_glucose" = "Mittelwert: %@ %@";
+"pdf.estimated_a1c" = "Geschätzter HbA1c-Wert: %.1f %%";
+"pdf.tir" = "Messwerte im Zielbereich: %.1f %%";
+"pdf.tar" = "Messwerte über dem Zielbereich: %.1f %%";
+"pdf.tbr" = "Messwerte unter dem Zielbereich: %.1f %%";
+"pdf.cv" = "Variationskoeffizient (CV): %.1f %%";
+"pdf.cv_insufficient" = "CV: Zu wenig Daten";
+"pdf.medication_days" = "Tage mit Medikamenteneinträgen: %d";
+"pdf.trend_chart" = "Blutzuckerstatistik";
+"pdf.table_header_date" = "Datum";
+"pdf.table_header_time" = "Uhrzeit";
+"pdf.table_header_type" = "Art";
+"pdf.table_header_value" = "Wert/Beschreibung";
+"pdf.table_header_scene" = "Situation/Details";
+"pdf.table_header_note" = "Notiz";
+"pdf.type_glucose" = "Blutzucker";
+"pdf.type_medication" = "Arznei";
+"pdf.type_meal" = "Mahlzeit";
+"pdf.meal_record" = "Mahlzeit";
+"pdf.other" = "Sonstiges";
+"pdf.footer_disclaimer" = "Zur Information, keine Diagnose. Hole vor medizinischen Entscheidungen ärztlichen Rat ein.";
+"pdf.monthly_title" = "Monatsbericht – %@";
+"pdf.generated_date" = "Erstellt: %@";
+"pdf.core_metrics" = "Kennzahlen";
+"pdf.total_records" = "Einträge";
+"pdf.no_records" = "Keine Einträge in diesem Monat";
+"pdf.scene_compliance" = "Messwerte im Zielbereich je Situation";
+"pdf.scene_header" = "Situation";
+"pdf.record_count_header" = "Einträge";
+"pdf.average_header" = "Mittel";
+"pdf.compliance_rate_header" = "Im Ziel";
+"pdf.threshold_range_header" = "Zielbereich";
+"pdf.scene_distribution" = "Verteilung nach Situation";
+"pdf.median_header" = "Median";
+"pdf.q1q3_range_header" = "Q1–Q3";
+"pdf.min_header" = "Min.";
+"pdf.max_header" = "Max.";
+"pdf.meal_pairing" = "Vor und nach dem Essen";
+"pdf.no_pairing_data" = "Diesen Monat keine Messpaare";
+"pdf.meal_time" = "Mahlzeit";
+"pdf.pair_count" = "Paare";
+"pdf.avg_rise" = "Ø Änderung";
+"pdf.max_rise" = "Max. Änderung";
+"pdf.over_3_count" = "Über %@";
+"pdf.csv_header" = "Art,Datum,Uhrzeit,Blutzucker,Einheit,Bereichsstatus,Zielbereich,Situation,Medikamentenart,Medikament,Dosis,Mahlzeit,Kohlenhydratmenge,Notiz";
+"pdf.threshold_high" = "Hoch ↑";
+"pdf.threshold_low" = "Niedrig ↓";
+"pdf.threshold_normal" = "Im Zielbereich";
+"pdf.weekly_title" = "Wochenbericht – %@";
+"pdf.weekly_overview" = "Wochenübersicht";
+"pdf.record_days" = "Tage mit Einträgen";
+"pdf.meal_records" = "Mahlzeiten";
+"pdf.weekly_comparison" = "Vergleich zur Vorwoche";
+"pdf.need_full_history" = "Vollständiger Verlauf erforderlich";
+"pdf.scene_compliance_short" = "Messwerte im Zielbereich je Situation";
+
+"common.insufficient_data" = "Zu wenig Daten";
+"common.time" = "Uhrzeit";
+"common.glucose" = "Blutzucker";
+"common.selected" = "Ausgewählt";
+
+"chart.no_trend_data" = "Keine Trenddaten";
+"chart.trend_summary" = "Verlauf, %d Werte, Maximum %@, Minimum %@, Mittelwert %@, Einheit %@";
+
+"date_range.start_date" = "Startdatum";
+"date_range.end_date" = "Enddatum";
+"date_range.select_range" = "Zeitraum wählen";
+"date_range.select_range_footer" = "Start- und Enddatum für die Anzeige auswählen";
+"date_range.custom" = "Eigener Zeitraum";
+"date_range.confirm" = "Bestätigen";
+
+"empty.no_data_in_range" = "Keine Daten im gewählten Zeitraum";
+
+"chart.single_data_point" = "Zu wenig Daten";
+"chart.single_data_point_hint" = "Für eine Trendlinie sind mindestens zwei Werte nötig. Ändere den Zeitraum oder füge Einträge hinzu.";
+
+"subscription.title" = "Premium";
+"subscription.monthly" = "Monatsabo";
+"subscription.quarterly" = "3-Monats-Abo";
+"subscription.yearly" = "Jahresabo";
+"subscription.lifetime" = "Dauerzugang";
+"subscription.monthly.description" = "Automatische Verlängerung jeden Monat";
+"subscription.quarterly.description" = "Automatische Verlängerung alle 3 Monate";
+"subscription.yearly.description" = "Automatische Verlängerung jedes Jahr";
+"subscription.lifetime.description" = "Einmal zahlen, dauerhaft nutzen";
+"subscription.duration.monthly" = "Monatliche Zahlung";
+"subscription.duration.quarterly" = "Zahlung alle 3 Monate";
+"subscription.duration.yearly" = "Jährliche Zahlung";
+"subscription.duration.lifetime" = "Einmalige Zahlung";
+"subscription.label.recommended" = "Empfohlen";
+"subscription.label.per_period" = "pro Zeitraum";
+"subscription.label.per_month" = "ca. %@/Monat";
+"subscription.header.title" = "Premium freischalten";
+"subscription.header.subtitle" = "Messwerte erfassen und den gesamten Verlauf ansehen kannst du weiterhin kostenlos.";
+"subscription.button.subscribe" = "Jetzt abonnieren";
+
+"settings.save_error.title" = "Einstellungen nicht gespeichert";
+"settings.save_error.message" = "Anzeigeoptionen konnten nicht gespeichert werden. Bitte erneut versuchen.";
+
+"subscription.button.buy_once" = "Einmal kaufen";
+"subscription.button.one_time_info" = "Einmal zahlen und Premium dauerhaft nutzen. Keine automatische Verlängerung.";
+"subscription.button.price_info" = "Das Abo verlängert sich automatisch, bis du es kündigst. Öffne dazu die Einstellungen, tippe auf deinen Namen und dann auf „Abonnements“.";
+"subscription.button.restore" = "Käufe wiederherstellen";
+"subscription.button.manage" = "Abo verwalten";
+"subscription.link.privacy" = "Datenschutz";
+"subscription.link.terms" = "Nutzungsbedingungen";
+"subscription.status.free" = "Kostenlos";
+"subscription.status.active" = "Abo aktiv";
+"subscription.status.premium" = "Premium-Mitglied";
+"subscription.summary.free" = "Kostenlose Version";
+"subscription.summary.lifetime" = "Dauerzugang";
+"subscription.summary.separate_subscription" = "Du hast auch ein aktives Abo. Der Einmalkauf kündigt dein Abo nicht.";
+"subscription.summary.expires" = "Gültig bis";
+"subscription.summary.early_bird" = "Frühzugang";
+"subscription.upgrade.title" = "Premium freischalten";
+"subscription.upgrade.subtitle" = "Analysen · iCloud-Sync · PDF-Export";
+"subscription.badge.pro" = "Pro";
+
+"feature.unlimited_records" = "Blutzucker erfassen (gratis)";
+"feature.icloud_sync" = "iCloud-Sync";
+"feature.pdf_export" = "PDF-Export";
+"feature.csv_export" = "CSV-Export";
+"feature.apple_watch" = "Apple Watch";
+"feature.advanced_charts" = "Erweiterte Diagramme";
+"feature.medication_tracking" = "Medikation erfassen";
+"feature.description.unlimited_records" = "Kostenlos und unbegrenzt eintragen";
+"feature.description.icloud_sync" = "Daten auf deinen Geräten abgleichen";
+"feature.description.pdf_export" = "Berichte für den Arzttermin erstellen";
+"feature.description.csv_export" = "Rohdaten für eigene Analysen exportieren";
+"feature.description.apple_watch" = "Blutzucker am Handgelenk erfassen";
+"feature.description.advanced_charts" = "Messwerte vor und nach dem Essen sowie Wochenverläufe vergleichen";
+"feature.description.medication_tracking" = "Medikamente eintragen und verwalten";
+"feature.button.unlock" = "Funktion freischalten";
+"feature.button.unlock_short" = "Freischalten";
+"feature.button.upgrade" = "Upgrade";
+"feature.alert.title" = "Upgrade erforderlich";
+"feature.unlock.unlimited_records" = "Blutzuckerwerte kannst du ohne Upgrade kostenlos erfassen";
+"feature.unlock.icloud_sync" = "Mit Premium Daten zwischen Geräten abgleichen";
+"feature.unlock.pdf_export" = "Mit Premium PDF-Berichte exportieren";
+"feature.unlock.csv_export" = "Mit Premium CSV-Daten exportieren";
+"feature.unlock.apple_watch" = "Mit Premium die Apple Watch nutzen";
+"feature.unlock.advanced_charts" = "Mit Premium erweiterte Diagramme ansehen";
+
+"limit.daily_records" = "Kein Tageslimit für Einträge";
+"limit.upgrade_prompt" = "Kostenlos und unbegrenzt eintragen";
+"limit.history_restricted" = "Verlauf ohne Zeitlimit";
+"limit.banner.daily_records" = "Unbegrenzt viele Einträge";
+"limit.banner.history_days" = "Verlauf ohne Zeitlimit";
+
+"store.error.title" = "Kaufstatus";
+"store.error.load_failed" = "Die Angebote konnten nicht geladen werden.";
+"store.error.purchase_failed" = "Kauf fehlgeschlagen. Bitte erneut versuchen.";
+"store.error.restore_failed" = "Wiederherstellung fehlgeschlagen";
+"store.error.verification_failed" = "Kaufprüfung fehlgeschlagen";
+"store.error.pending" = "Die Kaufanfrage wartet auf eine Genehmigung.";
+"store.button.retry" = "Erneut versuchen";
+"store.restore.success" = "Erfolgreich wiederhergestellt";
+"store.restore.success.message" = "Deine Käufe wurden wiederhergestellt.";
+
+"common.ok" = "OK";
+"common.cancel" = "Abbrechen";
+"common.delete" = "Löschen";
+
+"home.title" = "Einträge";
+"home.empty.title" = "Noch keine Einträge";
+"home.empty.subtitle" = "Unten auf „+“ tippen";
+"home.latest_glucose" = "Letzter Blutzuckerwert";
+"home.today_summary" = "Heute im Überblick";
+"home.stat.count" = "Anzahl";
+"home.stat.today" = "Heute";
+"home.stat.average" = "Mittel";
+"home.stat.tir" = "Im Zielbereich";
+"home.no_records_a11y" = "Keine Einträge";
+"home.latest_a11y" = "Letzter Blutzuckerwert %@ %@, %@, %@";
+"home.add_record.a11y" = "Blutzuckerwert hinzufügen";
+"home.add_record.hint" = "Doppeltippen, um einen Messwert einzugeben";
+
+"sync.status.downloading" = "Laden";
+"sync.status.uploading" = "Hochladen";
+"sync.status.last_sync_format" = "Letzter Abgleich: %@";
+"sync.status.disabled" = "Deaktiviert";
+"sync.status.not_signed_in" = "Nicht bei iCloud angemeldet";
+"sync.status.no_network" = "Keine Netzwerkverbindung";
+"sync.status.ready" = "Bereit";
+"sync.status.sync_success" = "Erfolgreich synchronisiert";
+"sync.status.failed_detail" = "Fehler: %@";
+"sync.quota.title" = "iCloud-Speicher voll";
+"sync.quota.message" = "Der iCloud-Speicher ist voll. Die Synchronisierung ist pausiert. Lokale Daten bleiben erhalten.";
+"sync.quota.manage" = "iCloud-Speicher verwalten";
+"sync.restart.title" = "Neustart erforderlich";
+"sync.restart.confirm" = "Änderung bestätigen";
+"sync.restart.message" = "Schließe die App und öffne sie erneut, damit die geänderte Sync-Einstellung wirksam wird.\n\nAktuell: %@\nNeu: %@";
+"sync.restart.enabled" = "Aktiv";
+"sync.restart.disabled" = "Deaktiviert";
+"sync.state.importing_download" = "Laden aus iCloud …";
+"sync.state.importing" = "Import aus iCloud …";
+"sync.state.exporting" = "Upload in iCloud …";
+"sync.restart_warning" = "⚠️ Starte die App nach Änderungen am Sync neu";
+"sync.first_sync_tip" = "💡 Nach einer Neuinstallation kann der erste Abgleich einige Minuten dauern. Lass die App geöffnet und achte auf eine stabile Verbindung.";
+
+"record.detail.title" = "Eintragsdetails";
+"record.detail.glucose_value" = "Blutzucker";
+"record.detail.timestamp" = "Zeitpunkt";
+"record.detail.scene_label" = "Situation";
+"record.detail.source" = "Quelle";
+"record.detail.source.manual" = "Manuell eingegeben";
+"record.detail.healthkit_sync" = "HealthKit-Sync";
+"record.detail.synced" = "Synchronisiert";
+"record.detail.not_synced" = "Nicht synchronisiert";
+
+"trend.title" = "Trends";
+"trend.empty.hint" = "Erfasse Blutzuckerwerte für den Verlauf";
+"trend.tir.target" = "Nur zur Orientierung";
+"trend.cv.target" = "Nur zur Orientierung";
+
+"metric.formula" = "Berechnung";
+"metric.clinical_significance" = "Einordnung";
+"metric.practical_use" = "Anwendung";
+"metric.disclaimer" = "Diese Informationen dienen der Orientierung und ersetzen keine ärztliche Beratung. Wende dich bei Fragen an dein Behandlungsteam.";
+"metric.references_link.title" = "Quellen";
+"metric.references_link.subtitle" = "Fachliteratur zu den Gesundheitsinformationen in der App";
+
+"daily.recorded" = "Erfasst";
+
+"share.keep_good_habit" = "Bleib beim regelmäßigen Eintragen";
+
+"common.close" = "Schließen";
+"common.open_settings" = "Einstellungen öffnen";
+"common.not_selected" = "Nicht ausgewählt";
+"common.double_tap_toggle" = "Doppeltippen, um die Auswahl zu ändern";
+
+"pdf.has_photo" = "[Mit Foto]";
+
+"sync.error.nav_title" = "Sync-Fehler";
+"sync.error.solutions" = "Lösungen";
+"sync.error.technical_details" = "Technische Details";
+"sync.error.not_authenticated_title" = "Nicht bei iCloud angemeldet";
+"sync.error.network_title" = "Netzwerkverbindung fehlgeschlagen";
+"sync.error.permission_title" = "Zugriff fehlt";
+"sync.error.quota_full_message" = "Der iCloud-Speicher ist voll. Lokale Daten bleiben erhalten. Sobald wieder Platz verfügbar ist, wird die Synchronisierung automatisch fortgesetzt.";
+"sync.error.quota.step1" = "Öffne Einstellungen, tippe auf deinen Namen, dann auf iCloud und „Speicher verwalten“.";
+"sync.error.quota.step2" = "Prüfe nicht mehr benötigte Backups, Fotos und App-Daten.";
+"sync.error.quota.step3" = "Speicherpläne und Preise für iCloud+ findest du in den Systemeinstellungen.";
+"sync.error.quota.step4" = "Öffne die App erneut, nachdem du Platz geschaffen hast. Der Abgleich wird fortgesetzt.";
+"sync.error.auth.step1" = "Öffne die Einstellungen.";
+"sync.error.auth.step2" = "Tippe oben auf deinen Namen.";
+"sync.error.auth.step3" = "Melde dich bei iCloud an.";
+"sync.error.network.step1" = "Prüfe die Netzwerkverbindung deines Geräts.";
+"sync.error.network.step2" = "Prüfe den Internetzugang.";
+"sync.error.network.step3" = "Wechsle das Netzwerk oder starte den Router neu.";
+"sync.error.permission.step1" = "Öffne „Datenschutz & Sicherheit“ in den Einstellungen.";
+"sync.error.permission.step2" = "Prüfe, ob die App auf iCloud zugreifen darf.";
+"sync.error.permission.step3" = "Erteile die Berechtigung erneut.";
+"sync.error.default.step1" = "Versuche es später erneut.";
+"sync.error.default.step2" = "Wenn das Problem bleibt, wende dich an den Support.";
+"sync.cloudkit_diagnostics" = "CloudKit-Diagnose";
+"sync.debug_title" = "Sync-Diagnose";
+"sync.diagnostics_section" = "Diagnosewerkzeuge";
+"sync.diagnostics_footer" = "CloudKit-Konfiguration und Sync-Probleme prüfen";
+
+"statistics.record_basis" = "Messwerte";
+
+"weekly.personal.title" = "Eigener Wochenbericht";
+"weekly.personal.locked" = "Mit Premium kannst du aus deinen Messwerten Wochenberichte erstellen und als PDF exportieren.";
+"weekly.personal.method" = "Jeder Messwert zählt einmal. Es gilt der Zielbereich der jeweiligen Situation.";
+"weekly.sample.open" = "Beispielbericht ansehen";
+"weekly.sample.title" = "Beispielwoche";
+"weekly.sample.notice" = "Fiktive Daten · Ohne deine Messwerte";
+"weekly.sample.unit" = "Anzeigeeinheit";
+"weekly.sample.method" = "%d von %d Messwerten liegen im Zielbereich.";
+"weekly.sample.ranges" = "Zielbereiche im Beispiel: vor dem Essen %1$@–%2$@, danach %3$@–%4$@ %5$@.";
+"weekly.sample.daily" = "Messungen pro Tag";
+"weekly.sample.day" = "Datum";
+"weekly.sample.readings" = "Anzahl";
+"weekly.sample.unpaired" = "Im Wochenüberblick enthaltene Messwerte ohne Paar: %d.";
+"weekly.sample.disclaimer" = "Nur ein Beispiel. Besprich Diagnose, Medikamente und Behandlung mit medizinischem Fachpersonal.";
+"weekly.coverage" = "Messwerte: %d · Tage mit Messungen: %d";
+"weekly.pairing.method" = "Der Wochenbericht vergleicht Werte vor und nach derselben Mahlzeit am selben Tag. Der Abstand darf höchstens 4 Stunden betragen. Jeder Wert wird nur einmal verwendet.";
+"weekly.pairing.values" = "%1$@ → %2$@ %3$@ (Differenz %4$@)";
+"weekly.pairing.empty" = "Für diese Woche gibt es keine passenden Messpaare.";
+"weekly.medication_days" = "Tage mit Medikamenteneinträgen";
+"weekly.meal_days" = "Tage mit erfassten Mahlzeiten";
+"weekly.empty" = "Keine Messwerte für diese Woche";
+"weekly.unavailable" = "Woche nicht verfügbar";
+
+"factory_reset.complete_synced" = "Die Daten wurden gelöscht. Die Löschung wurde mit iCloud synchronisiert.";
+"factory_reset.complete_sync_pending" = "Lokale Daten gelöscht. Bleib online und lass die App offen, bis die Löschung mit iCloud synchronisiert ist.";
+"factory_reset.syncing_deletion" = "Löschung wird mit iCloud synchronisiert …";
+
+"sync.error.quota_exceeded" = "iCloud ist voll. Verwalte den Speicher in den Einstellungen.";
+"sync.error.retry_network" = "Netzwerk nicht verfügbar. Automatischer Neuversuch.";
+"sync.error.retry_service" = "iCloud nicht verfügbar. Automatischer Neuversuch.";
+"sync.error.retry_minutes" = "Zu viele Anfragen. Neuer Versuch in %d Min.";
+"sync.error.partial" = "Einige Daten konnten nicht synchronisiert werden.";
+"sync.error.version" = "Datenversion inkompatibel. Aktualisiere die App.";
+"sync.error.conflict" = "Datenkonflikt erkannt.";
+"sync.error.zone" = "Sync-Zone nicht gefunden.";
+"sync.error.changed" = "Daten auf einem anderen Gerät geändert.";
+
+"network.cellular" = "Mobilfunk";
+
+"record.edit_hint" = "Zum Bearbeiten tippen, zum Löschen wischen.";
+
+"metric.average_glucose.title" = "Mittlerer Blutzuckerwert";
+"metric.average_glucose.brief" = "Der Mittelwert aller angezeigten Blutzuckerwerte im gewählten Zeitraum.";
+"metric.average_glucose.formula" = "Summe der Werte ÷ Anzahl der Messungen";
+"metric.average_glucose.meaning" = "Zeitpunkt und Häufigkeit der Messungen beeinflussen das Ergebnis. Über die Zeit dazwischen sagt es nichts aus.";
+"metric.average_glucose.use" = "Besprich den Verlauf und die Messbedingungen mit deinem Behandlungsteam. Der Mittelwert allein zeigt nicht, wie gut eine Behandlung wirkt.";
+"metric.estimated_a1c.title" = "Geschätzter HbA1c-Wert (eA1C)";
+"metric.estimated_a1c.brief" = "Die App schätzt den HbA1c-Wert aus dem Mittelwert deiner Blutzuckermessungen.";
+"metric.estimated_a1c.formula" = "eA1C (%) = (Mittelwert [mg/dL] + 46,7) ÷ 28,7. Bei Angaben in mmol/L wird der Mittelwert zunächst mit 18,0182 multipliziert.";
+"metric.estimated_a1c.meaning" = "Messzeiten und Messhäufigkeit können die Schätzung stark verzerren. Sie ersetzt keine HbA1c-Bestimmung im Labor und unterscheidet sich vom Glukosemanagement-Indikator (GMI) aus der kontinuierlichen Glukosemessung.";
+"metric.estimated_a1c.use" = "Besprich deine Messwerte und Laborbefunde mit deinem Behandlungsteam. Ändere deine Medikation oder Behandlung nicht eigenständig.";
+"metric.time_in_range.title" = "Anteil der Messwerte im Zielbereich";
+"metric.time_in_range.brief" = "Der Anteil der Messwerte im festgelegten Zielbereich. Beide Grenzwerte zählen mit.";
+"metric.time_in_range.formula" = "Anzahl der Messwerte im Zielbereich ÷ Gesamtzahl der Messwerte × 100 %";
+"metric.time_in_range.meaning" = "Jeder Messwert zählt einmal, unabhängig vom Abstand zur nächsten Messung. Wie lange der Blutzucker im Zielbereich lag, lässt sich daraus nicht ableiten.";
+"metric.time_in_range.use" = "Lege deinen Zielbereich mit deinem Behandlungsteam fest. Ändere die Behandlung nicht eigenständig.";
+"metric.coefficient_of_variation.title" = "Variationskoeffizient (CV)";
+"metric.coefficient_of_variation.brief" = "Streuung der Messwerte im Verhältnis zum Mittelwert.";
+"metric.coefficient_of_variation.formula" = "Stichprobenstandardabweichung (mit n − 1) ÷ Mittelwert × 100 %";
+"metric.coefficient_of_variation.meaning" = "Wann und wie oft du misst, beeinflusst den Wert. Aus einzelnen Messungen lässt sich das Risiko für Erkrankungen oder Komplikationen nicht ableiten.";
+"metric.coefficient_of_variation.use" = "Besprich größere Schwankungen und die Umstände der Messungen mit deinem Behandlungsteam.";
+"metric.time_above_range.title" = "Anteil der Messwerte über dem Zielbereich";
+"metric.time_above_range.brief" = "Anteil der Werte über der Obergrenze.";
+"metric.time_above_range.formula" = "Anzahl der Messwerte über der Obergrenze ÷ Gesamtzahl der Messwerte × 100 %";
+"metric.time_above_range.meaning" = "Der Anteil gibt weder Auskunft über die Werte zwischen den Messungen noch über die Dauer der Überschreitung.";
+"metric.time_above_range.use" = "Besprich hohe Werte und die Umstände der Messung mit deinem Behandlungsteam.";
+"metric.time_below_range.title" = "Anteil der Messwerte unter dem Zielbereich";
+"metric.time_below_range.brief" = "Anteil der Werte unter der Untergrenze.";
+"metric.time_below_range.formula" = "Anzahl der Messwerte unter der Untergrenze ÷ Gesamtzahl der Messwerte × 100 %";
+"metric.time_below_range.meaning" = "Der Anteil gibt weder Auskunft über die Werte zwischen den Messungen noch über die Dauer der Unterschreitung.";
+"metric.time_below_range.use" = "Lass niedrige Werte ärztlich abklären. Ändere deine Medikation nicht eigenständig. Wähle bei schweren Symptomen sofort den Notruf.";
+"metric.glucose_distribution.title" = "Blutzuckerverteilung";
+"metric.glucose_distribution.brief" = "Die Grafik zeigt, welcher Anteil der Messwerte unterhalb, innerhalb oder oberhalb des Zielbereichs liegt.";
+"metric.glucose_distribution.meaning" = "Die erfassten Werte ersetzen keine kontinuierliche Messung oder ärztliche Beurteilung.";
+"metric.glucose_distribution.use" = "Besprich Auffälligkeiten mit deinem Behandlungsteam. Ändere deine Medikation nicht allein aufgrund dieser Grafik.";
+"metric.per_tag_tir.title" = "Anteil im Zielbereich nach Situation";
+"metric.per_tag_tir.brief" = "Die App berechnet den Anteil der Messwerte im Zielbereich für jede Situation getrennt.";
+"metric.per_tag_tir.formula" = "Anzahl der Messwerte im Zielbereich einer Situation ÷ Gesamtzahl der Messwerte in dieser Situation × 100 %";
+"metric.per_tag_tir.meaning" = "Die Ziele vor und nach dem Essen können abweichen. Beachte auch die Anzahl der Messungen.";
+"metric.per_tag_tir.use" = "Besprich deine Ziele mit deinem Behandlungsteam. Berücksichtige dabei Mahlzeiten, Bewegung und Messzeiten.";
+"metric.meal_pair.title" = "Vor und nach dem Essen";
+"metric.meal_pair.brief" = "Die Statistik ordnet Messwerte anhand der Uhrzeit und der Gruppe für den Zielbereich einander zu.";
+"metric.meal_pair.formula" = "Differenz = Wert nach dem Essen − Wert vor dem Essen. Für jeden Wert nach dem Essen wird der letzte frühere Wert der Gruppe „Nüchtern/vor dem Essen“ am selben Tag herangezogen. Der Abstand darf höchstens 4 Stunden betragen. Die Art der Mahlzeit spielt dabei keine Rolle.";
+"metric.meal_pair.meaning" = "Ein Wert vor dem Essen kann zu mehreren Paaren gehören. Messabstand, Mahlzeiten, Bewegung und Medikamente können die Differenz beeinflussen. Die Ursache lässt sich daraus nicht ablesen.";
+"metric.meal_pair.use" = "Prüfe, ob die Werte zur selben Mahlzeit gehören. Im Wochenbericht muss auch die Art der Mahlzeit übereinstimmen. Dort wird jeder Wert nur einmal verwendet. Besprich Änderungen der Medikation mit deinem Behandlungsteam.";
+"metric.tag_distribution.title" = "Blutzucker nach Situation";
+"metric.tag_distribution.brief" = "Boxplots fassen die Werte je Situation zusammen.";
+"metric.tag_distribution.formula" = "Die dicke Linie markiert den Median. Die Box reicht vom ersten bis zum dritten Quartil, die dünne Linie vom kleinsten bis zum größten Wert. Hellgrün kennzeichnet den Zielbereich.";
+"metric.tag_distribution.meaning" = "Je breiter die Box ist, desto stärker streuen die mittleren 50 % der Messwerte.";
+"metric.tag_distribution.use" = "Vergleiche Median und Streuung in den einzelnen Situationen. Achte auch auf die Anzahl der Messungen.";
+"metric.weekly_comparison.title" = "Wochenvergleich";
+"metric.weekly_comparison.brief" = "Vergleich dieser Woche mit der Vorwoche.";
+"metric.weekly_comparison.formula" = "Pro Woche werden Mittelwert und Anteil der Werte im Zielbereich berechnet.";
+"metric.weekly_comparison.meaning" = "Messzeiten und Anzahl können abweichen. Unterschiede belegen keine Therapiewirkung.";
+"metric.weekly_comparison.use" = "Nimm die Messwerte beider Wochen und die Messbedingungen zum Arzttermin mit.";
+"metric.hourly_distribution.title" = "Verteilung nach Uhrzeit";
+"metric.hourly_distribution.brief" = "Die Heatmap gruppiert die Messungen einer Situation nach Stunden.";
+"metric.hourly_distribution.formula" = "Mittelwert und Anzahl der Messwerte je Stunde.";
+"metric.hourly_distribution.meaning" = "Stunden ohne Daten lassen sich nicht bewerten. Die Grafik erlaubt keine Risikoprognose.";
+"metric.hourly_distribution.use" = "Besprich die Messzeiten und die Bedingungen bei der Messung mit deinem Behandlungsteam.";
+"metric.daily_trend.title" = "Tagestrend";
+"metric.daily_trend.brief" = "Werte der gewählten Situation nach Tag.";
+"metric.daily_trend.formula" = "Tagesmittel, Maximum, Minimum, Anzahl und Anteil der Werte im Zielbereich.";
+"metric.daily_trend.meaning" = "Messhäufigkeit und Uhrzeit beeinflussen den Tagesvergleich.";
+"metric.daily_trend.use" = "Nimm Tageswerte und Notizen zu Mahlzeiten und Bewegung zum Arzttermin mit.";

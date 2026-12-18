@@ -240,7 +240,7 @@ struct StatisticsView: View {
             metricCardWithExplanation(
                 title: String(localized: "statistics.tir"),
                 value: tirValue,
-                subtitle: "TIR",
+                subtitle: String(localized: "statistics.record_basis"),
                 tintColor: tirColor,
                 metricType: .timeInRange
             )
@@ -291,12 +291,12 @@ struct StatisticsView: View {
                     Text("\(title) (\(subtitle))")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
-                        .lineLimit(1)
+                        .fixedSize(horizontal: false, vertical: true)
                 } else {
                     Text(title)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
-                        .lineLimit(1)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 
                 MetricExplanationView(metricType: metricType)
@@ -310,7 +310,7 @@ struct StatisticsView: View {
         .padding(AppConstants.Spacing.md)
         .background(Color(.secondarySystemGroupedBackground))
         .clipShape(RoundedRectangle(cornerRadius: AppConstants.CornerRadius.card))
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
         .accessibilityLabel("\(title) \(value) \(subtitle ?? "")")
         .accessibilityIdentifier("statistics.metric.\(metricType.rawValue)")
     }
@@ -443,7 +443,9 @@ struct StatisticsView: View {
                             HStack(spacing: AppConstants.Spacing.sm) {
                                 Text(item.name)
                                     .font(.caption)
-                                    .frame(width: 50, alignment: .trailing)
+                                    .multilineTextAlignment(.trailing)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .frame(width: 106, alignment: .trailing)
 
                                 GeometryReader { geo in
                                     ZStack(alignment: .leading) {
@@ -531,9 +533,11 @@ struct StatisticsView: View {
                         MetricExplanationView(metricType: .mealPair)
                         
                         Spacer()
-                        Text(String(format: String(localized: "statistics.spike_hint"), glucoseValue(3.0)))
+                        Text(String(format: String(localized: "statistics.spike_hint"), "\(glucoseValue(3.0)) \(unit.rawValue)"))
                             .font(.caption2)
-                            .foregroundStyle(.tertiary)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.trailing)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
 
                     VStack(spacing: AppConstants.Spacing.sm) {
@@ -547,14 +551,15 @@ struct StatisticsView: View {
                                         .font(.caption2)
                                         .foregroundStyle(.secondary)
                                 }
-                                .frame(width: 56, alignment: .trailing)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .frame(width: 84, alignment: .trailing)
 
                                 mealPairDumbbell(preValue: pair.preValue, postValue: pair.postValue, spike: pair.spike)
 
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text("\(pair.spike > 0 ? "+" : "")\(glucoseValue(pair.spike))")
+                                    Text(WeeklyReportSummary.displayChange(pair.spike, unit: unit))
                                         .font(.caption.monospacedDigit().weight(.medium))
-                                        .foregroundStyle(pair.spike > 3.0 ? Color("GlucoseVeryHigh") : Color("GlucoseNormal"))
+                                        .foregroundStyle(GlucoseCalculator.exceedsMealRiseThreshold(pair.spike) ? Color("GlucoseVeryHigh") : Color("GlucoseNormal"))
                                         .accessibilityIdentifier("statistics.mealPair.delta")
                                     Text(unit.rawValue)
                                         .font(.caption2)
@@ -577,7 +582,7 @@ struct StatisticsView: View {
     /// 哑铃图：展示餐前到餐后的血糖变化
     private func mealPairDumbbell(preValue: Double, postValue: Double, spike: Double) -> some View {
         GeometryReader { geo in
-            let minVal = max(2.0, min(preValue, postValue) - 1.0)
+            let minVal = max(0.0, min(preValue, postValue) - 1.0)
             let maxVal = max(preValue, postValue) + 1.0
             let range = maxVal - minVal
             let preX = (preValue - minVal) / range * geo.size.width
@@ -589,7 +594,7 @@ struct StatisticsView: View {
                     path.move(to: CGPoint(x: preX, y: geo.size.height / 2))
                     path.addLine(to: CGPoint(x: postX, y: geo.size.height / 2))
                 }
-                .stroke(spike > 3.0 ? Color("GlucoseVeryHigh").opacity(0.5) : Color("GlucoseNormal").opacity(0.5), lineWidth: 2)
+                .stroke(GlucoseCalculator.exceedsMealRiseThreshold(spike) ? Color("GlucoseVeryHigh").opacity(0.5) : Color("GlucoseNormal").opacity(0.5), lineWidth: 2)
 
                 // 餐前点
                 Circle()
@@ -605,7 +610,7 @@ struct StatisticsView: View {
 
                 // 餐后点
                 Circle()
-                    .fill(spike > 3.0 ? Color("GlucoseVeryHigh") : Color("GlucoseHigh"))
+                    .fill(GlucoseCalculator.exceedsMealRiseThreshold(spike) ? Color("GlucoseVeryHigh") : Color("GlucoseHigh"))
                     .frame(width: 8, height: 8)
                     .position(x: postX, y: geo.size.height / 2)
 
@@ -613,7 +618,7 @@ struct StatisticsView: View {
                 Text(glucoseValue(postValue))
                     .font(.system(size: 8).monospacedDigit())
                     .foregroundStyle(.secondary)
-                    .position(x: postX, y: geo.size.height / 2 - 10)
+                    .position(x: postX, y: geo.size.height / 2 + (abs(postX - preX) < 23 ? 10 : -10))
             }
         }
         .frame(height: 28)
@@ -679,7 +684,7 @@ struct StatisticsView: View {
 
         let globalMin = max(2.0, (sortedStats.map(\.min).min() ?? 2.0) - 0.5)
         let globalMax = (sortedStats.map(\.max).max() ?? 15.0) + 0.5
-        let valueRange = globalMax - globalMin
+        let valueRange = max(globalMax - globalMin, 0.1)
 
         return Group {
             if chartViewModel.selectedTagFilter == .all && sortedStats.count >= 2 {
@@ -718,9 +723,10 @@ struct StatisticsView: View {
                                         Text(tagStat.name)
                                             .font(.caption2)
                                             .foregroundStyle(.secondary)
-                                            .lineLimit(1)
+                                            .multilineTextAlignment(.center)
+                                            .fixedSize(horizontal: false, vertical: true)
                                     }
-                                    .frame(width: 44)
+                                    .frame(width: 90)
 
                                     GeometryReader { geo in
                                         // 该标签自己的目标范围背景
@@ -762,7 +768,8 @@ struct StatisticsView: View {
                                         Text(glucoseValue(tagStat.median))
                                             .font(.caption.monospacedDigit().weight(.medium))
                                             .foregroundStyle(tagStat.median >= tagStat.rangeLow && tagStat.median <= tagStat.rangeHigh ? Color("GlucoseNormal") : Color("GlucoseHigh"))
-                                        Text(String(format: String(localized: "statistics.records_count"), tagStat.count))
+                                        Text("n = \(tagStat.count)")
+                                            .accessibilityLabel(Text(String(format: String(localized: "statistics.records_count"), tagStat.count)))
                                             .font(.caption2)
                                             .foregroundStyle(.tertiary)
                                     }
@@ -771,7 +778,7 @@ struct StatisticsView: View {
                                 
                                 // 数值范围说明
                                 HStack(spacing: 4) {
-                                    Spacer().frame(width: 44)
+                                    Spacer().frame(width: 90)
                                     Text(String(format: String(localized: "statistics.range_label"), glucoseValue(tagStat.min), glucoseValue(tagStat.max), unit.rawValue))
                                         .font(.caption2)
                                         .foregroundStyle(.tertiary)
@@ -960,7 +967,7 @@ struct StatisticsView: View {
                 HStack(spacing: 2) {
                     Image(systemName: arrow)
                         .font(.caption2)
-                    Text("\(prefix)\(String(format: "%.1f", diff))\(diffUnit)")
+                    Text("\(prefix)\(String(format: diffUnit == "mg/dL" ? "%.0f" : "%.1f", locale: .current, diff))\(diffUnit)")
                         .font(.caption.monospacedDigit())
                 }
                 .foregroundStyle(color)
@@ -1209,7 +1216,7 @@ struct StatisticsView: View {
     private var eA1CValue: String {
         guard let avg = GlucoseCalculator.estimatedAverageGlucose(records: rangeRecords) else { return "--" }
         let a1c = GlucoseCalculator.estimatedA1C(averageGlucoseMmolL: avg)
-        return String(format: "%.1f%%", a1c)
+        return String(format: "%.1f%%", locale: .current, a1c)
     }
 
     private var eA1CColor: Color? {
@@ -1248,7 +1255,7 @@ struct StatisticsView: View {
 
     private var cvValue: String {
         guard let cv = GlucoseCalculator.coefficientOfVariation(records: rangeRecords) else { return "--" }
-        return String(format: "%.1f%%", cv)
+        return String(format: "%.1f%%", locale: .current, cv)
     }
 
     private var cvColor: Color? {

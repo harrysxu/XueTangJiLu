@@ -21,6 +21,15 @@ struct XueTangJiLuApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
     init() {
+        #if DEBUG && targetEnvironment(simulator)
+        if ReportUITestSupport.isEnabled {
+            modelContainer = try! PersistenceController.makeInMemoryContainer()
+            isPersistentStoreAvailable = true
+            ReportUITestSupport.prepare(modelContainer.mainContext)
+            return
+        }
+        #endif
+
         // 1. 读取用户的同步设置
         // iCloud is an opt-in premium feature. Preserve an explicit user choice,
         // but keep new installs local-only until the user enables sync.
@@ -125,7 +134,11 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
         UNUserNotificationCenter.current().delegate = self
-        
+
+        #if DEBUG && targetEnvironment(simulator)
+        if ReportUITestSupport.isEnabled { return true }
+        #endif
+
         // 注册远程通知 — CloudKit 同步依赖静默推送来感知云端数据变化
         application.registerForRemoteNotifications()
         

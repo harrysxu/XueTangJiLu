@@ -103,15 +103,15 @@ struct LargeGlucoseWidgetView: View {
             Chart {
                 // 正常范围区域
                 RectangleMark(
-                    yStart: .value(String(localized: "widget.chart_low_label"), 3.9),
-                    yEnd: .value(String(localized: "widget.chart_high_label"), 10.0)
+                    yStart: .value(String(localized: "widget.chart_low_label"), entry.chartValue(3.9)),
+                    yEnd: .value(String(localized: "widget.chart_high_label"), entry.chartValue(10.0))
                 )
                 .foregroundStyle(Color.green.opacity(0.08))
 
                 ForEach(entry.weekTrend, id: \.0) { dataPoint in
                     LineMark(
                         x: .value(String(localized: "widget.chart_date_label"), dataPoint.0),
-                        y: .value(String(localized: "widget.chart_glucose_label"), dataPoint.1)
+                        y: .value(String(localized: "widget.chart_glucose_label"), entry.chartValue(dataPoint.1))
                     )
                     .interpolationMethod(.catmullRom)
                     .foregroundStyle(Color.accentColor)
@@ -119,7 +119,7 @@ struct LargeGlucoseWidgetView: View {
 
                     PointMark(
                         x: .value(String(localized: "widget.chart_date_label"), dataPoint.0),
-                        y: .value(String(localized: "widget.chart_glucose_label"), dataPoint.1)
+                        y: .value(String(localized: "widget.chart_glucose_label"), entry.chartValue(dataPoint.1))
                     )
                     .symbolSize(12)
                     .foregroundStyle(Color.accentColor)
@@ -138,7 +138,7 @@ struct LargeGlucoseWidgetView: View {
                         .font(.system(size: 8))
                 }
             }
-            .chartYScale(domain: yDomain)
+            .chartYScale(domain: entry.trendDomain)
             .frame(height: 80)
         }
     }
@@ -194,13 +194,6 @@ struct LargeGlucoseWidgetView: View {
     }
 
     // MARK: - 辅助计算
-
-    private var yDomain: ClosedRange<Double> {
-        let values = entry.weekTrend.map(\.1)
-        let minVal = max((values.min() ?? 2.0) - 1.0, 0)
-        let maxVal = (values.max() ?? 14.0) + 1.0
-        return minVal...maxVal
-    }
 
     private var valueColor: Color {
         guard let level = entry.glucoseLevel else { return .secondary }

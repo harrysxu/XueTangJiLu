@@ -14,7 +14,12 @@ struct PaywallView: View {
     @Environment(StoreManager.self) private var storeManager
     @Environment(SubscriptionManager.self) private var subscriptionManager
     
-    @State private var selectedProduct: Product?
+    @State private var selectedProductID: Product.ID?
+    // Always use the product (including the price) in the current StoreKit response.
+    private var selectedProduct: Product? {
+        storeManager.products.first { $0.id == selectedProductID }
+    }
+
     @State private var showError = false
     @State private var showRestoreSuccess = false
     
@@ -82,9 +87,9 @@ struct PaywallView: View {
     
     private func autoSelectRecommended() {
         if selectedProduct == nil {
-            selectedProduct = storeManager.products.first {
+            selectedProductID = storeManager.products.first {
                 IAPProduct(rawValue: $0.id)?.isRecommended == true
-            } ?? storeManager.products.first
+            }?.id ?? storeManager.products.first?.id
         }
     }
     
@@ -166,7 +171,7 @@ struct PaywallView: View {
                     product: product,
                     isSelected: selectedProduct?.id == product.id,
                     onTap: {
-                        selectedProduct = product
+                        selectedProductID = product.id
                     }
                 )
             }
@@ -177,6 +182,13 @@ struct PaywallView: View {
     
     private var purchaseButton: some View {
         VStack(spacing: AppConstants.Spacing.sm) {
+            if let selectedProduct, let plan = IAPProduct(rawValue: selectedProduct.id) {
+                Text(verbatim: "\(selectedProduct.displayPrice) · \(plan.durationDescription)")
+                    .font(.subheadline.weight(.semibold))
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("paywall.selectedPrice")
+            }
             Button {
                 Task {
                     await purchaseSelectedProduct()
@@ -194,7 +206,7 @@ struct PaywallView: View {
                     }
                 }
                 .frame(maxWidth: .infinity)
-                .frame(height: AppConstants.Size.saveButtonHeight)
+                .frame(minHeight: AppConstants.Size.saveButtonHeight)
                 .background(
                     LinearGradient(
                         colors: [.brandPrimary, .brandPrimary.opacity(0.7)],
@@ -209,12 +221,15 @@ struct PaywallView: View {
             .opacity(selectedProduct == nil ? 0.6 : 1.0)
             .accessibilityIdentifier("paywall.purchase")
             
-            if selectedProduct != nil {
-                Text(selectedProduct?.type == .nonConsumable
+            if let selectedProduct {
+                Text(selectedProduct.type == .nonConsumable
                      ? String(localized: "subscription.button.one_time_info")
                      : String(localized: "subscription.button.price_info"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("paywall.billingTerms")
             }
         }
     }
@@ -238,6 +253,7 @@ struct PaywallView: View {
                 }
             }
             .disabled(storeManager.isLoading)
+            .accessibilityIdentifier("paywall.restore")
             
             HStack(spacing: AppConstants.Spacing.lg) {
                 Link(String(localized: "subscription.link.privacy"), destination: URL(string: AppConstants.privacyPolicyURL)!)
@@ -278,7 +294,7 @@ struct PaywallView: View {
         // 更新订阅状态
         subscriptionManager.updateSubscriptionStatus(from: storeManager)
         
-        if subscriptionManager.isPremiumUser {
+        if subscriptionManager.isPremiumUser && storeManager.errorMessage == nil {
             showRestoreSuccess = true
         } else {
             showError = true
@@ -326,57 +342,73 @@ private struct ProductCard: View {
         IAPProduct(rawValue: product.id)
     }
     
+    private var planDetails: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(iapProduct?.localizedTitle ?? product.displayName)
+                .font(.headline)
+            if let plan = iapProduct {
+                Text(plan.durationDescription)
+                    .font(.caption)
+                    .foregroundStyle(isSelected ? .white : .secondary)
+            }
+        }
+        .multilineTextAlignment(.leading)
+    }
+
+    private var price: some View {
+        VStack(alignment: .trailing, spacing: 3) {
+            Text(verbatim: product.displayPrice)
+                .font(.title3.bold())
+            if let plan = iapProduct, plan.monthCount > 1 {
+                let monthly = product.price / Decimal(plan.monthCount)
+                // Keep StoreKit's currency precision and round a half unit up, including JPY.
+                let formatted = monthly.formatted(product.priceFormatStyle.rounded(rule: .toNearestOrAwayFromZero))
+                Text(String(format: String(localized: "subscription.label.per_month"), formatted))
+                    .font(.caption)
+                    .foregroundStyle(isSelected ? .white : .brandPrimary)
+            }
+        }
+        .multilineTextAlignment(.trailing)
+    }
+
+    private var symbol: some View {
+        Image(systemName: iapProduct?.icon ?? "star")
+            .font(.title2)
+            .foregroundStyle(isSelected ? .white : .brandPrimary)
+            .frame(width: 30)
+            .accessibilityHidden(true)
+    }
+
     var body: some View {
         Button(action: onTap) {
-            HStack {
-                // 图标
-                Image(systemName: iapProduct?.icon ?? "star")
-                    .font(.title2)
-                    .foregroundStyle(isSelected ? .white : .brandPrimary)
-                    .frame(width: 40)
-                
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack {
-                        Text(product.displayName)
-                            .font(.headline)
-                        
-                        if iapProduct?.isRecommended == true {
-                            Text(String(localized: "subscription.label.recommended"))
-                                .font(.caption.weight(.semibold))
-                                .padding(.horizontal, 8)
-                                .padding(.vertical, 2)
-                                .background(.yellow)
-                                .foregroundStyle(.black)
-                                .clipShape(Capsule())
-                        }
-                    }
-                    
-                    Text(iapProduct?.durationDescription ?? "")
-                        .font(.caption)
-                        .foregroundStyle(isSelected ? .white.opacity(0.8) : .secondary)
+            VStack(alignment: .leading, spacing: 6) {
+                if iapProduct?.isRecommended == true {
+                    Text(String(localized: "subscription.label.recommended"))
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 2)
+                        .background(.yellow)
+                        .foregroundStyle(.black)
+                        .clipShape(Capsule())
                 }
-                
-                Spacer()
-                
-                VStack(alignment: .trailing, spacing: 2) {
-                    Text(product.displayPrice)
-                        .font(.title3.weight(.bold))
-                    
-                    if let iap = iapProduct, iap.isSubscription {
-                        if iap.monthCount > 1 {
-                            let monthly = product.price / Decimal(iap.monthCount)
-                            let formatted = monthly.formatted(product.priceFormatStyle)
-                            Text(String(format: String(localized: "subscription.label.per_month"), formatted))
-                                .font(.caption2)
-                                .foregroundStyle(isSelected ? .white.opacity(0.8) : .brandPrimary)
-                        } else {
-                            Text(String(localized: "subscription.label.per_period"))
-                                .font(.caption2)
-                                .foregroundStyle(isSelected ? .white.opacity(0.8) : .secondary)
-                        }
+                ViewThatFits(in: .horizontal) {
+                    HStack {
+                        symbol
+                        planDetails.fixedSize()
+                        Spacer(minLength: 8)
+                        price.fixedSize()
                     }
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack {
+                            symbol
+                            planDetails
+                        }
+                        price.frame(maxWidth: .infinity, alignment: .trailing)
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(AppConstants.Spacing.lg)
             .background(
                 isSelected ?

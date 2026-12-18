@@ -268,5 +268,6 @@ struct SettingsView: View {
     SettingsView()
         .modelContainer(for: [GlucoseRecord.self, UserSettings.self], inMemory: true)
         .environment(HealthKitManager())
+        .environment(StoreManager())
         .environment(SubscriptionManager())
 }

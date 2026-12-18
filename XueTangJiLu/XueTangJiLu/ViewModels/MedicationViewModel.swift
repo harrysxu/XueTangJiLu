@@ -48,7 +48,7 @@ final class MedicationViewModel {
 
     /// 当前输入的剂量数值
     var dosageValue: Double? {
-        Double(dosageText)
+        DecimalEntry.value(dosageText)
     }
 
     /// 保存按钮是否可用
@@ -60,24 +60,8 @@ final class MedicationViewModel {
     // MARK: - 系统键盘输入校验
 
     func validateDosageInput(_ newValue: String) {
-        var cleaned = newValue.filter { $0.isNumber || $0 == "." }
-
-        let dots = cleaned.filter { $0 == "." }
-        if dots.count > 1, let firstDot = cleaned.firstIndex(of: ".") {
-            let afterDot = cleaned[cleaned.index(after: firstDot)...].filter { $0 != "." }
-            cleaned = String(cleaned[...firstDot]) + afterDot
-        }
-
-        if let dotIndex = cleaned.firstIndex(of: ".") {
-            let decimalPart = cleaned[cleaned.index(after: dotIndex)...]
-            if decimalPart.count > 1 {
-                cleaned = String(cleaned[...dotIndex]) + String(decimalPart.prefix(1))
-            }
-        }
-
-        if cleaned != dosageText {
-            dosageText = cleaned
-        }
+        let localized = DecimalEntry.localized(newValue)
+        if localized != dosageText { dosageText = localized }
     }
 
     // MARK: - 键盘输入处理（保留供测试使用）
@@ -87,7 +71,7 @@ final class MedicationViewModel {
         case .digit(let num):
             let newText = dosageText + "\(num)"
             // 限制小数点后1位
-            if let dotIndex = newText.firstIndex(of: ".") {
+            if let dotIndex = newText.firstIndex(where: { $0 == "." || $0 == "," }) {
                 let decimalPlaces = newText.distance(from: newText.index(after: dotIndex), to: newText.endIndex)
                 if decimalPlaces > 1 { return }
             }
@@ -97,8 +81,8 @@ final class MedicationViewModel {
                 dosageText = newText
             }
         case .decimal:
-            guard !dosageText.contains(".") else { return }
-            dosageText = dosageText.isEmpty ? "0." : dosageText + "."
+            guard !dosageText.contains(DecimalEntry.separator) else { return }
+            dosageText = dosageText.isEmpty ? "0" + DecimalEntry.separator : dosageText + DecimalEntry.separator
         case .delete:
             guard !dosageText.isEmpty else { return }
             dosageText.removeLast()
@@ -170,7 +154,7 @@ final class MedicationViewModel {
         editingRecord = record
         selectedType = record.medicationType
         medicationName = record.name
-        dosageText = String(format: "%.1f", record.dosage).replacingOccurrences(of: ".0", with: "")
+        dosageText = record.dosage.formatted(.number.grouping(.never).precision(.fractionLength(0...1)))
         selectedDate = record.timestamp
         noteText = record.note ?? ""
     }

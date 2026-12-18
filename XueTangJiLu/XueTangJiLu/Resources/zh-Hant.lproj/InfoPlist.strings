@@ -1,4 +1,5 @@
+"CFBundleDisplayName" = "控糖幫手";
 /* 隱私權限描述 */
 "NSCameraUsageDescription" = "控糖幫手需要使用相機來拍攝飲食照片，幫助您記錄每餐的飲食情況。";
-"NSHealthShareUsageDescription" = "控糖幫手需要讀取您的血糖數據，以便在應用內展示完整的血糖記錄歷史。";
-"NSHealthUpdateUsageDescription" = "控糖幫手需要將您手動輸入的血糖數據同步到「健康」應用中，確保數據安全備份。";
+"NSHealthShareUsageDescription" = "經您允許，讀取「健康」中的血糖資料，寫入時檢查是否已有相同紀錄。";
+"NSHealthUpdateUsageDescription" = "經您允許，將手動記錄的血糖值寫入「健康」，方便與其他健康資料一起查看。";

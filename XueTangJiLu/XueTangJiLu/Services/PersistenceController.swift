@@ -55,7 +55,9 @@ enum PersistenceController {
     static func makeInMemoryContainer() throws -> ModelContainer {
         let configuration = ModelConfiguration(
             schema: schema,
-            isStoredInMemoryOnly: true
+            isStoredInMemoryOnly: true,
+            groupContainer: .none,
+            cloudKitDatabase: .none
         )
         return try ModelContainer(for: schema, configurations: configuration)
     }

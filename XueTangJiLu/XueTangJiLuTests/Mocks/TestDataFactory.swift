@@ -11,6 +11,13 @@ import SwiftData
 
 /// 测试数据工厂，用于快速创建测试所需的数据对象
 enum TestDataFactory {
+
+    /// Localize only the separator of an independently specified expected value.
+    /// Preserve exact digits, trailing zeros and partially typed decimals.
+    static func expectedDecimal(_ value: String) -> String {
+        value.replacingOccurrences(of: ".", with: Locale.current.decimalSeparator ?? ".")
+    }
+
     
     // MARK: - ModelContext
     

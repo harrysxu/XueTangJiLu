@@ -31,43 +31,19 @@ struct ProfileView: View {
         return newSettings
     }
 
-    /// 累计记录天数
-    private var totalDays: Int {
-        guard let earliest = allRecords.last?.timestamp else { return 0 }
-        let days = Calendar.current.dateComponents([.day], from: earliest, to: .now).day ?? 0
-        return max(1, days)
-    }
-
-    /// 连续记录天数
-    private var streakDays: Int {
-        var streak = 0
-        var currentDate = Calendar.current.startOfDay(for: .now)
-
-        while true {
-            let hasRecord = allRecords.contains { Calendar.current.isDate($0.timestamp, inSameDayAs: currentDate) }
-            if hasRecord {
-                streak += 1
-                guard let previousDay = Calendar.current.date(byAdding: .day, value: -1, to: currentDate) else { break }
-                currentDate = previousDay
-            } else {
-                break
-            }
-        }
-        return streak
-    }
-
     var body: some View {
+        let days = GlucoseCalculator.recordingDays(records: allRecords)
         NavigationStack {
             ScrollView {
                 VStack(spacing: AppConstants.Spacing.xl) {
                     // 顶部概要
-                    profileHeader
+                    profileHeader(totalDays: days.total, streakDays: days.streak)
 
                     // 订阅状态
                     SubscriptionStatusCard()
 
                     // 成就概览
-                    achievementSection
+                    achievementSection(streakDays: days.streak)
 
                     // 偏好设置
                     preferencesSection
@@ -93,7 +69,7 @@ struct ProfileView: View {
 
     // MARK: - 个人概要
 
-    private var profileHeader: some View {
+    private func profileHeader(totalDays: Int, streakDays: Int) -> some View {
         HStack(spacing: AppConstants.Spacing.lg) {
             // 头像
             Image(systemName: "person.circle.fill")
@@ -123,6 +99,7 @@ struct ProfileView: View {
 
                     VStack(alignment: .leading) {
                         Text("\(totalDays)")
+                            .accessibilityIdentifier("profile.totalDays")
                             .font(.glucoseCallout)
                         Text(String(localized: "profile.days"))
                             .font(.caption2)
@@ -131,6 +108,7 @@ struct ProfileView: View {
 
                     VStack(alignment: .leading) {
                         Text("\(streakDays)")
+                            .accessibilityIdentifier("profile.streakDays")
                             .font(.glucoseCallout)
                             .foregroundStyle(Color("GlucoseNormal"))
                         Text(String(localized: "profile.streak"))
@@ -152,51 +130,29 @@ struct ProfileView: View {
 
     // MARK: - 成就概览
 
-    private var achievementSection: some View {
+    private func achievementSection(streakDays: Int) -> some View {
         VStack(alignment: .leading, spacing: AppConstants.Spacing.md) {
             Text(String(localized: "profile.achievements"))
                 .font(.subheadline.weight(.semibold))
 
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: AppConstants.Spacing.md) {
-                    achievementBadge(
-                        icon: "flame.fill",
-                        title: String(localized: "achievement.streak"),
-                        subtitle: "\(streakDays) \(String(localized: "profile.days"))",
-                        isAchieved: streakDays >= 3,
-                        color: .orange
-                    )
-
-                    achievementBadge(
-                        icon: "star.fill",
-                        title: String(localized: "achievement.first"),
-                        subtitle: String(localized: "achievement.completed"),
-                        isAchieved: !allRecords.isEmpty,
-                        color: .yellow
-                    )
-
-                    achievementBadge(
-                        icon: "chart.bar.fill",
-                        title: String(localized: "achievement.hundred"),
-                        subtitle: "\(allRecords.count)/100",
-                        isAchieved: allRecords.count >= 100,
-                        color: Color.brandPrimary
-                    )
-
-                    achievementBadge(
-                        icon: "target",
-                        title: String(localized: "achievement.tir"),
-                        subtitle: String(localized: "statistics.ref.tir"),
-                        isAchieved: allRecords.count >= 30,
-                        color: Color("GlucoseNormal")
-                    )
+                HStack(spacing: AppConstants.Spacing.sm) {
+                    achievementBadge(icon: "flame.fill", title: String(localized: "achievement.streak"),
+                                     count: streakDays, goal: 3, color: .orange)
+                    achievementBadge(icon: "star.fill", title: String(localized: "achievement.first"),
+                                     count: allRecords.count, goal: 1, color: .yellow)
+                    achievementBadge(icon: "target", title: String(localized: "achievement.tir"),
+                                     count: allRecords.count, goal: 30, color: Color("GlucoseNormal"))
+                    achievementBadge(icon: "chart.bar.fill", title: String(localized: "achievement.hundred"),
+                                     count: allRecords.count, goal: 100, color: Color.brandPrimary)
                 }
             }
         }
     }
 
-    private func achievementBadge(icon: String, title: String, subtitle: String, isAchieved: Bool, color: Color) -> some View {
-        VStack(spacing: AppConstants.Spacing.sm) {
+    private func achievementBadge(icon: String, title: String, count: Int, goal: Int, color: Color) -> some View {
+        let isAchieved = count >= goal
+        return VStack(spacing: AppConstants.Spacing.sm) {
             Image(systemName: icon)
                 .font(.title2)
                 .foregroundStyle(isAchieved ? color : Color(.systemGray4))
@@ -210,11 +166,13 @@ struct ProfileView: View {
                 .font(.caption2.weight(.medium))
                 .foregroundStyle(isAchieved ? .primary : .secondary)
 
-            Text(subtitle)
+            Text(verbatim: "\(min(count, goal))/\(goal)")
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(.secondary)
+                .accessibilityIdentifier("achievement.progress.\(goal)")
         }
-        .frame(width: 80)
+        .frame(minWidth: 72)
+        .fixedSize(horizontal: true, vertical: false)
     }
 
     // MARK: - 偏好设置
@@ -364,6 +322,29 @@ struct ProfileView: View {
 
                 Divider().padding(.leading, 52)
 
+                NavigationLink(destination: WeeklyReportView()) {
+                    HStack(spacing: AppConstants.Spacing.md) {
+                        Image(systemName: "calendar")
+                            .font(.body)
+                            .foregroundStyle(Color.brandPrimary)
+                            .frame(width: 28)
+                        Text("weekly.title")
+                            .font(.subheadline)
+                            .foregroundStyle(.primary)
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(.caption2)
+                            .foregroundStyle(.tertiary)
+                    }
+                    .padding(.horizontal, AppConstants.Spacing.lg)
+                    .padding(.vertical, AppConstants.Spacing.md)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("profile.weekly_report")
+
+                Divider().padding(.leading, 52)
+
                 // 导出
                 NavigationLink(destination: PDFPreviewView()) {
                     HStack(spacing: AppConstants.Spacing.md) {
@@ -381,8 +362,10 @@ struct ProfileView: View {
                     }
                     .padding(.horizontal, AppConstants.Spacing.lg)
                     .padding(.vertical, AppConstants.Spacing.md)
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("profile.pdf_report")
 
                 Divider().padding(.leading, 52)
 
@@ -403,8 +386,10 @@ struct ProfileView: View {
                     }
                     .padding(.horizontal, AppConstants.Spacing.lg)
                     .padding(.vertical, AppConstants.Spacing.md)
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("profile.monthly_report")
 
                 Divider().padding(.leading, 52)
 
@@ -425,8 +410,10 @@ struct ProfileView: View {
                     }
                     .padding(.horizontal, AppConstants.Spacing.lg)
                     .padding(.vertical, AppConstants.Spacing.md)
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("profile.csv_export")
 
                 Divider().padding(.leading, 52)
 
@@ -578,5 +565,6 @@ struct ProfileView: View {
     ProfileView()
         .modelContainer(for: [GlucoseRecord.self, UserSettings.self, MedicationRecord.self], inMemory: true)
         .environment(HealthKitManager())
+        .environment(StoreManager())
         .environment(SubscriptionManager())
 }

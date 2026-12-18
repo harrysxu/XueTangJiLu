@@ -62,7 +62,7 @@ struct MealRowView: View {
         .padding(.horizontal, AppConstants.Spacing.lg)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(record.timestamp.timeString) \(record.carbLevel.localizedDisplayName) \(record.mealDescription)")
-        .accessibilityHint("轻点可编辑，右划可删除")
+        .accessibilityHint("record.edit_hint")
     }
 
     @ViewBuilder

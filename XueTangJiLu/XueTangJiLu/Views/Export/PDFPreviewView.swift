@@ -11,13 +11,43 @@ import PDFKit
 
 /// PDF 报告预览页
 struct PDFPreviewView: View {
+    var body: some View {
+        PDFExportAccessView(title: "pdf.title", lockIdentifier: "pdf.locked") {
+            PersonalPDFPreviewView()
+        }
+    }
+}
+
+struct PDFExportAccessView<Content: View>: View {
+    @Environment(SubscriptionManager.self) private var subscriptionManager
+    let title: LocalizedStringKey
+    let lockIdentifier: String
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        if FeatureManager.canAccessFeature(.pdfExport, isPremium: subscriptionManager.isPremiumUser) {
+            content()
+        } else {
+            ScrollView {
+                FeatureLockView(feature: .pdfExport)
+                    .accessibilityIdentifier(lockIdentifier)
+                    .padding(AppConstants.Spacing.lg)
+            }
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+            .background(Color.pageBackground)
+        }
+    }
+}
+
+private struct PersonalPDFPreviewView: View {
+    @Environment(SubscriptionManager.self) private var subscriptionManager
     @Query(sort: \GlucoseRecord.timestamp, order: .reverse) private var allRecords: [GlucoseRecord]
     @Query(sort: \MedicationRecord.timestamp, order: .reverse) private var allMedications: [MedicationRecord]
     @Query(sort: \MealRecord.timestamp, order: .reverse) private var allMeals: [MealRecord]
     @Query private var settingsArray: [UserSettings]
     @State private var settingsVM = SettingsViewModel()
     @State private var pdfData: Data?
-    @State private var showShareSheet = false
 
     private var settings: UserSettings {
         settingsArray.first ?? UserSettings()
@@ -63,6 +93,7 @@ struct PDFPreviewView: View {
                 }
                 .padding(.horizontal, AppConstants.Spacing.lg)
                 .padding(.bottom, AppConstants.Spacing.sm)
+                .accessibilityIdentifier("pdf.personal.share")
             }
         }
         .navigationTitle(String(localized: "pdf.title"))
@@ -115,12 +146,7 @@ struct PDFPreviewView: View {
                 Spacer()
             }
             
-            Picker(String(localized: "pdf.record_type"), selection: $settingsVM.exportRecordType) {
-                ForEach(ExportRecordType.allCases) { type in
-                    Text(type.localizedName).tag(type)
-                }
-            }
-            .pickerStyle(.segmented)
+            ExportRecordTypePicker(title: String(localized: "pdf.record_type"), selection: $settingsVM.exportRecordType)
         }
         .padding(AppConstants.Spacing.lg)
         .background(Color(.secondarySystemGroupedBackground))
@@ -140,10 +166,11 @@ struct PDFPreviewView: View {
     }
 
     private func sharePDF() {
-        guard let pdfData else { return }
+        guard FeatureManager.canAccessFeature(.pdfExport, isPremium: subscriptionManager.isPremiumUser),
+              let pdfData else { return }
 
         let tempURL = FileManager.default.temporaryDirectory
-            .appendingPathComponent("血糖记录报告_\(settingsVM.exportDateRange).pdf")
+            .appendingPathComponent("\(String(localized: "pdf.report_title"))_\(settingsVM.exportDateRange.replacingOccurrences(of: "/", with: "-")).pdf")
         try? pdfData.write(to: tempURL)
 
         let activityVC = UIActivityViewController(
@@ -162,16 +189,33 @@ struct PDFPreviewView: View {
 struct PDFKitView: UIViewRepresentable {
     let data: Data
 
+    @MainActor
+    final class Coordinator {
+        var latest: Data?
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
     func makeUIView(context: Context) -> PDFView {
         let pdfView = PDFView()
         pdfView.autoScales = true
         pdfView.displayMode = .singlePageContinuous
         pdfView.displayDirection = .vertical
+        pdfView.document = PDFDocument(data: data)
+        context.coordinator.latest = data
         return pdfView
     }
 
     func updateUIView(_ uiView: PDFView, context: Context) {
-        uiView.document = PDFDocument(data: data)
+        let coordinator = context.coordinator
+        guard data != coordinator.latest else { return }
+        coordinator.latest = data
+        // Replacing a focused PDF can resign first responder. Defer that work
+        // until SwiftUI finishes updating its view graph and drop stale changes.
+        DispatchQueue.main.async { [weak uiView, weak coordinator, data] in
+            guard let uiView, coordinator?.latest == data else { return }
+            uiView.document = PDFDocument(data: data)
+        }
     }
 }
 
@@ -180,4 +224,5 @@ struct PDFKitView: UIViewRepresentable {
         PDFPreviewView()
     }
     .modelContainer(for: [GlucoseRecord.self, UserSettings.self, MedicationRecord.self, MealRecord.self], inMemory: true)
+    .environment(SubscriptionManager())
 }

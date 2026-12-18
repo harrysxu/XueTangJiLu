@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Glucosa";
+"NSCameraUsageDescription" = "La cámara permite añadir fotos de las comidas a tus registros.";
+"NSHealthShareUsageDescription" = "Con tu permiso, la app lee los valores de glucosa de Salud para detectar duplicados antes de guardar una medición.";
+"NSHealthUpdateUsageDescription" = "Con tu permiso, la app guarda en Salud las nuevas mediciones de glucosa que introduces a mano para que puedas consultarlas junto con tus otros datos de salud.";

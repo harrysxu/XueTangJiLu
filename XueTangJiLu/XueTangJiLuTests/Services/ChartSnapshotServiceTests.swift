@@ -99,6 +99,7 @@ struct ChartSnapshotServiceTests {
         let image = ChartSnapshotService.renderBoxPlotChart(
             records: records,
             settings: settings,
+            unit: .mgdL,
             size: size
         )
         

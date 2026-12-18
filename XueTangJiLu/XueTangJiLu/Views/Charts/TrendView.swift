@@ -184,7 +184,7 @@ struct TrendView: View {
         guard let cv = GlucoseCalculator.coefficientOfVariation(records: rangeRecords) else {
             return "--"
         }
-        return String(format: "%.1f%%", cv)
+        return String(format: "%.1f%%", locale: .current, cv)
     }
 
     private var cvColor: Color? {

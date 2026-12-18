@@ -86,7 +86,7 @@ struct ShareCardGenerator {
                 (String(localized: "statistics.average"), avg.map { GlucoseUnitConverter.displayString(mmolLValue: $0, in: unit) + " " + unit.rawValue } ?? "--"),
                 (String(localized: "statistics.count"), "\(records.count) " + String(localized: "dashboard.times")),
                 (String(localized: "statistics.tir"), String(format: "%.0f%%", tir)),
-                (String(localized: "statistics.cv"), cv.map { String(format: "%.1f%%", $0) } ?? "--"),
+                (String(localized: "statistics.cv"), cv.map { String(format: "%.1f%%", locale: .current, $0) } ?? "--"),
             ]
 
             for (label, value) in metrics {

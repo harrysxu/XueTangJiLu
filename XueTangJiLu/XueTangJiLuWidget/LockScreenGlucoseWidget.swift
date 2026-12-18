@@ -8,7 +8,7 @@
 import WidgetKit
 import SwiftUI
 
-/// 锁屏 Widget：圆形进度环显示今日 TIR（达标率）
+/// 锁屏 Widget 显示近 7 天的记录达标率
 struct LockScreenGlucoseWidget: Widget {
     let kind: String = "LockScreenGlucoseWidget"
 
@@ -27,13 +27,16 @@ struct LockScreenGlucoseWidgetView: View {
 
     var body: some View {
         Gauge(value: entry.tirValue, in: 0...100) {
-            Text("TIR")
+            Text("widget.in_range.short")
                 .font(.system(.caption2, design: .rounded))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
         } currentValueLabel: {
             Text("\(Int(entry.tirValue))%")
                 .font(.system(.body, design: .rounded, weight: .bold))
         }
         .gaugeStyle(.accessoryCircular)
+        .accessibilityLabel(Text("widget.lockscreen.name"))
     }
 }
 

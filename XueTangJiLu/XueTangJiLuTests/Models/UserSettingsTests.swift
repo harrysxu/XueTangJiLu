@@ -18,7 +18,7 @@ struct UserSettingsTests {
     func testInitialization() {
         let settings = UserSettings()
         
-        #expect(settings.preferredUnit == .mmolL)
+        #expect(settings.preferredUnit == GlucoseUnit.systemDefault)
         #expect(settings.hasCompletedOnboarding == false)
         #expect(settings.healthKitSyncEnabled == false)
     }

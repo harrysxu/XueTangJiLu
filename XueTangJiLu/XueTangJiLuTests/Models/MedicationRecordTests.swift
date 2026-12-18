@@ -67,8 +67,9 @@ struct MedicationRecordTests {
         let record = MedicationRecord(medicationType: .rapidInsulin, name: "诺和锐", dosage: 4.5)
         
         let display = record.displayDosage
-        #expect(display.contains("4.5"))
-        #expect(display.contains("单位") || display.contains("U"))
+        let amount = TestDataFactory.expectedDecimal("4.5")
+        let unit = String(localized: "med.unit_insulin")
+        #expect(display == "\(amount) \(unit)")
     }
     
     @Test("整数剂量显示")
@@ -125,10 +126,10 @@ struct MedicationRecordTests {
         let earlier = Date.now.addingTimeInterval(-100)
         let later = Date.now
         
-        var record1 = MedicationRecord(medicationType: .rapidInsulin, name: "诺和锐", dosage: 4.0)
+        let record1 = MedicationRecord(medicationType: .rapidInsulin, name: "诺和锐", dosage: 4.0)
         record1.createdAt = earlier
         
-        var record2 = MedicationRecord(medicationType: .rapidInsulin, name: "诺和锐", dosage: 4.0)
+        let record2 = MedicationRecord(medicationType: .rapidInsulin, name: "诺和锐", dosage: 4.0)
         record2.createdAt = later
         
         let resolved = MedicationRecord.resolveConflict(between: record1, and: record2)

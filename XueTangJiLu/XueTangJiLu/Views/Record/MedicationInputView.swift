@@ -65,7 +65,7 @@ struct MedicationInputView: View {
                     viewModel.validateDosageInput(newValue)
                 }
 
-            Text(viewModel.selectedType.localizedUnitLabel)
+            Text(viewModel.selectedType.unitLabel(for: viewModel.dosageValue))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

@@ -1,4 +1,5 @@
+"CFBundleDisplayName" = "Glucose Log";
 /* Privacy Permission Descriptions */
 "NSCameraUsageDescription" = "Glucose Control Assistant needs camera access to take meal photos, helping you track your diet.";
-"NSHealthShareUsageDescription" = "Glucose Control Assistant needs to read your glucose data to display your complete glucose history in the app.";
-"NSHealthUpdateUsageDescription" = "Glucose Control Assistant needs to sync your manually entered glucose data to the Health app for secure backup.";
+"NSHealthShareUsageDescription" = "With your permission, the app reads blood glucose values in Apple Health to check for duplicates before saving a reading.";
+"NSHealthUpdateUsageDescription" = "Allow the app to save manually logged blood glucose readings in Apple Health so you can view them alongside other health data.";
