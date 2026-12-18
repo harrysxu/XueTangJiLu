@@ -1,0 +1,7 @@
+No app account or sign-in is required. This is a manual blood glucose diary for personal record keeping. It does not measure glucose, diagnose conditions, recommend treatment or calculate continuous monitoring time in range. The in-range percentage counts recorded readings. Health access is optional and can be skipped during onboarding.
+
+Free features include unlimited glucose, meal and medication entries, full history and basic trends. In Profile, choose Weekly Report, then View Sample Weekly Report. The example uses 12 fictional readings from December 29, 2025 through January 4, 2026. It works without personal records or Health access. Switching the sample unit does not change personal settings. No example data is saved, shared, synced or written to Health.
+
+For purchases, open Profile and tap Unlock Premium Features. Monthly, Quarterly and Yearly are auto-renewable subscriptions with the same Premium features. Lifetime is a non-consumable one-time purchase. Buying Lifetime does not cancel an existing subscription. Restore Purchases is available on the purchase screen.
+
+With Premium, add test readings on Home, then open Profile > Weekly Report to select a week and preview or share your own PDF. Additional features include advanced charts, CSV export and optional iCloud sync. App Store screenshots use fictional data. No external accessory is required.

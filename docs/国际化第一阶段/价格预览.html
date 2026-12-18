@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:">
+<title>控糖助手 · 四地购买页与已购状态</title>
+<style>
+* { box-sizing:border-box }
+body { margin:auto; max-width:1240px; padding:0 clamp(16px,4vw,72px) 40px; font:16px/1.55 -apple-system,BlinkMacSystemFont,sans-serif; color:#172331; background:#f9fafc }
+header { margin:42px 0 20px }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(25px,3vw,39px); letter-spacing:-.028em }
+h2 { font-size:clamp(20px,2.2vw,30px); letter-spacing:-.02em }
+p { color:#536278; margin:4px 0 }
+nav { position:sticky; top:0; z-index:1; display:flex; gap:12px 28px; align-items:center; overflow-x:auto; background:#f9fafc; padding:14px 0; border-bottom:1px solid #d2dae4; white-space:nowrap }
+a { color:#4033b7; text-decoration-thickness:1px; text-underline-offset:4px }
+nav a { font-weight:600; text-decoration:none }
+a:hover { color:#006354; text-decoration:underline }
+a:focus-visible { outline:3px solid #5141c7; outline-offset:3px }
+section { scroll-margin-top:62px; padding:32px 0; border-bottom:1px solid #d2dae4 }
+section:target h2 { color:#4033b7 }
+.heading { display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 18px }
+.heading a { margin-left:auto; font-size:14px }
+.photos { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,1.5vw,26px); margin-top:18px }
+.photos a { display:block }
+img { width:100%; height:auto; display:block; outline:1px solid #d5dce5; border-radius:4px }
+@media(max-width:720px){.photos{grid-template-columns:repeat(1,minmax(0,1fr))}.heading a{margin-left:0}}
+@media print { nav,header {display:none} section {break-inside:avoid;break-after:page} .photos{grid-template-columns:repeat(3,1fr)} }
+figure {margin:0}
+figcaption {color:#35435a; font-size:15px; font-weight:600; padding-bottom:9px}
+.kicker {color:#4033b7; font-size:14px; font-weight:600; letter-spacing:.06em; margin-bottom:7px}
+@media(max-width:720px){figure {max-width:390px;margin:0 auto 18px}}
+</style>
+
+<header>
+<p class="kicker">控糖助手 · 本地验收 · iPhone SE（第三代）</p>
+<h1>四地购买页与已购状态</h1>
+<p>按 App Store Connect 新购价格在本地重放。以下均为模拟器画面，未发生真实交易。点击图片查看原图。</p>
+</header>
+<nav aria-label="选择商店或已购状态">
+<a href="#ja">日本</a>
+<a href="#de">德国</a>
+<a href="#es">西班牙</a>
+<a href="#zh-Hans">中国大陆</a>
+<a href="#both">买断和订阅并存</a>
+<a href="#lifetime">仅买断</a>
+</nav>
+<main>
+<section id="ja">
+<h2>日本 · JPY</h2>
+<p>月付 150 · 季付 300 · 年付 600 · 买断 1,300</p>
+<div class="photos">
+<figure><figcaption>打开购买页，年付默认选中</figcaption><a href="价格复验/pricing-ja-plans.png"><img width="750" height="1334" src="价格复验/pricing-ja-plans.png" loading="lazy" alt="日本 · JPY，打开购买页，年付默认选中"></a></figure>
+<figure><figcaption>选中季付，核对周期和取消说明</figcaption><a href="价格复验/pricing-ja-quarter.png"><img width="750" height="1334" src="价格复验/pricing-ja-quarter.png" loading="lazy" alt="日本 · JPY，选中季付，核对周期和取消说明"></a></figure>
+<figure><figcaption>选中买断，核对一次性付款说明</figcaption><a href="价格复验/pricing-ja-lifetime.png"><img width="750" height="1334" src="价格复验/pricing-ja-lifetime.png" loading="lazy" alt="日本 · JPY，选中买断，核对一次性付款说明"></a></figure>
+</div>
+</section>
+<section id="de">
+<h2>德国 · EUR</h2>
+<p>月付 0.99 · 季付 1.99 · 年付 3.99 · 买断 8.99</p>
+<div class="photos">
+<figure><figcaption>打开购买页，年付默认选中</figcaption><a href="价格复验/pricing-de-plans.png"><img width="750" height="1334" src="价格复验/pricing-de-plans.png" loading="lazy" alt="德国 · EUR，打开购买页，年付默认选中"></a></figure>
+<figure><figcaption>选中季付，核对周期和取消说明</figcaption><a href="价格复验/pricing-de-quarter.png"><img width="750" height="1334" src="价格复验/pricing-de-quarter.png" loading="lazy" alt="德国 · EUR，选中季付，核对周期和取消说明"></a></figure>
+<figure><figcaption>选中买断，核对一次性付款说明</figcaption><a href="价格复验/pricing-de-lifetime.png"><img width="750" height="1334" src="价格复验/pricing-de-lifetime.png" loading="lazy" alt="德国 · EUR，选中买断，核对一次性付款说明"></a></figure>
+</div>
+</section>
+<section id="es">
+<h2>西班牙 · EUR</h2>
+<p>月付 0.99 · 季付 1.99 · 年付 3.99 · 买断 8.99</p>
+<div class="photos">
+<figure><figcaption>打开购买页，年付默认选中</figcaption><a href="价格复验/pricing-es-plans.png"><img width="750" height="1334" src="价格复验/pricing-es-plans.png" loading="lazy" alt="西班牙 · EUR，打开购买页，年付默认选中"></a></figure>
+<figure><figcaption>选中季付，核对周期和取消说明</figcaption><a href="价格复验/pricing-es-quarter.png"><img width="750" height="1334" src="价格复验/pricing-es-quarter.png" loading="lazy" alt="西班牙 · EUR，选中季付，核对周期和取消说明"></a></figure>
+<figure><figcaption>选中买断，核对一次性付款说明</figcaption><a href="价格复验/pricing-es-lifetime.png"><img width="750" height="1334" src="价格复验/pricing-es-lifetime.png" loading="lazy" alt="西班牙 · EUR，选中买断，核对一次性付款说明"></a></figure>
+</div>
+</section>
+<section id="zh-Hans">
+<h2>中国大陆 · CNY</h2>
+<p>月付 6.00 · 季付 12.00 · 年付 28.00 · 买断 58.00</p>
+<div class="photos">
+<figure><figcaption>打开购买页，年付默认选中</figcaption><a href="价格复验/pricing-zh-Hans-plans.png"><img width="750" height="1334" src="价格复验/pricing-zh-Hans-plans.png" loading="lazy" alt="中国大陆 · CNY，打开购买页，年付默认选中"></a></figure>
+<figure><figcaption>选中季付，核对周期和取消说明</figcaption><a href="价格复验/pricing-zh-Hans-quarter.png"><img width="750" height="1334" src="价格复验/pricing-zh-Hans-quarter.png" loading="lazy" alt="中国大陆 · CNY，选中季付，核对周期和取消说明"></a></figure>
+<figure><figcaption>选中买断，核对一次性付款说明</figcaption><a href="价格复验/pricing-zh-Hans-lifetime.png"><img width="750" height="1334" src="价格复验/pricing-zh-Hans-lifetime.png" loading="lazy" alt="中国大陆 · CNY，选中买断，核对一次性付款说明"></a></figure>
+</div>
+</section>
+<section id="both">
+<h2>买断和订阅同时有效</h2>
+<p>单独提示原订阅仍有效，保留管理入口。</p>
+<div class="photos">
+<figure><figcaption>日本語</figcaption><a href="价格复验/status-ja-both.png"><img width="750" height="1334" src="价格复验/status-ja-both.png" loading="lazy" alt="买断和订阅同时有效，日本語"></a></figure>
+<figure><figcaption>Deutsch</figcaption><a href="价格复验/status-de-both.png"><img width="750" height="1334" src="价格复验/status-de-both.png" loading="lazy" alt="买断和订阅同时有效，Deutsch"></a></figure>
+<figure><figcaption>Español</figcaption><a href="价格复验/status-es-both.png"><img width="750" height="1334" src="价格复验/status-es-both.png" loading="lazy" alt="买断和订阅同时有效，Español"></a></figure>
+</div>
+</section>
+<section id="lifetime">
+<h2>仅买断有效</h2>
+<p>本地模拟年付退款。买断权益保留，不再显示订阅管理入口。</p>
+<div class="photos">
+<figure><figcaption>日本語</figcaption><a href="价格复验/status-ja-lifetime.png"><img width="750" height="1334" src="价格复验/status-ja-lifetime.png" loading="lazy" alt="仅买断有效，日本語"></a></figure>
+<figure><figcaption>Deutsch</figcaption><a href="价格复验/status-de-lifetime.png"><img width="750" height="1334" src="价格复验/status-de-lifetime.png" loading="lazy" alt="仅买断有效，Deutsch"></a></figure>
+<figure><figcaption>Español</figcaption><a href="价格复验/status-es-lifetime.png"><img width="750" height="1334" src="价格复验/status-es-lifetime.png" loading="lazy" alt="仅买断有效，Español"></a></figure>
+</div>
+</section>
+</main>
+<p>状态测试使用虚构数据。西语 11 笔读数覆盖连续 5 个自然日，日语和德语使用空库。</p>
+</html>

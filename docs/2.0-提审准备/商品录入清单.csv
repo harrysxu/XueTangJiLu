@@ -1,0 +1,16 @@
+类型,标识,语言,App 名称参考,显示名称,商品说明,后台位置,所属项目送审时状态
+订阅组,Premium,ja,血糖記録アシスタント,プレミアム,,https://appstoreconnect.apple.com/apps/6759715242/distribution/subscription-groups/21952468,等待审核
+订阅组,Premium,de-DE,Blutzucker-Assistent,Premium,,https://appstoreconnect.apple.com/apps/6759715242/distribution/subscription-groups/21952468,等待审核
+订阅组,Premium,es-ES,Asistente de glucosa,Premium,,https://appstoreconnect.apple.com/apps/6759715242/distribution/subscription-groups/21952468,等待审核
+1 个月自动续订,com.xxl.xuetang.monthly,ja,血糖記録アシスタント,プレミアム（月額プラン）,詳細グラフやPDF・CSVの書き出し、iCloud同期が使えます。,https://appstoreconnect.apple.com/apps/6759715242/distribution/subscriptions/6759776575,等待审核
+1 个月自动续订,com.xxl.xuetang.monthly,de-DE,Blutzucker-Assistent,Premium-Monatsabo,"Erweiterte Diagramme, PDF- und CSV-Export",https://appstoreconnect.apple.com/apps/6759715242/distribution/subscriptions/6759776575,等待审核
+1 个月自动续订,com.xxl.xuetang.monthly,es-ES,Asistente de glucosa,Premium mensual,Gráficos avanzados y exportación a PDF y CSV,https://appstoreconnect.apple.com/apps/6759715242/distribution/subscriptions/6759776575,等待审核
+3 个月自动续订,com.xxl.xuetang.quarterly,ja,血糖記録アシスタント,プレミアム（3か月プラン）,詳細グラフやPDF・CSVの書き出し、iCloud同期が使えます。,https://appstoreconnect.apple.com/apps/6759715242/distribution/subscriptions/6759776276,等待审核
+3 个月自动续订,com.xxl.xuetang.quarterly,de-DE,Blutzucker-Assistent,Premium-Abo für 3 Monate,"Erweiterte Diagramme, PDF- und CSV-Export",https://appstoreconnect.apple.com/apps/6759715242/distribution/subscriptions/6759776276,等待审核
+3 个月自动续订,com.xxl.xuetang.quarterly,es-ES,Asistente de glucosa,Premium trimestral,Gráficos avanzados y exportación a PDF y CSV,https://appstoreconnect.apple.com/apps/6759715242/distribution/subscriptions/6759776276,等待审核
+1 年自动续订,com.xxl.xuetang.yearly,ja,血糖記録アシスタント,プレミアム（年間プラン）,詳細グラフやPDF・CSVの書き出し、iCloud同期が使えます。,https://appstoreconnect.apple.com/apps/6759715242/distribution/subscriptions/6759769556,等待审核
+1 年自动续订,com.xxl.xuetang.yearly,de-DE,Blutzucker-Assistent,Premium-Jahresabo,"Erweiterte Diagramme, PDF- und CSV-Export",https://appstoreconnect.apple.com/apps/6759715242/distribution/subscriptions/6759769556,等待审核
+1 年自动续订,com.xxl.xuetang.yearly,es-ES,Asistente de glucosa,Premium anual,Gráficos avanzados y exportación a PDF y CSV,https://appstoreconnect.apple.com/apps/6759715242/distribution/subscriptions/6759769556,等待审核
+一次购买，不自动续订,com.xxl.xuetang.lifetime,ja,血糖記録アシスタント,プレミアム（買い切り）,1回のお支払いでプレミアムを無期限に利用できます。自動更新はありません。,https://appstoreconnect.apple.com/apps/6759715242/distribution/iaps/6759778173,等待审核
+一次购买，不自动续订,com.xxl.xuetang.lifetime,de-DE,Blutzucker-Assistent,Premium als Einmalkauf,"Einmal zahlen, Premium dauerhaft nutzen",https://appstoreconnect.apple.com/apps/6759715242/distribution/iaps/6759778173,等待审核
+一次购买，不自动续订,com.xxl.xuetang.lifetime,es-ES,Asistente de glucosa,Premium de por vida,"Un solo pago, sin renovación automática",https://appstoreconnect.apple.com/apps/6759715242/distribution/iaps/6759778173,等待审核

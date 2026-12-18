@@ -1,8 +1,19 @@
 .DS_Store
 **/.DS_Store
+/.build/
 
 # Xcode user-specific state
 *.xcuserstate
 xcuserdata/
 *.xcworkspace/xcuserdata/
 *.xcodeproj/xcuserdata/
+
+# Keep private App Analytics, operational notes and derived reports local.
+/docs/优化建议-2026-12-14.md
+/docs/2.0-提审准备/下载与订阅增长方案.md
+/docs/2.0-提审准备/增长测算.html
+/docs/2.0-提审准备/复盘表.csv
+/docs/2.0-提审准备/搜索地区复盘.csv
+/docs/2.0-提审准备/tools/GrowthScenarios.py
+/docs/2.0-提审准备/tools/CheckGrowth.js
+__pycache__/
