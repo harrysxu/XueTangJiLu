@@ -3,8 +3,8 @@
   "subtitle": "血糖记录、餐前餐后对照与周报",
   "keywords": "血糖日记,空腹,饭后,测量,趋势,曲线,用药,饮食,提醒,历史查询,复诊,导出",
   "promotionalText": "免费记录血糖，按日期查完整历史。想知道周报长什么样？用一周虚构读数先看示例。升级后可把自己的记录导出为 PDF，复诊时和医生一起回顾。",
-  "description": "量完血糖，记下读数和测量时间，再选一个标签，比如空腹、早餐前或晚餐后。想回顾某一天时，打开记录就能按日期查找。\n\n免费功能\n• 记录血糖、用药和饮食，查询完整历史。记录不限条数，历史不限天数。\n• 查看基础趋势，按需要切换 mmol/L 和 mg/dL。\n• 在「我的」打开血糖周报，免费查看用虚构读数制作的示例。示例不使用个人记录。\n\n高级版\n• 对照餐前餐后的读数，回顾不同测量场景的变化。\n• 按周选择自己的记录，生成可以带去就诊的 PDF 周报，也可导出 CSV。\n• 可自行开启 iCloud 同步，在自己的设备间查看记录。\n\n记录达标率按读数条数计算，无法推算两次测量之间血糖在目标范围内的时长。本应用仅供记录与回顾。诊断、用药和治疗决定请咨询医生。\n\n高级版可按月、按季或按年订阅，也可一次买断。价格和扣费周期见购买页。订阅通过 Apple 账户扣费，除非在本期结束前至少 24 小时取消，否则将自动续订。可在系统「设置」的 Apple 账户中管理订阅。买断不会自动续费，也不会取消已有订阅。已购用户可在购买页恢复购买。\n\n使用条款 https://harrysxu.github.io/XueTangJiLu/pages/terms-of-service.html\n隐私政策 https://harrysxu.github.io/XueTangJiLu/pages/privacy-policy.html",
+  "description": "量完血糖，记下读数和测量时间，再选一个标签，比如空腹、早餐前或晚餐后。想回顾某一天时，打开记录就能按日期查找。\n\n免费功能\n• 记录血糖、用药和饮食，查询完整历史。记录不限条数，历史不限天数。\n• 查看基础趋势，按需要切换 mmol/L 和 mg/dL。\n• 在「我的」打开血糖周报，免费查看用虚构读数制作的示例。示例不使用个人记录。\n\n高级版\n• 对照餐前餐后的读数，回顾不同测量场景的变化。\n• 按周选择自己的记录，生成可以带去就诊的 PDF 周报，也可导出 CSV。\n• 可自行开启 iCloud 同步，在自己的设备间查看记录。\n\n记录达标率按读数条数计算，无法推算两次测量之间血糖在目标范围内的时长。本应用仅供记录与回顾。诊断、用药和治疗决定请咨询医生。\n\n高级版可按月、按季或按年订阅，也可一次买断。价格和扣费周期见购买页。订阅通过 Apple 账户扣费，除非在本期结束前至少 24 小时取消，否则将自动续订。可在系统「设置」的 Apple 账户中管理订阅。买断不会自动续费，也不会取消已有订阅。已购用户可在购买页恢复购买。\n\n使用条款 https://harrysxu.github.io/show-pages/xuetangjilu/terms-of-service.html\n隐私政策 https://harrysxu.github.io/show-pages/xuetangjilu/privacy-policy.html",
   "whatsNew": "• 新增日语、德语和西班牙语界面及小组件。\n• 在「我的」打开血糖周报，可免费查看一周虚构数据的示例，切换两种单位。个人周报和导出仍需高级版。\n• 记录达标率按读数条数计算，说明更清楚。改进小屏显示、导出筛选和购买方案说明。",
-  "supportUrl": "https://harrysxu.github.io/XueTangJiLu/pages/",
-  "privacyPolicyUrl": "https://harrysxu.github.io/XueTangJiLu/pages/privacy-policy.html"
+  "supportUrl": "https://harrysxu.github.io/show-pages/xuetangjilu/",
+  "privacyPolicyUrl": "https://harrysxu.github.io/show-pages/xuetangjilu/privacy-policy.html"
 }

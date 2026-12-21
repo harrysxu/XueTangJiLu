@@ -20,7 +20,7 @@ app_source = root.parents[1] / 'XueTangJiLu/XueTangJiLu'
 locales = {'zh-Hans': 'zh-Hans', 'zh-Hant': 'zh-Hant', 'en-US': 'en', 'ja': 'ja', 'de-DE': 'de', 'es-ES': 'es'}
 limits = {'name': 30, 'subtitle': 30, 'keywords': 100, 'promotionalText': 170, 'description': 4000, 'whatsNew': 4000}
 views = ['01-log', '02-sample', '03-pairs', '04-pdf']
-host = 'https://harrysxu.github.io/XueTangJiLu/pages/'
+host = 'https://harrysxu.github.io/show-pages/xuetangjilu/'
 
 
 def require(condition, message):

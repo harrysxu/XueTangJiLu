@@ -4,6 +4,8 @@
 
 2026-12-18 18:51（上海时间），Apple 接收了 App、月付、季付、年付、终身买断及 Premium 订阅组。提交时 6 项均显示「等待审核」。2.0 采用手动发布。查看最新状态请打开[本次送审单](https://appstoreconnect.apple.com/apps/6759715242/distribution/reviewsubmissions/details/d952b0e8-2de6-4d1f-a4f8-5f2f6a4fe6d7)。
 
+商店资料和预览中的网址已于 2026 年 12 月 21 日迁至 [show-pages](https://github.com/harrysxu/show-pages/tree/main/xuetangjilu)，供后续提交使用。历史网址以原送审回执为准。
+
 ## 交付物
 
 | 内容 | 文件与范围 |

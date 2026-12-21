@@ -13,7 +13,7 @@ iPhone 和 iPad 上的手动血糖日志，包含主应用和 Widget。支持简
 | 商店截图、商品翻译、送审回执和发布前检查 | [2.0 交付索引](docs/2.0-提审准备/README.md) |
 | 自动测试、模拟器截图和重跑方法 | [验收记录](docs/2.0-提审准备/本地验收.md) |
 | 历史版本和资料位置 | [文档索引](docs/README.md) |
-| 用户支持与法律页面 | [支持](pages/index.html) · [隐私政策](pages/privacy-policy.html) · [使用条款](pages/terms-of-service.html) |
+| 用户支持与法律页面 | [支持](https://harrysxu.github.io/show-pages/xuetangjilu/) · [隐私政策](https://harrysxu.github.io/show-pages/xuetangjilu/privacy-policy.html) · [使用条款](https://harrysxu.github.io/show-pages/xuetangjilu/terms-of-service.html) |
 
 ## 本地开发
 
